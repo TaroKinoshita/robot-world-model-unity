@@ -232,3 +232,13 @@
 - **位置づけ**：追加の比較で、H1〜H5 の判定は ② のまま変えない。どの条件が良かったかで、主な結果を差し替えない。3 条件の結果は全部報告する
 - **訂正（2026-11-22、同じ日。データを作る前・学習の前）**：上の「最大 40 epoch」は、Task 1 の本番（`results_main_v1v2_ckpt`、`es40`）だけに当てはまる。Task 2・3 の本番（`results_t2`・`results_t3`）は、実際には `--epochs` を省略して**最大 100 epoch**（`es100`）で回っていた（追記 12・13 の「最大 40 epoch」とも食い違う。early stopping の patience 8 で、一番良かった epoch は 7〜23）。この比較では、各タスクの本番と同じにする：Task 1 は `--epochs 40`、Task 2・3 は `--epochs 100`
 - **実行**：plan は各タスクの本番のもの（`main_ss5`・`t2_ss5`・`t3_ss5`）を使い、`--cache` だけを新しいキャッシュ（`wm_128xhz10.h5`・`wm_128xhz1.h5`、`Learning/wm_cache_resample.py`）に、`--out` を `results_<task>_<hz10|hz1>` にする。描き直しは `Assets/Scripts/ActionRerenderer.cs`。今の 25 時刻を描き直すと、Task 2・3 の各 20 本で今の画像と 1 画素も違わなかった（`Learning/wm_rerender.py check`）
+- **実行の記録（2026-11-23、結果を見たあとに書いた記録。決め事は変えていない）**
+  - 描き直し：Task 2・3 は 2026-11-22 の夜、Task 1（`_main_v1`・`_main_v2`、8,320 本）は 05:42 に終わった。キャッシュは `wm_128xhz10.h5`（Task 1：5.95 GB）・`wm_128xhz1.h5`（1.42 GB）。どちらも 8,320 本すべてで、元のフォルダとの対応（長さと最初の関節角）を確かめた
+  - Task 2・3：ノートの RTX 4060（PyTorch 2.5.1+cu121）。最初の Task 2 10 Hz の 1 run と Task 3 10 Hz の 1 run は、Unity の描き直しと GPU を取り合って遅かった（結果には関係しない）。途中で一度止め、`Learning/run_sampling_t23.sh` で残りを回した（runs/ に結果がある run は飛ばす）
+  - Task 1：RAM が足りないため RunPod の RTX 4090（PyTorch 2.5.1+cu121、Python 3.12、h5py 3.16.0、numpy 1.26.4）。1 Hz と 10 Hz を同時に回した
+    - 最初は CPU のスレッド数が pod の上限（約 35 コア分）を大きく超えて遅かったので、両方を止め、`OMP_NUM_THREADS=16` で始め直した。止める前に終わっていた 1 Hz の 2 run はそのまま使い、途中の run は最初からやり直した
+    - 10 Hz は、同じ plan を逆の順番で回す 2 つ目の worker（`wm_encoder_study_rev.py`、`P = plan(...)[::-1]` の 1 行だけ違う、pod の上だけで使用）を足して、2 つで分担した。各 run は自分の seed で初期化するので、どちらの worker で回っても同じ run になる。20 run がそれぞれ 1 回ずつ記録された（重なり・抜けなし）
+    - 終了：1 Hz 15:33、10 Hz 16:02。エラーなし
+  - test：各条件 1 回だけ `wm_predict.py --split test` を回し、`wm_test_judge.py`（環境変数 `WMJ_RUNS`・`WMJ_CACHE`・`WMJ_TAG`）で判定した。25 枚の条件を同じ手順で判定し直すと、既存の判定（Task 2 の H5：数値 0.900・画像 0.623、Task 3：1.000）と一致した
+  - 表：`Learning/wm_sampling_table.py` → `Docs/metrics_table/metrics_sampling.md`。図：`Learning/fig_simple.py` → `Docs/figures_simple/`
+- **H5 の判定ルールを決めた時期について（記録の明確化）**：仮説（H1〜H5）はデータを作る前に書いた。ただし Task 1 の H5 の主指標を balanced にしたのは、val と H5 評価専用セットの結果を見たあと、test を見る前（追記 7・8）。論文の方法の章ではこの順番どおりに書く
