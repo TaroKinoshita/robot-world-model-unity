@@ -1,0 +1,1402 @@
+[
+ {
+  "config": {
+   "rep": "eef_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 0,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_img__base__raster__lr0.0003__s0__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 4694.2,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 23,
+  "train_loss": {
+   "pos": 0.18199,
+   "goal": 0.29105,
+   "coll": 0.37839,
+   "mask": 0.02774,
+   "contact": 0.06529,
+   "total": 0.94446
+  },
+  "val_loss": {
+   "pos": 0.21603,
+   "goal": 0.3692,
+   "coll": 0.46334,
+   "mask": 0.03389,
+   "contact": 0.07766,
+   "total": 1.16011
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 38.00782188773155,
+    "goal_auprc": 0.3901249622534742,
+    "goal_from_pos_auprc": 0.08892990290402372,
+    "mask_iou": 0.6962017564343133
+   },
+   "B": {
+    "pos_err_mm": 38.00782188773155,
+    "goal_auprc": 0.3901249622534742,
+    "goal_from_pos_auprc": 0.08892990290402372,
+    "mask_iou": 0.6962017564343133,
+    "coll_auprc": 0.4561046090496228,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 43.98944228887558,
+    "goal_auprc": 0.34078643112911533,
+    "goal_from_pos_auprc": 0.1159555439651187,
+    "mask_iou": 0.6537300117401043
+   },
+   "B": {
+    "pos_err_mm": 43.98944228887558,
+    "goal_auprc": 0.34078643112911533,
+    "goal_from_pos_auprc": 0.1159555439651187,
+    "mask_iou": 0.6537300117401043,
+    "coll_auprc": 0.38717771330676176,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "eef_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 1,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_img__base__raster__lr0.0003__s1__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 212.0,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 24,
+  "train_loss": {
+   "pos": 0.17314,
+   "goal": 0.2927,
+   "coll": 0.37447,
+   "mask": 0.02827,
+   "contact": 0.06454,
+   "total": 0.93311
+  },
+  "val_loss": {
+   "pos": 0.20713,
+   "goal": 0.36438,
+   "coll": 0.46554,
+   "mask": 0.03349,
+   "contact": 0.08489,
+   "total": 1.15542
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 34.475307911634445,
+    "goal_auprc": 0.3866568237176451,
+    "goal_from_pos_auprc": 0.07912032305917231,
+    "mask_iou": 0.6579750692853557
+   },
+   "B": {
+    "pos_err_mm": 34.475307911634445,
+    "goal_auprc": 0.3866568237176451,
+    "goal_from_pos_auprc": 0.07912032305917231,
+    "mask_iou": 0.6579750692853557,
+    "coll_auprc": 0.46111094209277736,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 39.84905406832695,
+    "goal_auprc": 0.35949742866855894,
+    "goal_from_pos_auprc": 0.10270025779757348,
+    "mask_iou": 0.6339939883374983
+   },
+   "B": {
+    "pos_err_mm": 39.84905406832695,
+    "goal_auprc": 0.35949742866855894,
+    "goal_from_pos_auprc": 0.10270025779757348,
+    "mask_iou": 0.6339939883374983,
+    "coll_auprc": 0.3876692519701087,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "eef_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 2,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_img__base__raster__lr0.0003__s2__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 288.6,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 28,
+  "train_loss": {
+   "pos": 0.17585,
+   "goal": 0.27968,
+   "coll": 0.36494,
+   "mask": 0.02561,
+   "contact": 0.07769,
+   "total": 0.92378
+  },
+  "val_loss": {
+   "pos": 0.20621,
+   "goal": 0.36064,
+   "coll": 0.45271,
+   "mask": 0.03164,
+   "contact": 0.07811,
+   "total": 1.12932
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 35.87928041815758,
+    "goal_auprc": 0.39637227788121665,
+    "goal_from_pos_auprc": 0.2591823096570152,
+    "mask_iou": 0.6955661167820933
+   },
+   "B": {
+    "pos_err_mm": 35.87928041815758,
+    "goal_auprc": 0.39637227788121665,
+    "goal_from_pos_auprc": 0.2591823096570152,
+    "mask_iou": 0.6955661167820933,
+    "coll_auprc": 0.4597640213855776,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 40.40474817156792,
+    "goal_auprc": 0.3331139602239336,
+    "goal_from_pos_auprc": 0.20888713129842726,
+    "mask_iou": 0.6644925308541292
+   },
+   "B": {
+    "pos_err_mm": 40.40474817156792,
+    "goal_auprc": 0.3331139602239336,
+    "goal_from_pos_auprc": 0.20888713129842726,
+    "mask_iou": 0.6644925308541292,
+    "coll_auprc": 0.3987588019058796,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "eef_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 3,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_img__base__raster__lr0.0003__s3__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 231.5,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 23,
+  "train_loss": {
+   "pos": 0.18109,
+   "goal": 0.29169,
+   "coll": 0.3801,
+   "mask": 0.02699,
+   "contact": 0.07617,
+   "total": 0.95604
+  },
+  "val_loss": {
+   "pos": 0.21409,
+   "goal": 0.37418,
+   "coll": 0.47127,
+   "mask": 0.03383,
+   "contact": 0.07061,
+   "total": 1.16398
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 37.34320402145386,
+    "goal_auprc": 0.39515291322934415,
+    "goal_from_pos_auprc": 0.25312547215323516,
+    "mask_iou": 0.7027341887623824
+   },
+   "B": {
+    "pos_err_mm": 37.34320402145386,
+    "goal_auprc": 0.39515291322934415,
+    "goal_from_pos_auprc": 0.25312547215323516,
+    "mask_iou": 0.7027341887623824,
+    "coll_auprc": 0.45608351748742615,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 42.87201911211014,
+    "goal_auprc": 0.35279230225438707,
+    "goal_from_pos_auprc": 0.24097067253546803,
+    "mask_iou": 0.660382225167306
+   },
+   "B": {
+    "pos_err_mm": 42.87201911211014,
+    "goal_auprc": 0.35279230225438707,
+    "goal_from_pos_auprc": 0.24097067253546803,
+    "mask_iou": 0.660382225167306,
+    "coll_auprc": 0.3885347219749404,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "eef_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 4,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_img__base__raster__lr0.0003__s4__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 229.9,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 9,
+  "train_loss": {
+   "pos": 0.19943,
+   "goal": 0.37862,
+   "coll": 0.48289,
+   "mask": 0.03875,
+   "contact": 0.08311,
+   "total": 1.18281
+  },
+  "val_loss": {
+   "pos": 0.23601,
+   "goal": 0.43677,
+   "coll": 0.54527,
+   "mask": 0.0462,
+   "contact": 0.07137,
+   "total": 1.33562
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 32.72594511508942,
+    "goal_auprc": 0.18301881905469336,
+    "goal_from_pos_auprc": 0.1332672877743589,
+    "mask_iou": 0.554447213498825
+   },
+   "B": {
+    "pos_err_mm": 32.72594511508942,
+    "goal_auprc": 0.18301881905469336,
+    "goal_from_pos_auprc": 0.1332672877743589,
+    "mask_iou": 0.554447213498825,
+    "coll_auprc": 0.26122583572128444,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 38.26281800866127,
+    "goal_auprc": 0.16969830356250387,
+    "goal_from_pos_auprc": 0.16767825289414107,
+    "mask_iou": 0.5202144075260866
+   },
+   "B": {
+    "pos_err_mm": 38.26281800866127,
+    "goal_auprc": 0.16969830356250387,
+    "goal_from_pos_auprc": 0.16767825289414107,
+    "mask_iou": 0.5202144075260866,
+    "coll_auprc": 0.21417842219231611,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "eef_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 0,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_num__base__raster__lr0.001__s0__es100__ss__t3",
+  "params": 1698826,
+  "train_sec": 217.1,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 56,
+  "train_loss": {
+   "pos": 0.17191,
+   "goal": 0.24239,
+   "coll": 0.34643,
+   "mask": 0.02065,
+   "contact": 0.05782,
+   "total": 0.8392
+  },
+  "val_loss": {
+   "pos": 0.20252,
+   "goal": 0.30041,
+   "coll": 0.41384,
+   "mask": 0.02822,
+   "contact": 0.07288,
+   "total": 1.01788
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 35.1216085255146,
+    "goal_auprc": 0.48412254010305594,
+    "goal_from_pos_auprc": 0.09004809524016674,
+    "mask_iou": 0.7216648829169164
+   },
+   "B": {
+    "pos_err_mm": 35.1216085255146,
+    "goal_auprc": 0.48412254010305594,
+    "goal_from_pos_auprc": 0.09004809524016674,
+    "mask_iou": 0.7216648829169164,
+    "coll_auprc": 0.4835185290210754,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 40.504664182662964,
+    "goal_auprc": 0.46712306665958964,
+    "goal_from_pos_auprc": 0.1792199684353181,
+    "mask_iou": 0.6727703008705853
+   },
+   "B": {
+    "pos_err_mm": 40.504664182662964,
+    "goal_auprc": 0.46712306665958964,
+    "goal_from_pos_auprc": 0.1792199684353181,
+    "mask_iou": 0.6727703008705853,
+    "coll_auprc": 0.4671568940051388,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "eef_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 1,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_num__base__raster__lr0.001__s1__es100__ss__t3",
+  "params": 1698826,
+  "train_sec": 46.7,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 4,
+  "train_loss": {
+   "pos": 0.213,
+   "goal": 0.37524,
+   "coll": 0.47609,
+   "mask": 0.03727,
+   "contact": 0.11836,
+   "total": 1.21996
+  },
+  "val_loss": {
+   "pos": 0.2504,
+   "goal": 0.43221,
+   "coll": 0.54072,
+   "mask": 0.04078,
+   "contact": 0.09844,
+   "total": 1.36256
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 39.34626281261444,
+    "goal_auprc": 0.2103938013400234,
+    "goal_from_pos_auprc": 0.21486965146114673,
+    "mask_iou": 0.5844882193371437
+   },
+   "B": {
+    "pos_err_mm": 39.34626281261444,
+    "goal_auprc": 0.2103938013400234,
+    "goal_from_pos_auprc": 0.21486965146114673,
+    "mask_iou": 0.5844882193371437,
+    "coll_auprc": 0.30162312751237674,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 45.13248801231384,
+    "goal_auprc": 0.1845737808317664,
+    "goal_from_pos_auprc": 0.2470008939325944,
+    "mask_iou": 0.5432759803561372
+   },
+   "B": {
+    "pos_err_mm": 45.13248801231384,
+    "goal_auprc": 0.1845737808317664,
+    "goal_from_pos_auprc": 0.2470008939325944,
+    "mask_iou": 0.5432759803561372,
+    "coll_auprc": 0.23156089466170124,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "eef_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 2,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_num__base__raster__lr0.001__s2__es100__ss__t3",
+  "params": 1698826,
+  "train_sec": 177.5,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 34,
+  "train_loss": {
+   "pos": 0.20904,
+   "goal": 0.30297,
+   "coll": 0.43711,
+   "mask": 0.02714,
+   "contact": 0.07672,
+   "total": 1.05298
+  },
+  "val_loss": {
+   "pos": 0.24389,
+   "goal": 0.34717,
+   "coll": 0.47213,
+   "mask": 0.03152,
+   "contact": 0.07486,
+   "total": 1.16957
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 38.00260275602341,
+    "goal_auprc": 0.37836240890081596,
+    "goal_from_pos_auprc": 0.16161945626201663,
+    "mask_iou": 0.6652411249482637
+   },
+   "B": {
+    "pos_err_mm": 38.00260275602341,
+    "goal_auprc": 0.37836240890081596,
+    "goal_from_pos_auprc": 0.16161945626201663,
+    "mask_iou": 0.6652411249482637,
+    "coll_auprc": 0.36246387593484886,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 42.84799471497536,
+    "goal_auprc": 0.3544878573634444,
+    "goal_from_pos_auprc": 0.1789576890818283,
+    "mask_iou": 0.6181380027063373
+   },
+   "B": {
+    "pos_err_mm": 42.84799471497536,
+    "goal_auprc": 0.3544878573634444,
+    "goal_from_pos_auprc": 0.1789576890818283,
+    "mask_iou": 0.6181380027063373,
+    "coll_auprc": 0.36453096168654986,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "eef_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 3,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_num__base__raster__lr0.001__s3__es100__ss__t3",
+  "params": 1698826,
+  "train_sec": 200.0,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 42,
+  "train_loss": {
+   "pos": 0.17346,
+   "goal": 0.24322,
+   "coll": 0.36073,
+   "mask": 0.02048,
+   "contact": 0.05672,
+   "total": 0.85461
+  },
+  "val_loss": {
+   "pos": 0.20302,
+   "goal": 0.30339,
+   "coll": 0.42526,
+   "mask": 0.02649,
+   "contact": 0.05761,
+   "total": 1.01577
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 36.24018281698227,
+    "goal_auprc": 0.49042525904626144,
+    "goal_from_pos_auprc": 0.08802603837350208,
+    "mask_iou": 0.7079355254057494
+   },
+   "B": {
+    "pos_err_mm": 36.24018281698227,
+    "goal_auprc": 0.49042525904626144,
+    "goal_from_pos_auprc": 0.08802603837350208,
+    "mask_iou": 0.7079355254057494,
+    "coll_auprc": 0.4795041040226812,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 41.354600340127945,
+    "goal_auprc": 0.4650504947310706,
+    "goal_from_pos_auprc": 0.10539052111248112,
+    "mask_iou": 0.6460674703111371
+   },
+   "B": {
+    "pos_err_mm": 41.354600340127945,
+    "goal_auprc": 0.4650504947310706,
+    "goal_from_pos_auprc": 0.10539052111248112,
+    "mask_iou": 0.6460674703111371,
+    "coll_auprc": 0.4587799890211378,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "eef_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 4,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "eef_num__base__raster__lr0.001__s4__es100__ss__t3",
+  "params": 1698826,
+  "train_sec": 320.7,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 39,
+  "train_loss": {
+   "pos": 0.1736,
+   "goal": 0.24709,
+   "coll": 0.36541,
+   "mask": 0.02195,
+   "contact": 0.0706,
+   "total": 0.87865
+  },
+  "val_loss": {
+   "pos": 0.20444,
+   "goal": 0.29874,
+   "coll": 0.41721,
+   "mask": 0.0281,
+   "contact": 0.06715,
+   "total": 1.01563
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 36.203350871801376,
+    "goal_auprc": 0.48481365782975044,
+    "goal_from_pos_auprc": 0.07515904809641812,
+    "mask_iou": 0.7233260956787123
+   },
+   "B": {
+    "pos_err_mm": 36.203350871801376,
+    "goal_auprc": 0.48481365782975044,
+    "goal_from_pos_auprc": 0.07515904809641812,
+    "mask_iou": 0.7233260956787123,
+    "coll_auprc": 0.47616669647715576,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 41.327424347400665,
+    "goal_auprc": 0.472270498366861,
+    "goal_from_pos_auprc": 0.0963719792186815,
+    "mask_iou": 0.6670085689961912
+   },
+   "B": {
+    "pos_err_mm": 41.327424347400665,
+    "goal_auprc": 0.472270498366861,
+    "goal_from_pos_auprc": 0.0963719792186815,
+    "mask_iou": 0.6670085689961912,
+    "coll_auprc": 0.4684104659781673,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 0,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_img__base__raster__lr0.0003__s0__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 386.6,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 42,
+  "train_loss": {
+   "pos": 0.06735,
+   "goal": 0.02406,
+   "coll": 0.04949,
+   "mask": 0.01272,
+   "contact": 0.05661,
+   "total": 0.21023
+  },
+  "val_loss": {
+   "pos": 0.14438,
+   "goal": 0.12106,
+   "coll": 0.15158,
+   "mask": 0.02238,
+   "contact": 0.0781,
+   "total": 0.51749
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 18.43835972249508,
+    "goal_auprc": 0.999217703948783,
+    "goal_from_pos_auprc": 0.07013604981316311,
+    "mask_iou": 0.8219786815990759
+   },
+   "B": {
+    "pos_err_mm": 18.43835972249508,
+    "goal_auprc": 0.999217703948783,
+    "goal_from_pos_auprc": 0.07013604981316311,
+    "mask_iou": 0.8219786815990759,
+    "coll_auprc": 0.9969854239032331,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 31.047165393829346,
+    "goal_auprc": 0.9231771363250527,
+    "goal_from_pos_auprc": 0.08505664292627285,
+    "mask_iou": 0.7542586927371617
+   },
+   "B": {
+    "pos_err_mm": 31.047165393829346,
+    "goal_auprc": 0.9231771363250527,
+    "goal_from_pos_auprc": 0.08505664292627285,
+    "mask_iou": 0.7542586927371617,
+    "coll_auprc": 0.9380457057838305,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 1,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_img__base__raster__lr0.0003__s1__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 271.1,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 28,
+  "train_loss": {
+   "pos": 0.08319,
+   "goal": 0.05747,
+   "coll": 0.09722,
+   "mask": 0.01765,
+   "contact": 0.08047,
+   "total": 0.33599
+  },
+  "val_loss": {
+   "pos": 0.14296,
+   "goal": 0.14458,
+   "coll": 0.18752,
+   "mask": 0.02498,
+   "contact": 0.07605,
+   "total": 0.57609
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 18.43792200088501,
+    "goal_auprc": 0.9829409522080759,
+    "goal_from_pos_auprc": 0.07018064508576828,
+    "mask_iou": 0.7495091611302863
+   },
+   "B": {
+    "pos_err_mm": 18.43792200088501,
+    "goal_auprc": 0.9829409522080759,
+    "goal_from_pos_auprc": 0.07018064508576828,
+    "mask_iou": 0.7495091611302863,
+    "coll_auprc": 0.9728661983362313,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 29.039014130830765,
+    "goal_auprc": 0.9108464008876713,
+    "goal_from_pos_auprc": 0.0865560597215104,
+    "mask_iou": 0.6861923702206253
+   },
+   "B": {
+    "pos_err_mm": 29.039014130830765,
+    "goal_auprc": 0.9108464008876713,
+    "goal_from_pos_auprc": 0.0865560597215104,
+    "mask_iou": 0.6861923702206253,
+    "coll_auprc": 0.9200659049882955,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 2,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_img__base__raster__lr0.0003__s2__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 307.8,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 32,
+  "train_loss": {
+   "pos": 0.07702,
+   "goal": 0.03573,
+   "coll": 0.07272,
+   "mask": 0.01605,
+   "contact": 0.07317,
+   "total": 0.27469
+  },
+  "val_loss": {
+   "pos": 0.14303,
+   "goal": 0.12847,
+   "coll": 0.16305,
+   "mask": 0.02286,
+   "contact": 0.07798,
+   "total": 0.53539
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 18.989941105246544,
+    "goal_auprc": 0.9978594528173288,
+    "goal_from_pos_auprc": 0.07013726252612963,
+    "mask_iou": 0.7922078306270165
+   },
+   "B": {
+    "pos_err_mm": 18.989941105246544,
+    "goal_auprc": 0.9978594528173288,
+    "goal_from_pos_auprc": 0.07013726252612963,
+    "mask_iou": 0.7922078306270165,
+    "coll_auprc": 0.9881721353036801,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 29.760846868157387,
+    "goal_auprc": 0.9124778332678962,
+    "goal_from_pos_auprc": 0.08539116789076263,
+    "mask_iou": 0.7430705859861639
+   },
+   "B": {
+    "pos_err_mm": 29.760846868157387,
+    "goal_auprc": 0.9124778332678962,
+    "goal_from_pos_auprc": 0.08539116789076263,
+    "mask_iou": 0.7430705859861639,
+    "coll_auprc": 0.9312051421568236,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 3,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_img__base__raster__lr0.0003__s3__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 375.5,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 40,
+  "train_loss": {
+   "pos": 0.0577,
+   "goal": 0.0247,
+   "coll": 0.05489,
+   "mask": 0.0137,
+   "contact": 0.06172,
+   "total": 0.2127
+  },
+  "val_loss": {
+   "pos": 0.12133,
+   "goal": 0.11403,
+   "coll": 0.1371,
+   "mask": 0.0205,
+   "contact": 0.07799,
+   "total": 0.47096
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 14.52665776014328,
+    "goal_auprc": 0.9991076818287244,
+    "goal_from_pos_auprc": 0.07013700970247924,
+    "mask_iou": 0.8086743102804094
+   },
+   "B": {
+    "pos_err_mm": 14.52665776014328,
+    "goal_auprc": 0.9991076818287244,
+    "goal_from_pos_auprc": 0.07013700970247924,
+    "mask_iou": 0.8086743102804094,
+    "coll_auprc": 0.9940867366915291,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 25.82932449877262,
+    "goal_auprc": 0.9387755574481014,
+    "goal_from_pos_auprc": 0.08500689105650225,
+    "mask_iou": 0.7634736979709847
+   },
+   "B": {
+    "pos_err_mm": 25.82932449877262,
+    "goal_auprc": 0.9387755574481014,
+    "goal_from_pos_auprc": 0.08500689105650225,
+    "mask_iou": 0.7634736979709847,
+    "coll_auprc": 0.9537658213934878,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_img",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 4,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_img__base__raster__lr0.0003__s4__es100__ss__t3",
+  "params": 1877323,
+  "train_sec": 574.0,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 34,
+  "train_loss": {
+   "pos": 0.05599,
+   "goal": 0.03612,
+   "coll": 0.07496,
+   "mask": 0.0141,
+   "contact": 0.05122,
+   "total": 0.23239
+  },
+  "val_loss": {
+   "pos": 0.13698,
+   "goal": 0.13098,
+   "coll": 0.18864,
+   "mask": 0.02205,
+   "contact": 0.07332,
+   "total": 0.55197
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 14.375871978700161,
+    "goal_auprc": 0.9978663851159675,
+    "goal_from_pos_auprc": 0.07014133933373926,
+    "mask_iou": 0.8104897915348396
+   },
+   "B": {
+    "pos_err_mm": 14.375871978700161,
+    "goal_auprc": 0.9978663851159675,
+    "goal_from_pos_auprc": 0.07014133933373926,
+    "mask_iou": 0.8104897915348396,
+    "coll_auprc": 0.9915913072127378,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 28.555069118738174,
+    "goal_auprc": 0.9088319895541254,
+    "goal_from_pos_auprc": 0.08532860536607109,
+    "mask_iou": 0.7410816855864523
+   },
+   "B": {
+    "pos_err_mm": 28.555069118738174,
+    "goal_auprc": 0.9088319895541254,
+    "goal_from_pos_auprc": 0.08532860536607109,
+    "mask_iou": 0.7410816855864523,
+    "coll_auprc": 0.8895996640948824,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 0,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_num__base__raster__lr0.001__s0__es100__ss__t3",
+  "params": 1718666,
+  "train_sec": 94.0,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 23,
+  "train_loss": {
+   "pos": 0.18082,
+   "goal": 0.1501,
+   "coll": 0.22663,
+   "mask": 0.02493,
+   "contact": 0.08163,
+   "total": 0.66411
+  },
+  "val_loss": {
+   "pos": 0.20912,
+   "goal": 0.18516,
+   "coll": 0.23279,
+   "mask": 0.02798,
+   "contact": 0.08545,
+   "total": 0.74051
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 34.654244780540466,
+    "goal_auprc": 0.8291502346910432,
+    "goal_from_pos_auprc": 0.07122372419980857,
+    "mask_iou": 0.6728265909346739
+   },
+   "B": {
+    "pos_err_mm": 34.654244780540466,
+    "goal_auprc": 0.8291502346910432,
+    "goal_from_pos_auprc": 0.07122372419980857,
+    "mask_iou": 0.6728265909346739,
+    "coll_auprc": 0.7973616478198831,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 39.325688034296036,
+    "goal_auprc": 0.8249870196010727,
+    "goal_from_pos_auprc": 0.08749559265505016,
+    "mask_iou": 0.6417557444024337
+   },
+   "B": {
+    "pos_err_mm": 39.325688034296036,
+    "goal_auprc": 0.8249870196010727,
+    "goal_from_pos_auprc": 0.08749559265505016,
+    "mask_iou": 0.6417557444024337,
+    "coll_auprc": 0.8353945088031086,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 1,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_num__base__raster__lr0.001__s1__es100__ss__t3",
+  "params": 1718666,
+  "train_sec": 82.9,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 14,
+  "train_loss": {
+   "pos": 0.19536,
+   "goal": 0.18034,
+   "coll": 0.24289,
+   "mask": 0.02469,
+   "contact": 0.08433,
+   "total": 0.7276
+  },
+  "val_loss": {
+   "pos": 0.23574,
+   "goal": 0.25661,
+   "coll": 0.30178,
+   "mask": 0.03063,
+   "contact": 0.07484,
+   "total": 0.89961
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 38.415033370256424,
+    "goal_auprc": 0.7594081967141856,
+    "goal_from_pos_auprc": 0.07415672579630146,
+    "mask_iou": 0.6797797567073856
+   },
+   "B": {
+    "pos_err_mm": 38.415033370256424,
+    "goal_auprc": 0.7594081967141856,
+    "goal_from_pos_auprc": 0.07415672579630146,
+    "mask_iou": 0.6797797567073856,
+    "coll_auprc": 0.7625903354880452,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 45.618340373039246,
+    "goal_auprc": 0.5672309044342765,
+    "goal_from_pos_auprc": 0.1238360110384926,
+    "mask_iou": 0.6287828896130849
+   },
+   "B": {
+    "pos_err_mm": 45.618340373039246,
+    "goal_auprc": 0.5672309044342765,
+    "goal_from_pos_auprc": 0.1238360110384926,
+    "mask_iou": 0.6287828896130849,
+    "coll_auprc": 0.6537757284296719,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 2,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_num__base__raster__lr0.001__s2__es100__ss__t3",
+  "params": 1718666,
+  "train_sec": 233.0,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 53,
+  "train_loss": {
+   "pos": 0.07601,
+   "goal": 0.03853,
+   "coll": 0.07852,
+   "mask": 0.01177,
+   "contact": 0.05859,
+   "total": 0.26342
+  },
+  "val_loss": {
+   "pos": 0.11917,
+   "goal": 0.10229,
+   "coll": 0.10773,
+   "mask": 0.02125,
+   "contact": 0.06949,
+   "total": 0.41994
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 17.322814092040062,
+    "goal_auprc": 0.991279938709767,
+    "goal_from_pos_auprc": 0.07015544251683582,
+    "mask_iou": 0.8364955276218354
+   },
+   "B": {
+    "pos_err_mm": 17.322814092040062,
+    "goal_auprc": 0.991279938709767,
+    "goal_from_pos_auprc": 0.07015544251683582,
+    "mask_iou": 0.8364955276218354,
+    "coll_auprc": 0.9815678281848027,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 24.498634040355682,
+    "goal_auprc": 0.9405159921808969,
+    "goal_from_pos_auprc": 0.0850099678364895,
+    "mask_iou": 0.7654198644241246
+   },
+   "B": {
+    "pos_err_mm": 24.498634040355682,
+    "goal_auprc": 0.9405159921808969,
+    "goal_from_pos_auprc": 0.0850099678364895,
+    "mask_iou": 0.7654198644241246,
+    "coll_auprc": 0.9764198721951896,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 3,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_num__base__raster__lr0.001__s3__es100__ss__t3",
+  "params": 1718666,
+  "train_sec": 146.7,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 46,
+  "train_loss": {
+   "pos": 0.08271,
+   "goal": 0.05336,
+   "coll": 0.09216,
+   "mask": 0.01231,
+   "contact": 0.0722,
+   "total": 0.31275
+  },
+  "val_loss": {
+   "pos": 0.12558,
+   "goal": 0.09022,
+   "coll": 0.12138,
+   "mask": 0.01773,
+   "contact": 0.06594,
+   "total": 0.42086
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 18.812375143170357,
+    "goal_auprc": 0.9856812520941822,
+    "goal_from_pos_auprc": 0.07017397501532366,
+    "mask_iou": 0.8332215725615301
+   },
+   "B": {
+    "pos_err_mm": 18.812375143170357,
+    "goal_auprc": 0.9856812520941822,
+    "goal_from_pos_auprc": 0.07017397501532366,
+    "mask_iou": 0.8332215725615301,
+    "coll_auprc": 0.9784888839668454,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 25.749647989869118,
+    "goal_auprc": 0.9674424156734158,
+    "goal_from_pos_auprc": 0.08501269519217147,
+    "mask_iou": 0.7860514068392803
+   },
+   "B": {
+    "pos_err_mm": 25.749647989869118,
+    "goal_auprc": 0.9674424156734158,
+    "goal_from_pos_auprc": 0.08501269519217147,
+    "mask_iou": 0.7860514068392803,
+    "coll_auprc": 0.9775959874021396,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "base",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 4,
+   "epochs": 100,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "t3"
+  },
+  "name": "full_num__base__raster__lr0.001__s4__es100__ss__t3",
+  "params": 1718666,
+  "train_sec": 249.1,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_task3_v1\\_cache\\wm_128xhz10.h5",
+  "n_train_pairs": 210,
+  "n_val_pairs": 45,
+  "best_epoch": 28,
+  "train_loss": {
+   "pos": 0.19964,
+   "goal": 0.18409,
+   "coll": 0.25872,
+   "mask": 0.02688,
+   "contact": 0.0702,
+   "total": 0.73954
+  },
+  "val_loss": {
+   "pos": 0.23928,
+   "goal": 0.21684,
+   "coll": 0.24446,
+   "mask": 0.03039,
+   "contact": 0.06634,
+   "total": 0.79731
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 39.71272334456444,
+    "goal_auprc": 0.7396940109455292,
+    "goal_from_pos_auprc": 0.075267479228268,
+    "mask_iou": 0.649343171007452
+   },
+   "B": {
+    "pos_err_mm": 39.71272334456444,
+    "goal_auprc": 0.7396940109455292,
+    "goal_from_pos_auprc": 0.075267479228268,
+    "mask_iou": 0.649343171007452,
+    "coll_auprc": 0.7485133320420733,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 45.57193070650101,
+    "goal_auprc": 0.6836523240620084,
+    "goal_from_pos_auprc": 0.08890881388608946,
+    "mask_iou": 0.6113954004953507
+   },
+   "B": {
+    "pos_err_mm": 45.57193070650101,
+    "goal_auprc": 0.6836523240620084,
+    "goal_from_pos_auprc": 0.08890881388608946,
+    "mask_iou": 0.6113954004953507,
+    "coll_auprc": 0.7597924332536286,
+    "coll_auprc_nonmp": NaN
+   }
+  },
+  "goal_tau_mm": 30.0
+ }
+]

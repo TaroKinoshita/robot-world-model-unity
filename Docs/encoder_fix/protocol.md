@@ -230,3 +230,5 @@
 - **モデルと学習**：時刻の取り方以外は、各タスクの本番（追記 6・7・12・13：SS、数値 lr 1e-3・画像 3e-4、最大 40 epoch、early stopping patience 8、全学習ペア）と同じ。4 モデル × seed 0〜4。分け方も同じ
 - **評価**（test を各条件 1 回だけ使う）：しきい値 0.5 の accuracy・precision・recall・F1 と混同行列（5 seed の平均）、全部「正」と答えた場合の値、H5 の balanced（追記 8 と同じ計算）。対象は衝突（Task 1：円柱、Task 2：保護停止、Task 3：腕の接触）と goal
 - **位置づけ**：追加の比較で、H1〜H5 の判定は ② のまま変えない。どの条件が良かったかで、主な結果を差し替えない。3 条件の結果は全部報告する
+- **訂正（2026-11-22、同じ日。データを作る前・学習の前）**：上の「最大 40 epoch」は、Task 1 の本番（`results_main_v1v2_ckpt`、`es40`）だけに当てはまる。Task 2・3 の本番（`results_t2`・`results_t3`）は、実際には `--epochs` を省略して**最大 100 epoch**（`es100`）で回っていた（追記 12・13 の「最大 40 epoch」とも食い違う。early stopping の patience 8 で、一番良かった epoch は 7〜23）。この比較では、各タスクの本番と同じにする：Task 1 は `--epochs 40`、Task 2・3 は `--epochs 100`
+- **実行**：plan は各タスクの本番のもの（`main_ss5`・`t2_ss5`・`t3_ss5`）を使い、`--cache` だけを新しいキャッシュ（`wm_128xhz10.h5`・`wm_128xhz1.h5`、`Learning/wm_cache_resample.py`）に、`--out` を `results_<task>_<hz10|hz1>` にする。描き直しは `Assets/Scripts/ActionRerenderer.cs`。今の 25 時刻を描き直すと、Task 2・3 の各 20 本で今の画像と 1 画素も違わなかった（`Learning/wm_rerender.py check`）

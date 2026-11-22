@@ -1,0 +1,270 @@
+{
+ "config": {
+  "rep": "eef_img",
+  "enc": "base",
+  "steps": "raster",
+  "lr": 0.0003,
+  "seed": 2,
+  "epochs": 40,
+  "es": true,
+  "patience": 8,
+  "spatial": true,
+  "tag": "main"
+ },
+ "name": "eef_img__base__raster__lr0.0003__s2__es40__ss__main",
+ "params": 1928587,
+ "train_sec": 800.3,
+ "cache": "/root/proj/Episodes/_main_v1v2/_cache/wm_128xhz10.h5",
+ "n_train_pairs": 358,
+ "n_val_pairs": 77,
+ "best_epoch": 14,
+ "train_loss": {
+  "pos": 0.02231,
+  "goal": 0.24715,
+  "coll": 0.39232,
+  "mask": 0.00508,
+  "contact": 0.12493,
+  "total": 0.79179
+ },
+ "val_loss": {
+  "pos": 0.02503,
+  "goal": 0.39517,
+  "coll": 0.42853,
+  "mask": 0.00536,
+  "contact": 0.13766,
+  "total": 0.99176
+ },
+ "train": {
+  "A": {
+   "pos_err_mm": 10.66823024302721,
+   "goal_auprc": 0.8986637565613098,
+   "goal_from_pos_auprc": 0.9353649318534636,
+   "mask_iou": 0.8366065516182045
+  },
+  "B": {
+   "pos_err_mm": 10.732271708548069,
+   "goal_auprc": 0.8970715543069108,
+   "goal_from_pos_auprc": 0.9326462285096321,
+   "mask_iou": 0.834926705566827,
+   "coll_auprc": 0.7965817686155567,
+   "coll_auprc_nonmp": 0.8676987617033526
+  }
+ },
+ "val": {
+  "A": {
+   "pos_err_mm": 11.40559371560812,
+   "goal_auprc": 0.7138082895944349,
+   "goal_from_pos_auprc": 0.9244815015005885,
+   "mask_iou": 0.8276857467497439
+  },
+  "B": {
+   "pos_err_mm": 11.480401270091534,
+   "goal_auprc": 0.7132372220369383,
+   "goal_from_pos_auprc": 0.9236202108391937,
+   "mask_iou": 0.8230269571435127,
+   "coll_auprc": 0.7879399010900314,
+   "coll_auprc_nonmp": 0.837543986406597
+  }
+ },
+ "curve": [
+  {
+   "pos": 0.16425,
+   "goal": 0.61349,
+   "coll": 0.61287,
+   "mask": 0.05048,
+   "contact": 0.19925,
+   "total": 1.64034,
+   "val_total": 1.31704
+  },
+  {
+   "pos": 0.05353,
+   "goal": 0.52869,
+   "coll": 0.49979,
+   "mask": 0.0123,
+   "contact": 0.15136,
+   "total": 1.24567,
+   "val_total": 1.19584
+  },
+  {
+   "pos": 0.03678,
+   "goal": 0.47758,
+   "coll": 0.47289,
+   "mask": 0.00821,
+   "contact": 0.13979,
+   "total": 1.13524,
+   "val_total": 1.1297
+  },
+  {
+   "pos": 0.03102,
+   "goal": 0.46601,
+   "coll": 0.46209,
+   "mask": 0.00704,
+   "contact": 0.13272,
+   "total": 1.09887,
+   "val_total": 1.17162
+  },
+  {
+   "pos": 0.02859,
+   "goal": 0.4589,
+   "coll": 0.45761,
+   "mask": 0.00656,
+   "contact": 0.13284,
+   "total": 1.0845,
+   "val_total": 1.13664
+  },
+  {
+   "pos": 0.02558,
+   "goal": 0.45561,
+   "coll": 0.45162,
+   "mask": 0.00617,
+   "contact": 0.13079,
+   "total": 1.06977,
+   "val_total": 1.11518
+  },
+  {
+   "pos": 0.02368,
+   "goal": 0.44671,
+   "coll": 0.4481,
+   "mask": 0.00589,
+   "contact": 0.12955,
+   "total": 1.05393,
+   "val_total": 1.1878
+  },
+  {
+   "pos": 0.02399,
+   "goal": 0.44255,
+   "coll": 0.4425,
+   "mask": 0.00579,
+   "contact": 0.12795,
+   "total": 1.04279,
+   "val_total": 1.1629
+  },
+  {
+   "pos": 0.02304,
+   "goal": 0.43476,
+   "coll": 0.43625,
+   "mask": 0.0057,
+   "contact": 0.12661,
+   "total": 1.02636,
+   "val_total": 1.11886
+  },
+  {
+   "pos": 0.02252,
+   "goal": 0.41632,
+   "coll": 0.43573,
+   "mask": 0.00562,
+   "contact": 0.12557,
+   "total": 1.00576,
+   "val_total": 1.11443
+  },
+  {
+   "pos": 0.02451,
+   "goal": 0.38609,
+   "coll": 0.42856,
+   "mask": 0.0057,
+   "contact": 0.1265,
+   "total": 0.97136,
+   "val_total": 1.05212
+  },
+  {
+   "pos": 0.02532,
+   "goal": 0.34516,
+   "coll": 0.42362,
+   "mask": 0.00572,
+   "contact": 0.12561,
+   "total": 0.92544,
+   "val_total": 1.08133
+  },
+  {
+   "pos": 0.02443,
+   "goal": 0.31256,
+   "coll": 0.41045,
+   "mask": 0.00562,
+   "contact": 0.12502,
+   "total": 0.87808,
+   "val_total": 1.04963
+  },
+  {
+   "pos": 0.02553,
+   "goal": 0.2787,
+   "coll": 0.40789,
+   "mask": 0.00574,
+   "contact": 0.12427,
+   "total": 0.84213,
+   "val_total": 0.99176
+  },
+  {
+   "pos": 0.02617,
+   "goal": 0.2512,
+   "coll": 0.40731,
+   "mask": 0.00567,
+   "contact": 0.12347,
+   "total": 0.81382,
+   "val_total": 1.04146
+  },
+  {
+   "pos": 0.02578,
+   "goal": 0.22378,
+   "coll": 0.39334,
+   "mask": 0.00563,
+   "contact": 0.12278,
+   "total": 0.77131,
+   "val_total": 1.06712
+  },
+  {
+   "pos": 0.02512,
+   "goal": 0.19521,
+   "coll": 0.38918,
+   "mask": 0.00557,
+   "contact": 0.12162,
+   "total": 0.73669,
+   "val_total": 1.04267
+  },
+  {
+   "pos": 0.02456,
+   "goal": 0.16026,
+   "coll": 0.37452,
+   "mask": 0.00548,
+   "contact": 0.11937,
+   "total": 0.68418,
+   "val_total": 1.15292
+  },
+  {
+   "pos": 0.0243,
+   "goal": 0.13675,
+   "coll": 0.36999,
+   "mask": 0.00549,
+   "contact": 0.11983,
+   "total": 0.65637,
+   "val_total": 1.187
+  },
+  {
+   "pos": 0.02456,
+   "goal": 0.1111,
+   "coll": 0.3575,
+   "mask": 0.00547,
+   "contact": 0.11725,
+   "total": 0.61588,
+   "val_total": 1.22364
+  },
+  {
+   "pos": 0.0231,
+   "goal": 0.08338,
+   "coll": 0.34729,
+   "mask": 0.00538,
+   "contact": 0.11576,
+   "total": 0.57491,
+   "val_total": 1.32323
+  },
+  {
+   "pos": 0.02214,
+   "goal": 0.06753,
+   "coll": 0.33793,
+   "mask": 0.00533,
+   "contact": 0.11476,
+   "total": 0.54769,
+   "val_total": 1.46552
+  }
+ ],
+ "goal_tau_mm": 5.0
+}

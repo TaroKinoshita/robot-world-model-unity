@@ -52,12 +52,16 @@ public class RobotRasterizer
     /// <summary>depth(W*H、行 0 = 画像の上、0 = 何も無い)に描く</summary>
     public void Render(float[] q, Camera cam, int W, int H, bool eefOnly, float[] depth)
     {
+        Render(q, cam.worldToCameraMatrix, cam.projectionMatrix, cam.nearClipPlane, W, H, eefOnly, depth);
+    }
+
+    /// <summary>カメラの行列を直接渡す版(Unity の API を呼ばないので、別スレッドから呼べる。ActionRerenderer 用)</summary>
+    public void Render(float[] q, Matrix4x4 V, Matrix4x4 P, float near, int W, int H, bool eefOnly, float[] depth)
+    {
         int L = kin.LinkNames.Length;
         var pos = new Vector3[L]; var rot = new Quaternion[L];
         kin.LinkPoses(q, pos, rot);
-        Matrix4x4 V = cam.worldToCameraMatrix, P = cam.projectionMatrix;
         Matrix4x4 PV = P * V;
-        float near = cam.nearClipPlane;
         System.Array.Clear(depth, 0, depth.Length);
         var zbuf = new float[W * H];
         for (int i = 0; i < zbuf.Length; i++) zbuf[i] = float.PositiveInfinity;

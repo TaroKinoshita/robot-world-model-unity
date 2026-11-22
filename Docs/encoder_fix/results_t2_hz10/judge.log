@@ -1,0 +1,32 @@
+<string>:52: RuntimeWarning: invalid value encountered in scalar divide
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_test_judge.py:52: RuntimeWarning: Mean of empty slice
+  for k in bs: bs[k].append(np.nanmean([x[k] for x in ss]))
+# test の仮説判定（45 シーンペア、seed 5 個、protocol 追記 8）
+
+- H1（num）：**inconclusive** — pos_err_mm 低下 +1.367 [-1.281, +4.064]（マージン 3.0）、goal_auprc 低下 +0.062 [-0.011, +0.121]（マージン 0.05）、ranking_acc 低下 +0.171 [+0.032, +0.312]（マージン 0.05）
+- H1（img）：**inconclusive** — pos_err_mm 低下 -1.262 [-3.895, +1.207]（マージン 3.0）、goal_auprc 低下 -0.076 [-0.132, +0.010]（マージン 0.05）、ranking_acc 低下 +0.114 [+0.016, +0.214]（マージン 0.05）
+- H2（num、coll_auprc 腕全体 − 手先）：**not supported** — +0.036 [-0.002, +0.073]、Holm p = 0.064
+- H2（img、coll_auprc 腕全体 − 手先）：**not supported** — -0.003 [-0.023, +0.020]、Holm p = 0.617
+- H4（num）：**not supported** — 衝突率の低下 +0.062 [+0.004, +0.133]、regret の低下 +0.062 [+0.004, +0.133]
+- H4（img）：**not supported** — 衝突率の低下 +0.022 [-0.004, +0.049]、regret の低下 +0.022 [-0.004, +0.049]
+
+## H5（主 = balanced、副 = AUROC）
+
+| モデル | seed | wrist_down 側 | wrist_up 側 | balanced | AUROC | 両方同じ組の c_up − c_down |
+|---|---|---|---|---|---|---|
+| full_num | 0 | 0.923 | 1.000 | 0.962 | 0.947 | +0.007 |
+| full_num | 1 | 0.769 | 1.000 | 0.885 | 0.959 | +0.068 |
+| full_num | 2 | 0.846 | 1.000 | 0.923 | 0.953 | +0.121 |
+| full_num | 3 | 0.692 | 1.000 | 0.846 | 0.959 | +0.038 |
+| full_num | 4 | 0.769 | 1.000 | 0.885 | 0.941 | +0.094 |
+| full_img | 0 | 0.154 | 1.000 | 0.577 | 0.935 | +0.099 |
+| full_img | 1 | 0.000 | 1.000 | 0.500 | 0.888 | +0.149 |
+| full_img | 2 | 0.000 | 1.000 | 0.500 | 0.834 | +0.116 |
+| full_img | 3 | 0.769 | 1.000 | 0.885 | 0.947 | +0.079 |
+| full_img | 4 | 0.077 | 1.000 | 0.538 | 0.911 | +0.114 |
+
+| モデル | wrist_down 側 | wrist_up 側 | **balanced** | p（≤ 0.5）/ Holm | 判定 | AUROC（副） | 組 down / up |
+|---|---|---|---|---|---|---|---|
+| full_num | 0.800 [0.400, 1.000] | 1.000 [1.000, 1.000] | **0.900 [0.700, 1.000]** | 0.007 / 0.015 | **supported** | 0.951 [0.738, 1.000] | 13 / 13 |
+| full_img | 0.200 [0.000, 0.286] | 1.000 [1.000, 1.000] | **0.600 [0.500, 0.643]** | 0.038 / 0.038 | **inconclusive** | 0.903 [0.664, 0.990] | 13 / 13 |
+

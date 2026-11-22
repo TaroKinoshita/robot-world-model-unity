@@ -116,6 +116,8 @@ class WMDataset(Dataset):
             self.kinds = json.loads(e.attrs["kinds"])
             self.lmax = h["actions/eef_num"].shape[1]
             self.raster_steps = h["actions/raster_steps"][:]
+            # protocol 追記 14（wm_cache_resample.py）: 枚数が action ごとに違うキャッシュ。無ければ全部 frames 枚
+            self.raster_len = h["actions/raster_len"][:] if "raster_len" in h["actions"] else None
             self.cache_version = str(h.attrs.get("version", ""))
         self.pair_ids = pair_ids
         ex_set, fb_set = load_excluded(self.path) if exclude else (set(), set())
@@ -179,8 +181,15 @@ class WMDataset(Dataset):
             key = "eef_num" if self.rep == "eef_num" else "full_num"
             a = np.asarray(self._get("actions", key, ai), np.float32)
             if self.num_steps == "raster":
-                x["action"] = torch.from_numpy(a[self.raster_steps[ai]])
-                x["action_len"] = self.frames
+                if self.raster_len is None:
+                    x["action"] = torch.from_numpy(a[self.raster_steps[ai]])
+                    x["action_len"] = self.frames
+                else:   # 本当の枚数のあとは 0 で埋める（1D CNN は action_len までしか使わない）
+                    n = int(self.raster_len[ai])
+                    v = np.zeros((self.frames, a.shape[1]), np.float32)
+                    v[:n] = a[self.raster_steps[ai][:n]]
+                    x["action"] = torch.from_numpy(v)
+                    x["action_len"] = n
             else:
                 x["action"] = torch.from_numpy(a)
                 x["action_len"] = int(self._get("actions", "num_len", ai))
@@ -188,7 +197,7 @@ class WMDataset(Dataset):
             pre = "eef" if self.rep == "eef_img" else "full"
             x["action_mask"] = torch.from_numpy(np.asarray(self._get("actions", f"{pre}_mask", ai)))                       # (T, R, R) uint8
             x["action_depth"] = torch.from_numpy(np.asarray(self._get("actions", f"{pre}_depth_mm", ai)).astype(np.int16))  # (T, R, R) mm
-            x["action_len"] = self.frames
+            x["action_len"] = self.frames if self.raster_len is None else int(self.raster_len[ai])   # 画像は埋めた時刻が 0（mask・depth とも）
         g = self.goal_xz[si]
         x["goal_xz"] = torch.from_numpy(g.astype(np.float32))
         x["goal_uv"] = torch.from_numpy(self.project(np.array([g[0], 0.773, g[1]])))

@@ -1,0 +1,53 @@
+===== P15 sweep t3_ss5 2026-11-22 15:55:15  device cuda  torch 2.5.1+cu121  runs 20
+cache C:\UnityProjects\PerceptionTestHDRP\Episodes\_task3_v1\_cache\wm_128xhz10.h5  pairs train 210 / val 45 / test 45  excluded 0
+--- [1/20] eef_img__base__raster__lr0.0003__s0__es100__ss__t3
+--- [2/20] full_img__base__raster__lr0.0003__s0__es100__ss__t3
+--- [3/20] eef_num__base__raster__lr0.001__s0__es100__ss__t3
+--- [4/20] full_num__base__raster__lr0.001__s0__es100__ss__t3
+--- [5/20] eef_img__base__raster__lr0.0003__s1__es100__ss__t3
+--- [6/20] full_img__base__raster__lr0.0003__s1__es100__ss__t3
+--- [7/20] eef_num__base__raster__lr0.001__s1__es100__ss__t3
+--- [8/20] full_num__base__raster__lr0.001__s1__es100__ss__t3
+--- [9/20] eef_img__base__raster__lr0.0003__s2__es100__ss__t3
+--- [10/20] full_img__base__raster__lr0.0003__s2__es100__ss__t3
+--- [11/20] eef_num__base__raster__lr0.001__s2__es100__ss__t3
+--- [12/20] full_num__base__raster__lr0.001__s2__es100__ss__t3
+--- [13/20] eef_img__base__raster__lr0.0003__s3__es100__ss__t3
+--- [14/20] full_img__base__raster__lr0.0003__s3__es100__ss__t3
+--- [15/20] eef_num__base__raster__lr0.001__s3__es100__ss__t3
+--- [16/20] full_num__base__raster__lr0.001__s3__es100__ss__t3
+--- [17/20] eef_img__base__raster__lr0.0003__s4__es100__ss__t3
+  [eef_img__base__raster__lr0.0003__s4__es100__ss__t3] epoch   1  train 2.3211  val 1.5444
+  [eef_img__base__raster__lr0.0003__s4__es100__ss__t3] epoch  10  train 1.2042  val 1.3451
+  [eef_img__base__raster__lr0.0003__s4__es100__ss__t3] epoch 17: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s4__es100__ss__t3] early stopping: best epoch 9（val 1.3356）
+  [eef_img__base__raster__lr0.0003__s4__es100__ss__t3] done 230s params 1,877,323  TRAIN A pos 32.7 goal 0.183 | B pos 32.7 goal 0.183 coll 0.261 | val 1.3356
+--- [18/20] full_img__base__raster__lr0.0003__s4__es100__ss__t3
+  [full_img__base__raster__lr0.0003__s4__es100__ss__t3] epoch   1  train 2.3188  val 1.5557
+  [full_img__base__raster__lr0.0003__s4__es100__ss__t3] epoch  10  train 1.1211  val 1.3528
+  [full_img__base__raster__lr0.0003__s4__es100__ss__t3] epoch  20  train 0.6182  val 0.7635
+  [full_img__base__raster__lr0.0003__s4__es100__ss__t3] epoch  30  train 0.3097  val 0.6437
+  [full_img__base__raster__lr0.0003__s4__es100__ss__t3] epoch  40  train 0.2140  val 0.7406
+  [full_img__base__raster__lr0.0003__s4__es100__ss__t3] epoch 42: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s4__es100__ss__t3] early stopping: best epoch 34（val 0.5520）
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_encoder_study.py:306: RuntimeWarning: overflow encountered in exp
+  p = np.clip(1 / (1 + np.exp(-(GOAL_RADIUS - d) / tau)), 1e-6, 1 - 1e-6)
+  [full_img__base__raster__lr0.0003__s4__es100__ss__t3] done 574s params 1,877,323  TRAIN A pos 14.4 goal 0.998 | B pos 14.4 goal 0.998 coll 0.992 | val 0.5520
+--- [19/20] eef_num__base__raster__lr0.001__s4__es100__ss__t3
+  [eef_num__base__raster__lr0.001__s4__es100__ss__t3] epoch   1  train 1.8631  val 1.6482
+  [eef_num__base__raster__lr0.001__s4__es100__ss__t3] epoch  10  train 1.1959  val 1.3403
+  [eef_num__base__raster__lr0.001__s4__es100__ss__t3] epoch  20  train 1.0796  val 1.1804
+  [eef_num__base__raster__lr0.001__s4__es100__ss__t3] epoch  30  train 0.9479  val 1.1527
+  [eef_num__base__raster__lr0.001__s4__es100__ss__t3] epoch  40  train 0.8863  val 1.0738
+  [eef_num__base__raster__lr0.001__s4__es100__ss__t3] epoch 47: 8 epoch 改善なしで打ち切り
+  [eef_num__base__raster__lr0.001__s4__es100__ss__t3] early stopping: best epoch 39（val 1.0156）
+  [eef_num__base__raster__lr0.001__s4__es100__ss__t3] done 321s params 1,698,826  TRAIN A pos 36.2 goal 0.485 | B pos 36.2 goal 0.485 coll 0.476 | val 1.0156
+--- [20/20] full_num__base__raster__lr0.001__s4__es100__ss__t3
+  [full_num__base__raster__lr0.001__s4__es100__ss__t3] epoch   1  train 1.8947  val 1.7400
+  [full_num__base__raster__lr0.001__s4__es100__ss__t3] epoch  10  train 0.9135  val 1.3735
+  [full_num__base__raster__lr0.001__s4__es100__ss__t3] epoch  20  train 0.7651  val 0.8318
+  [full_num__base__raster__lr0.001__s4__es100__ss__t3] epoch  30  train 0.6700  val 0.8779
+  [full_num__base__raster__lr0.001__s4__es100__ss__t3] epoch 36: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s4__es100__ss__t3] early stopping: best epoch 28（val 0.7973）
+  [full_num__base__raster__lr0.001__s4__es100__ss__t3] done 249s params 1,718,666  TRAIN A pos 39.7 goal 0.740 | B pos 39.7 goal 0.740 coll 0.749 | val 0.7973
+===== P15 sweep t3_ss5 finished 2026-11-22 16:18:49
