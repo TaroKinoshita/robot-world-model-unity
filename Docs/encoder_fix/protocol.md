@@ -242,3 +242,20 @@
   - test：各条件 1 回だけ `wm_predict.py --split test` を回し、`wm_test_judge.py`（環境変数 `WMJ_RUNS`・`WMJ_CACHE`・`WMJ_TAG`）で判定した。25 枚の条件を同じ手順で判定し直すと、既存の判定（Task 2 の H5：数値 0.900・画像 0.623、Task 3：1.000）と一致した
   - 表：`Learning/wm_sampling_table.py` → `Docs/metrics_table/metrics_sampling.md`。図：`Learning/fig_simple.py` → `Docs/figures_simple/`
 - **H5 の判定ルールを決めた時期について（記録の明確化）**：仮説（H1〜H5）はデータを作る前に書いた。ただし Task 1 の H5 の主指標を balanced にしたのは、val と H5 評価専用セットの結果を見たあと、test を見る前（追記 7・8）。論文の方法の章ではこの順番どおりに書く
+
+### 追記 15（2026-11-30、CNN の作りの比較を回す前に書いた。探索的な追加実験。test は使わない）
+
+- 背景：指導教員（2026-11-24 前後）から「似た先行研究の CNN の作りと比べること」と言われた。文献での比較は `Docs/thesis_prep/04_cnn_comparison_ja.md`、計画は `Docs/thesis_prep/07_cnn_experiment_plan_ja.md`。今の本番は、自作の 5 層 CNN（CoordConv ＋ spatial softmax、Levine et al. 2016 型）で、シーンと action を別々にベクトルにしてから合わせる（late fusion）。先行研究では、(A) より深い標準の CNN（ResNet-18 を一から学習し、spatial softmax・GroupNorm に替えたもの。Chi et al. 2023 Diffusion Policy、Mandlekar et al. 2021 robomimic）と、(B) 特徴マップの形のまま合わせる作り（mid fusion。Khansari et al. 2020、Finn et al. 2016）が使われている
+- **比べる作り**（どれも、本番から 1 か所だけ変える。腕全体・画像の 1 モデルだけ）
+  - ① 本番：`results_main_v1v2_ckpt` の `full_img`（seed 0〜4）をそのまま使う。回し直さない
+  - ② **`enc=res18`**：シーンと action の 2D CNN の本体だけを ResNet-18（torchvision、`weights=None`、BatchNorm → GroupNorm（チャンネル 16 個で 1 グループ）、最初の畳み込みの入力チャンネルだけ入力に合わせる）に替える。前後は本番と同じ：入力に座標 2ch を足す（CoordConv）、ResNet の最後の特徴マップ（512ch、4×4）を 1×1 の畳み込みで 64 枚にし、本番と同じ spatial softmax ＋ 平均 → 線形 → 128。late fusion のまま
+  - ③ **`enc=mid`**：action の枝だけを変える。シーン（4 + 座標 2ch）と action（50 + 座標 2ch）を、本番と同じ最初の 4 層（32×32、128ch）で別々に読み、チャンネル方向に重ねて（256ch）、畳み込み 1 層（3×3、128ch、GroupNorm、SiLU）＋ 本番の最後の層（3×3、64ch）→ spatial softmax ＋ 平均 → 128 を action の特徴にする。シーンの枝（本番の SS）とゴールの枝・まとめの全結合は本番と同じ（追記 11 の fused と同じく、シーンの枝は残す）
+  - ④ **`enc=fused_nogoal`**：追記 11 の fused からゴールの絵（ヒートマップ 1ch）だけを外す（シーン 4ch ＋ action 50ch を最初から重ねて 1 つの SS で読む）。追記 11 の改善が「重ねたこと」によるものかを見る対照
+  - 時間があれば（12/7 以降、②〜④ が全部終わってから。やらなくても ②〜④ の結論は変えない）：⑤ ResNet-18 ＋ mid fusion、⑥ 腕全体・数値でシーンの CNN だけ ResNet-18
+- **固定するもの**：データ `Episodes/_main_v1v2/_cache/wm_128x25.h5`（25 枚の等間隔）と分け方（train 358・val 77・test 76）、損失、学習の設定（本番 `main_ss5` と同じ：AdamW、lr 3e-4、バッチ 16、`--epochs 40`、cosine、毎 epoch val、val loss 最小の重み、patience 8）、seed 0〜4。パラメータ数はそろえない（② は大きさを変えること自体が比べたいこと）。全部の作りの数を記録する
+- **評価**（test は使わない）：学習の val の予測と、保存した重みで H5 評価専用セット（`Episodes/_h5_v1`）の予測（`wm_predict.py`）を作る
+  - **主な指標**：H5 評価専用セットでの H5 の balanced（追記 8 と同じ計算、5 seed の平均）の、① との差。95% CI はシーンペア単位の対応ありブートストラップ 2000 回（`wm_fused_compare.py` と同じ計算）
+  - 判断：差の 95% CI の下限 > 0 なら「良くなった」、上限 < 0 なら「悪くなった」、それ以外は「差は分からない」。②〜④ の 3 つの比較に Holm の補正をかけた結果も並べる（ブートストラップの両側 p 値）
+  - 副の指標：val での H5 の balanced、H5 の AUROC（副、追記 8）、wrist_down 側・wrist_up 側の値、val の衝突 AUPRC（Task B）と位置の誤差（Task A）
+- **位置づけ**：探索的な追加実験。本番の判定（H1〜H5）は変えない。どの作りが良くても、本番の結果は差し替えない。結果は全部報告する
+- 実行：`--plan cnn_cmp`（②〜④ × seed 0〜4 = 15 run、tag `cnn`）、出力 `Docs/encoder_fix/results_cnn_cmp`。最初に 1 epoch・学習ペア 25% で動くかと時間を確かめる（`--plan cnn_smoke`、結果は使わない）
