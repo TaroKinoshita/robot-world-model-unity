@@ -259,3 +259,9 @@
   - 副の指標：val での H5 の balanced、H5 の AUROC（副、追記 8）、wrist_down 側・wrist_up 側の値、val の衝突 AUPRC（Task B）と位置の誤差（Task A）
 - **位置づけ**：探索的な追加実験。本番の判定（H1〜H5）は変えない。どの作りが良くても、本番の結果は差し替えない。結果は全部報告する
 - 実行：`--plan cnn_cmp`（②〜④ × seed 0〜4 = 15 run、tag `cnn`）、出力 `Docs/encoder_fix/results_cnn_cmp`。最初に 1 epoch・学習ペア 25% で動くかと時間を確かめる（`--plan cnn_smoke`、結果は使わない）
+- **実行の記録（2026-11-30、結果を見たあとに書いた記録。決め事は変えていない）**
+  - 学習：ノートの RTX 4060（PyTorch 2.5.1+cu121）。`cnn_cmp`（②〜④ × 5 seed）は 00:42〜09:41、続けて `cnn_extra`（⑥ × 5 seed）は 09:41〜10:27。ログは `Docs/encoder_fix/train_cnn_cmp.log`、エラーなし。最初の数 run は、別の GPU の作業と取り合って遅かった（途中でその作業を止めた。結果には関係しない）
+  - ⑤（ResNet-18 ＋ mid fusion）は回していない。⑥ は「時間があれば」の項目として、②〜④ が全部終わってから回した
+  - H5 評価専用セットの予測：`wm_predict.py --runs Docs/encoder_fix/results_cnn_cmp --tag cnn --cache Episodes/_h5_v1/_cache/wm_128x25.h5 --name h5_v1`（20 run）。表は `Learning/wm_cnn_compare.py` → `results_cnn_cmp/compare.md`・`compare.json`。やさしい要約は `results_cnn_cmp/summary.md`
+  - 結果（H5 評価専用セットの balanced、① との差 [95% CI]、Holm 補正後 p）：② +0.041 [+0.007, +0.074]、p = 0.017 ／ ③ +0.242 [+0.191, +0.300]、p < 0.001 ／ ④ +0.116 [+0.080, +0.157]、p < 0.001。⑥ は数値の本番との差 −0.145 [−0.190, −0.102]
+  - test は使っていない。本番の判定（H1〜H5）は変えていない

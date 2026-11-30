@@ -185,6 +185,59 @@ class SSImgEnc(nn.Module):
         return self.out(torch.cat([ex, ey, f.mean((2, 3))], 1))
 
 
+def coord(x):
+    """CoordConv（Liu et al. 2018）: 各画素の x, y（−1〜1）を 2ch 足す"""
+    B, _, H, W = x.shape
+    gy, gx = torch.meshgrid(torch.linspace(-1, 1, H, device=x.device), torch.linspace(-1, 1, W, device=x.device), indexing="ij")
+    return torch.cat([x, gx.expand(B, 1, H, W), gy.expand(B, 1, H, W)], 1)
+
+
+class SSHead(nn.Module):
+    """SSImgEnc の後半と同じ: spatial softmax（期待位置 x, y）＋ 平均 → 線形 → d"""
+    def __init__(self, k=64, d=D):
+        super().__init__()
+        self.log_temp = nn.Parameter(torch.zeros(1))
+        self.out = nn.Sequential(nn.Linear(3 * k, d), nn.SiLU())
+
+    def forward(self, f):
+        b, k, h, w = f.shape
+        p = torch.softmax(f.flatten(2) / self.log_temp.exp(), -1).view(b, k, h, w)
+        ex = (p.sum(2) * torch.linspace(-1, 1, w, device=f.device)).sum(-1)
+        ey = (p.sum(3) * torch.linspace(-1, 1, h, device=f.device)).sum(-1)
+        return self.out(torch.cat([ex, ey, f.mean((2, 3))], 1))
+
+
+class Res18SSEnc(nn.Module):
+    """protocol 追記 15 ②: SSImgEnc の畳み込みの本体だけを ResNet-18 に替えたもの（Chi et al. 2023 Diffusion Policy と同じく
+    一から学習・BatchNorm → GroupNorm）。前後（座標 2ch、spatial softmax ＋ 平均 → 128）は SSImgEnc と同じ"""
+    def __init__(self, cin, d=D, k=64):
+        super().__init__()
+        import torchvision
+        r = torchvision.models.resnet18(weights=None, norm_layer=lambda c: nn.GroupNorm(c // 16, c))
+        r.conv1 = nn.Conv2d(cin + 2, 64, 7, 2, 3, bias=False)          # 入力のチャンネル数だけ合わせる
+        self.body = nn.Sequential(r.conv1, r.bn1, r.relu, r.maxpool, r.layer1, r.layer2, r.layer3, r.layer4)   # 128 → 4 px、512ch
+        self.proj = nn.Conv2d(512, k, 1)
+        self.head = SSHead(k, d)
+
+    def forward(self, x):
+        return self.head(self.proj(self.body(coord(x))))
+
+
+class MidFusionEnc(nn.Module):
+    """protocol 追記 15 ③: シーンと action を SSImgEnc の最初の 4 層（32×32、128ch）で別々に読み、重ねてから
+    畳み込み 1 層 ＋ SSImgEnc の最後の層 → spatial softmax（Khansari et al. 2020、Finn et al. 2016 の「途中で合わせる」）"""
+    def __init__(self, c_obs, c_act, d=D, k=64):
+        super().__init__()
+        def tower(ci):
+            return nn.Sequential(conv(ci + 2, 32), conv(32, 64), conv(64, 96, 1), conv(96, 128, 1))
+        self.t_obs, self.t_act = tower(c_obs), tower(c_act)
+        self.post = nn.Sequential(conv(256, 128, 1), nn.Conv2d(128, k, 3, 1, 1))
+        self.head = SSHead(k, d)
+
+    def forward(self, obs, act):
+        return self.head(self.post(torch.cat([self.t_obs(coord(obs)), self.t_act(coord(act))], 1)))
+
+
 class StudyWM(nn.Module):
     """P14 の SmokeWM と同じ構造。action エンコーダだけ差し替える。cube=True は診断 Q4 専用（箱の初期位置・向きを渡す）"""
     def __init__(self, rep, enc, frames, num_dim=None, num_mean=None, num_std=None, pos_mean=(0, 0, 0), cube=False, d=D, spatial=False):
@@ -200,6 +253,16 @@ class StudyWM(nn.Module):
         elif enc == "fused":     # 画像だけ: 初期画像 4ch + ゴール 1ch + action 50ch を最初から重ねて 1 つの CNN（Action Image・Transporter の考え方）
             assert not num, "fused は画像の action 専用"
             self.act = Img(4 + 1 + 2 * frames, d)
+        elif enc == "fused_nogoal":   # protocol 追記 15 ④: fused からゴールの絵だけを外す（初期画像 4ch + action 50ch）
+            assert not num
+            self.act = Img(4 + 2 * frames, d)
+        elif enc == "mid":            # protocol 追記 15 ③: action の枝だけ、シーンと 32×32 の特徴マップで合わせる
+            assert not num and spatial
+            self.act = MidFusionEnc(4, 2 * frames, d)
+        elif enc == "res18":          # protocol 追記 15 ②: シーンと action の 2D CNN の本体を ResNet-18 に
+            assert spatial
+            self.obs = Res18SSEnc(4, d)
+            self.act = NumEnc(num_dim, num_mean, num_std, d) if num else Res18SSEnc(2 * frames, d)
         else:
             tok = NumTokens(num_dim, num_mean, num_std, d) if num else ImgTokens(d)
             self.act = SeqEnc(tok, enc, d)
@@ -220,8 +283,12 @@ class StudyWM(nn.Module):
             g.append(b["cube"])
         zg = self.goal(torch.cat(g, 1))
         num = self.rep.endswith("_num")
-        if self.enc == "base":
+        if self.enc in ("base", "res18"):
             za = self.act(b["action"], b["action_len"]) if num else self.act(b["action"].flatten(1, 2))
+        elif self.enc == "fused_nogoal":
+            za = self.act(torch.cat([b["obs"], b["action"].flatten(1, 2)], 1))
+        elif self.enc == "mid":
+            za = self.act(b["obs"], b["action"].flatten(1, 2))
         elif self.enc == "fused":
             R = b["obs"].shape[-1]
             za = self.act(torch.cat([b["obs"], goal_heatmap(b["goal_uv"], R), b["action"].flatten(1, 2)], 1))
@@ -494,6 +561,17 @@ def plan(which, epochs):
         for frac in [0.25, 0.5]:
             for rep in ["eef_img", "full_img"]:
                 P.append(dict(rep=rep, enc="fused", steps="raster", lr=3e-4, seed=0, epochs=epochs, frac=frac))
+    elif which in ("cnn_cmp", "cnn_smoke"):   # protocol 追記 15（探索的、test は使わない）: 腕全体・画像で CNN の作りを比べる。② res18、③ mid、④ fused_nogoal
+        smoke = which == "cnn_smoke"
+        for seed in ([0] if smoke else [0, 1, 2, 3, 4]):
+            for enc in ["res18", "mid", "fused_nogoal"]:
+                c = dict(rep="full_img", enc=enc, steps="raster", lr=3e-4, seed=seed, epochs=epochs, es=True, patience=8, spatial=True, tag="cnn")
+                if smoke:
+                    c["frac"] = 0.25; c["tag"] = "cnnsmoke"
+                P.append(c)
+    elif which == "cnn_extra":   # protocol 追記 15 ⑥（時間があれば）: 腕全体・数値で、シーンの CNN だけ ResNet-18
+        for seed in [0, 1, 2, 3, 4]:
+            P.append(dict(rep="full_num", enc="res18", steps="raster", lr=1e-3, seed=seed, epochs=epochs, es=True, patience=8, spatial=True, tag="cnn"))
     elif which == "params":   # パラメータ数だけ数える
         pass
     return P
