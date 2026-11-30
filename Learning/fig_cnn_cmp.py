@@ -3,7 +3,7 @@ import json, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from pathlib import Path
 plt.rcParams['font.family']='Yu Gothic'
-D=Path(r'C:\UnityProjects\PerceptionTestHDRP\Docs\encoder_fix\results_cnn_cmp')
+D=Path(__file__).resolve().parent.parent/'Docs/encoder_fix/results_cnn_cmp'
 r=json.loads((D/'compare.json').read_text(encoding='utf-8'))['h5']
 import numpy as np
 rows=[('① 自作CNN（late）','① 本番（自作 5 層、late）','#9aa5b1'),('② ResNet-18（late）','② ResNet-18（late）','#9aa5b1'),
