@@ -1,5 +1,5 @@
 '''
-protocol 追記 15（探索的、test は使わない）: CNN の作りの比較。今の本番（① late fusion、自作 5 層）と
+protocol 追記 15・16（探索的、test は使わない）: CNN の作りの比較。⑦ 数値の mid（敷きつめ）・⑧ 手先・画像の mid も（追記 16）。今の本番（① late fusion、自作 5 層）と
 ② res18・③ mid・④ fused_nogoal（腕全体・画像）、⑥ 腕全体・数値 res18 を、H5 評価専用セット（主）と val で比べる。
 H5 の balanced（主）と AUROC（副）は wm_fused_compare と同じ計算。CI はシーンペア単位の対応ありブートストラップ 2000 回。
 ②〜④ の H5 セットの balanced の差には、ブートストラップの両側 p 値で Holm の補正もかける。
@@ -32,9 +32,13 @@ ARMS = {
     '（参考）early fusion（ゴールの絵あり、追記 11）': ('full_img', FUSED, 'full_img__fused__', '__fused'),
     '（参考）数値・本番': ('full_num', BASE, 'full_num__base__', '__main'),
     '⑥ 数値・シーンだけ ResNet-18': ('full_num', CNN, 'full_num__res18__', '__cnn'),
+    '⑦ 数値・mid（敷きつめ、追記 16）': ('full_num', CNN, 'full_num__mid_tile__', '__cnn'),
+    '（参考）手先・画像・本番': ('eef_img', BASE, 'eef_img__base__', '__main'),
+    '⑧ 手先・画像・mid（追記 16）': ('eef_img', CNN, 'eef_img__mid__', '__cnn'),
 }
+EXTRA = [('⑦ 数値・mid（敷きつめ、追記 16）', '③ mid fusion')]   # 同じ形式の本番以外と比べる組
 TESTED = ['② ResNet-18（late）', '③ mid fusion', '④ early fusion（ゴールの絵なし）']
-REF = {'full_img': '① 本番（自作 5 層、late）', 'full_num': '（参考）数値・本番'}
+REF = {'full_img': '① 本番（自作 5 層、late）', 'full_num': '（参考）数値・本番', 'eef_img': '（参考）手先・画像・本番'}
 
 
 def load(arm, where):
@@ -81,7 +85,14 @@ def table(name, truth, pairs, arms):
         res[a] = r
         rows.append(f'| {a} | {len(its[a])} | {pt[a][0]:.3f} {ci(bt[a][:, 0])} | {diff} | {pt[a][1]:.3f} | '
                     + ' / '.join(f'{x:.3f}' for x in r['per_seed_bal']) + ' |')
+    for a, b in EXTRA:
+        if a in its and b in its:
+            d = bt[a][:, 0] - bt[b][:, 0]; dd = pt[a][0] - pt[b][0]
+            p = float(min(1.0, 2 * min((d <= 0).mean(), (d >= 0).mean())))
+            res[f'{a} − {b}'] = dict(diff=float(dd), diff_lo=float(np.nanpercentile(d, 2.5)), diff_hi=float(np.nanpercentile(d, 97.5)), p=p)
+            rows.append(f'| {a} − {b} | | | {dd:+.3f} {ci(d)} | | |')
     md = [f'### {"H5 評価専用セット" if name == "h5" else "val"}（{len(vp)} シーンペア）', '',
+          '*手先のモデルは matched pair の 2 本に同じ入力を受けるので、手先の行の balanced は判断に使わない（追記 16）。*', '',
           '| 作り | seed | balanced（主） | 差（− 同じ形式の本番） | AUROC（副） | seed ごとの balanced |', '|---|---|---|---|---|---|', *rows, '']
     return '\n'.join(md), res
 
@@ -116,18 +127,24 @@ def val_metrics():
         R = [json.loads(f.read_text(encoding='utf-8')) for f in fs]
         g = lambda f: np.array([f(r) for r in R], float)
         out[a] = {'n': len(R), 'params': R[0]['params'], 'coll': g(lambda r: r['val']['B']['coll_auprc']),
-                  'pos': g(lambda r: r['val']['A']['pos_err_mm']), 'best': g(lambda r: r['best_epoch'] or np.nan),
+                  'pos': g(lambda r: r['val']['A']['pos_err_mm']), 'goal': g(lambda r: r['val']['A']['goal_from_pos_auprc']), 'best': g(lambda r: r['best_epoch'] or np.nan),
                   'sec': g(lambda r: r['train_sec'])}
     md = ['### val のほかの指標（学習のときの記録、5 seed の平均 ± 標準偏差）', '',
-          '| 作り | パラメータ数 | 衝突 AUPRC（Task B） | 位置の誤差 mm（Task A） | best epoch | 学習時間（分） |', '|---|---|---|---|---|---|']
+          '| 作り | パラメータ数 | 衝突 AUPRC（Task B） | 位置の誤差 mm（Task A） | goal AUPRC（Task A、予測位置から） | best epoch | 学習時間（分） |', '|---|---|---|---|---|---|---|']
     for a, v in out.items():
         f = lambda x, k=3: f'{np.nanmean(x):.{k}f} ± {np.nanstd(x):.{k}f}'
-        md.append(f"| {a} | {v['params']:,} | {f(v['coll'])} | {f(v['pos'], 1)} | {f(v['best'], 1)} | {np.nanmean(v['sec']) / 60:.1f} |")
+        md.append(f"| {a} | {v['params']:,} | {f(v['coll'])} | {f(v['pos'], 1)} | {f(v['goal'])} | {f(v['best'], 1)} | {np.nanmean(v['sec']) / 60:.1f} |")
+    md += ['', '#### 腕全体 − 手先（画像、val、5 seed の平均の差。記述だけ、H1・H2 の判定はしない。追記 16）', '',
+           '| 合わせ方 | 衝突 AUPRC の差（Task B） | 位置の誤差の差 mm（Task A、負 = 腕全体が良い） | goal AUPRC の差（Task A） |', '|---|---|---|---|']
+    for lab, fa, ea in [('late（本番）', '① 本番（自作 5 層、late）', '（参考）手先・画像・本番'), ('mid fusion', '③ mid fusion', '⑧ 手先・画像・mid（追記 16）')]:
+        if fa in out and ea in out:
+            dm = lambda k: np.nanmean(out[fa][k]) - np.nanmean(out[ea][k])
+            md.append(f"| {lab} | {dm('coll'):+.3f} | {dm('pos'):+.1f} | {dm('goal'):+.3f} |")
     return '\n'.join(md) + '\n', {a: {k: (x.tolist() if hasattr(x, 'tolist') else x) for k, x in v.items()} for a, v in out.items()}
 
 
 def main():
-    md = ['# CNN の作りの比較（protocol 追記 15、探索的、test は使っていない）', '',
+    md = ['# CNN の作りの比較（protocol 追記 15・16、探索的、test は使っていない）', '',
           '- 主な判断：H5 評価専用セットの balanced の、同じ形式の本番との差の 95% CI（下限 > 0 = 良くなった、上限 < 0 = 悪くなった）', '']
     h5c = ROOT / 'Episodes/_h5_v1/_cache/wm_128x25.h5'
     t = wm_eval.load_truth(h5c); ex, _ = load_excluded(h5c)
@@ -135,7 +152,7 @@ def main():
     md.append(s)
     adj = holm(rh)
     md += ['#### 判断（主、H5 評価専用セット）', '']
-    for a in TESTED + ['⑥ 数値・シーンだけ ResNet-18']:
+    for a in TESTED + ['⑥ 数値・シーンだけ ResNet-18', '⑦ 数値・mid（敷きつめ、追記 16）'] + [f'{x} − {y}' for x, y in EXTRA]:
         if a in rh and 'diff' in rh[a]:
             md.append(f'- {a}：**{verdict(rh[a], adj.get(a))}** — 差 {rh[a]["diff"]:+.3f} [{rh[a]["diff_lo"]:+.3f}, {rh[a]["diff_hi"]:+.3f}]')
     md.append('')

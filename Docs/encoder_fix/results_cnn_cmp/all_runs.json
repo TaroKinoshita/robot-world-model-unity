@@ -1,6 +1,356 @@
 [
  {
   "config": {
+   "rep": "eef_img",
+   "enc": "mid",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 0,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "eef_img__mid__raster__lr0.0003__s0__es40__ss__cnn",
+  "params": 2354443,
+  "train_sec": 1082.2,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 17,
+  "train_loss": {
+   "pos": 0.0203,
+   "goal": 0.11545,
+   "coll": 0.31541,
+   "mask": 0.00528,
+   "contact": 0.10864,
+   "total": 0.56508
+  },
+  "val_loss": {
+   "pos": 0.02313,
+   "goal": 0.40137,
+   "coll": 0.40785,
+   "mask": 0.00564,
+   "contact": 0.12364,
+   "total": 0.96162
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 9.777668863534927,
+    "goal_auprc": 0.9844257405259242,
+    "goal_from_pos_auprc": 0.9534435751217846,
+    "mask_iou": 0.8175009246617492
+   },
+   "B": {
+    "pos_err_mm": 10.242641903460026,
+    "goal_auprc": 0.982613874789425,
+    "goal_from_pos_auprc": 0.9467846276187581,
+    "mask_iou": 0.8177291350162652,
+    "coll_auprc": 0.8573001258156355,
+    "coll_auprc_nonmp": 0.9293486569449144
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 10.828261263668537,
+    "goal_auprc": 0.777394162964071,
+    "goal_from_pos_auprc": 0.9464834560298899,
+    "mask_iou": 0.8098172506204476
+   },
+   "B": {
+    "pos_err_mm": 11.065349914133549,
+    "goal_auprc": 0.7921103402042026,
+    "goal_from_pos_auprc": 0.9484274135929728,
+    "mask_iou": 0.8049918465515401,
+    "coll_auprc": 0.8203183409789095,
+    "coll_auprc_nonmp": 0.8875114292833437
+   }
+  },
+  "goal_tau_mm": 4.5
+ },
+ {
+  "config": {
+   "rep": "eef_img",
+   "enc": "mid",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 1,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "eef_img__mid__raster__lr0.0003__s1__es40__ss__cnn",
+  "params": 2354443,
+  "train_sec": 907.8,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 15,
+  "train_loss": {
+   "pos": 0.02624,
+   "goal": 0.2485,
+   "coll": 0.34913,
+   "mask": 0.00545,
+   "contact": 0.12674,
+   "total": 0.75606
+  },
+  "val_loss": {
+   "pos": 0.03011,
+   "goal": 0.40454,
+   "coll": 0.43165,
+   "mask": 0.00598,
+   "contact": 0.14348,
+   "total": 1.01576
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 11.237160302698612,
+    "goal_auprc": 0.932898087923789,
+    "goal_from_pos_auprc": 0.9366705868402254,
+    "mask_iou": 0.8203697197430663
+   },
+   "B": {
+    "pos_err_mm": 11.708819307386875,
+    "goal_auprc": 0.9305170218712884,
+    "goal_from_pos_auprc": 0.934635236660198,
+    "mask_iou": 0.8139859216690574,
+    "coll_auprc": 0.8298739122391928,
+    "coll_auprc_nonmp": 0.906214199774643
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 12.308984063565731,
+    "goal_auprc": 0.7084542186751146,
+    "goal_from_pos_auprc": 0.9137236221761914,
+    "mask_iou": 0.8073059551810192
+   },
+   "B": {
+    "pos_err_mm": 12.669224292039871,
+    "goal_auprc": 0.7115672952728904,
+    "goal_from_pos_auprc": 0.9124257052110222,
+    "mask_iou": 0.8004669089616918,
+    "coll_auprc": 0.7901354608478638,
+    "coll_auprc_nonmp": 0.8667723614053081
+   }
+  },
+  "goal_tau_mm": 5.5
+ },
+ {
+  "config": {
+   "rep": "eef_img",
+   "enc": "mid",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 2,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "eef_img__mid__raster__lr0.0003__s2__es40__ss__cnn",
+  "params": 2354443,
+  "train_sec": 1215.4,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 17,
+  "train_loss": {
+   "pos": 0.01796,
+   "goal": 0.13539,
+   "coll": 0.35031,
+   "mask": 0.00518,
+   "contact": 0.10143,
+   "total": 0.61028
+  },
+  "val_loss": {
+   "pos": 0.02081,
+   "goal": 0.3904,
+   "coll": 0.40346,
+   "mask": 0.00553,
+   "contact": 0.11192,
+   "total": 0.93212
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 9.106426499783993,
+    "goal_auprc": 0.9684401257723112,
+    "goal_from_pos_auprc": 0.9560572621226847,
+    "mask_iou": 0.8298713062133121
+   },
+   "B": {
+    "pos_err_mm": 9.672797285020351,
+    "goal_auprc": 0.9715364668190244,
+    "goal_from_pos_auprc": 0.9495641550549669,
+    "mask_iou": 0.8261854602401334,
+    "coll_auprc": 0.818955029738905,
+    "coll_auprc_nonmp": 0.8968489861493757
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 9.844877757132053,
+    "goal_auprc": 0.7845343512993729,
+    "goal_from_pos_auprc": 0.9422855734461935,
+    "mask_iou": 0.8207792451795087
+   },
+   "B": {
+    "pos_err_mm": 10.608590207993984,
+    "goal_auprc": 0.7986095392098399,
+    "goal_from_pos_auprc": 0.9335141643470327,
+    "mask_iou": 0.8134086626402132,
+    "coll_auprc": 0.8158595311771506,
+    "coll_auprc_nonmp": 0.8912806253537207
+   }
+  },
+  "goal_tau_mm": 4.5
+ },
+ {
+  "config": {
+   "rep": "eef_img",
+   "enc": "mid",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 3,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "eef_img__mid__raster__lr0.0003__s3__es40__ss__cnn",
+  "params": 2354443,
+  "train_sec": 1075.4,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 13,
+  "train_loss": {
+   "pos": 0.02748,
+   "goal": 0.26359,
+   "coll": 0.3552,
+   "mask": 0.00562,
+   "contact": 0.1192,
+   "total": 0.77109
+  },
+  "val_loss": {
+   "pos": 0.02874,
+   "goal": 0.5002,
+   "coll": 0.39372,
+   "mask": 0.00581,
+   "contact": 0.12871,
+   "total": 1.05719
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 10.808277875185013,
+    "goal_auprc": 0.8756178103425312,
+    "goal_from_pos_auprc": 0.9328771939206175,
+    "mask_iou": 0.8156553508769547
+   },
+   "B": {
+    "pos_err_mm": 11.113855987787247,
+    "goal_auprc": 0.8849656131340121,
+    "goal_from_pos_auprc": 0.9297067523508599,
+    "mask_iou": 0.8129542233738557,
+    "coll_auprc": 0.8380124215881829,
+    "coll_auprc_nonmp": 0.9156777817992292
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 11.391625739634037,
+    "goal_auprc": 0.6264965517049013,
+    "goal_from_pos_auprc": 0.9411267498121774,
+    "mask_iou": 0.8095053731658576
+   },
+   "B": {
+    "pos_err_mm": 11.614477261900902,
+    "goal_auprc": 0.635130884182812,
+    "goal_from_pos_auprc": 0.9377138766090586,
+    "mask_iou": 0.8070692882249735,
+    "coll_auprc": 0.8108348826872084,
+    "coll_auprc_nonmp": 0.8784806594563563
+   }
+  },
+  "goal_tau_mm": 5.5
+ },
+ {
+  "config": {
+   "rep": "eef_img",
+   "enc": "mid",
+   "steps": "raster",
+   "lr": 0.0003,
+   "seed": 4,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "eef_img__mid__raster__lr0.0003__s4__es40__ss__cnn",
+  "params": 2354443,
+  "train_sec": 1297.3,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 16,
+  "train_loss": {
+   "pos": 0.02043,
+   "goal": 0.1641,
+   "coll": 0.36731,
+   "mask": 0.00522,
+   "contact": 0.11673,
+   "total": 0.6738
+  },
+  "val_loss": {
+   "pos": 0.02297,
+   "goal": 0.32598,
+   "coll": 0.41138,
+   "mask": 0.0056,
+   "contact": 0.12843,
+   "total": 0.89437
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 10.152306407690048,
+    "goal_auprc": 0.9535230489665844,
+    "goal_from_pos_auprc": 0.96232386589859,
+    "mask_iou": 0.8273774227768174
+   },
+   "B": {
+    "pos_err_mm": 10.11487003415823,
+    "goal_auprc": 0.9526484678241061,
+    "goal_from_pos_auprc": 0.9595369619138434,
+    "mask_iou": 0.8231328712781957,
+    "coll_auprc": 0.8150473798413689,
+    "coll_auprc_nonmp": 0.885843554620377
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 10.839983820915222,
+    "goal_auprc": 0.8233598234258521,
+    "goal_from_pos_auprc": 0.9476575610778739,
+    "mask_iou": 0.8182260741780543
+   },
+   "B": {
+    "pos_err_mm": 10.888663120567799,
+    "goal_auprc": 0.8207435187621744,
+    "goal_from_pos_auprc": 0.9425062100208093,
+    "mask_iou": 0.8108679275029856,
+    "coll_auprc": 0.8105461099550955,
+    "coll_auprc_nonmp": 0.8749071051808718
+   }
+  },
+  "goal_tau_mm": 4.0
+ },
+ {
+  "config": {
    "rep": "full_img",
    "enc": "fused_nogoal",
    "steps": "raster",
@@ -1048,6 +1398,356 @@
    }
   },
   "goal_tau_mm": 6.5
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "mid_tile",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 0,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "full_num__mid_tile__raster__lr0.001__s0__es40__ss__cnn",
+  "params": 2315979,
+  "train_sec": 739.5,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 25,
+  "train_loss": {
+   "pos": 0.01996,
+   "goal": 0.08435,
+   "coll": 0.22064,
+   "mask": 0.00503,
+   "contact": 0.11342,
+   "total": 0.44341
+  },
+  "val_loss": {
+   "pos": 0.02335,
+   "goal": 0.20479,
+   "coll": 0.37046,
+   "mask": 0.00579,
+   "contact": 0.13188,
+   "total": 0.73627
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 10.014682076871395,
+    "goal_auprc": 0.9876625779434827,
+    "goal_from_pos_auprc": 0.9907272736418425,
+    "mask_iou": 0.8350692169551551
+   },
+   "B": {
+    "pos_err_mm": 10.181826539337635,
+    "goal_auprc": 0.9885098516319883,
+    "goal_from_pos_auprc": 0.9899966361945645,
+    "mask_iou": 0.830693482690789,
+    "coll_auprc": 0.928215373131577,
+    "coll_auprc_nonmp": 0.9229010131907488
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 10.970191098749638,
+    "goal_auprc": 0.925626802028957,
+    "goal_from_pos_auprc": 0.9245906476680747,
+    "mask_iou": 0.8179830512406903
+   },
+   "B": {
+    "pos_err_mm": 11.041033081710339,
+    "goal_auprc": 0.9317147974842616,
+    "goal_from_pos_auprc": 0.9322935317006928,
+    "mask_iou": 0.8109825078641166,
+    "coll_auprc": 0.8428037046392964,
+    "coll_auprc_nonmp": 0.8406055360350394
+   }
+  },
+  "goal_tau_mm": 2.5
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "mid_tile",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 1,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "full_num__mid_tile__raster__lr0.001__s1__es40__ss__cnn",
+  "params": 2315979,
+  "train_sec": 729.8,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 18,
+  "train_loss": {
+   "pos": 0.03536,
+   "goal": 0.13605,
+   "coll": 0.29318,
+   "mask": 0.0066,
+   "contact": 0.12544,
+   "total": 0.59664
+  },
+  "val_loss": {
+   "pos": 0.03749,
+   "goal": 0.21607,
+   "coll": 0.33551,
+   "mask": 0.00701,
+   "contact": 0.1369,
+   "total": 0.73298
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 13.681012205779552,
+    "goal_auprc": 0.9658314021131508,
+    "goal_from_pos_auprc": 0.9521248897149188,
+    "mask_iou": 0.7876203722191933
+   },
+   "B": {
+    "pos_err_mm": 14.912519603967667,
+    "goal_auprc": 0.9633318761889689,
+    "goal_from_pos_auprc": 0.9333594851799625,
+    "mask_iou": 0.7888046414293709,
+    "coll_auprc": 0.8735886712181753,
+    "coll_auprc_nonmp": 0.8829233805902482
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 13.985810801386833,
+    "goal_auprc": 0.9100673090883087,
+    "goal_from_pos_auprc": 0.9078677315484368,
+    "mask_iou": 0.7771374191862825
+   },
+   "B": {
+    "pos_err_mm": 15.562857501208782,
+    "goal_auprc": 0.9081593951900191,
+    "goal_from_pos_auprc": 0.878703367430657,
+    "mask_iou": 0.7759913288766459,
+    "coll_auprc": 0.8350195428854721,
+    "coll_auprc_nonmp": 0.855303224839493
+   }
+  },
+  "goal_tau_mm": 5.0
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "mid_tile",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 2,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "full_num__mid_tile__raster__lr0.001__s2__es40__ss__cnn",
+  "params": 2315979,
+  "train_sec": 463.1,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 13,
+  "train_loss": {
+   "pos": 0.03755,
+   "goal": 0.17669,
+   "coll": 0.36386,
+   "mask": 0.00647,
+   "contact": 0.14654,
+   "total": 0.73111
+  },
+  "val_loss": {
+   "pos": 0.03806,
+   "goal": 0.2245,
+   "coll": 0.37014,
+   "mask": 0.00685,
+   "contact": 0.1481,
+   "total": 0.78764
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 14.878938905894756,
+    "goal_auprc": 0.9526224031001557,
+    "goal_from_pos_auprc": 0.9404668897005476,
+    "mask_iou": 0.792220027091678
+   },
+   "B": {
+    "pos_err_mm": 14.892619103193283,
+    "goal_auprc": 0.952097027257168,
+    "goal_from_pos_auprc": 0.9402381500491626,
+    "mask_iou": 0.7910577525858374,
+    "coll_auprc": 0.8212336055241485,
+    "coll_auprc_nonmp": 0.8482012092437294
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 14.931648969650269,
+    "goal_auprc": 0.9029140606257398,
+    "goal_from_pos_auprc": 0.8895058478084346,
+    "mask_iou": 0.782641518397658
+   },
+   "B": {
+    "pos_err_mm": 14.955221675336361,
+    "goal_auprc": 0.9026811233450133,
+    "goal_from_pos_auprc": 0.8917200177073952,
+    "mask_iou": 0.7785312210811567,
+    "coll_auprc": 0.8298058087186417,
+    "coll_auprc_nonmp": 0.8406040089357921
+   }
+  },
+  "goal_tau_mm": 5.0
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "mid_tile",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 3,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "full_num__mid_tile__raster__lr0.001__s3__es40__ss__cnn",
+  "params": 2315979,
+  "train_sec": 975.9,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 24,
+  "train_loss": {
+   "pos": 0.02431,
+   "goal": 0.09291,
+   "coll": 0.21633,
+   "mask": 0.00511,
+   "contact": 0.11348,
+   "total": 0.45214
+  },
+  "val_loss": {
+   "pos": 0.02594,
+   "goal": 0.21571,
+   "coll": 0.35889,
+   "mask": 0.00594,
+   "contact": 0.12654,
+   "total": 0.73302
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 11.004285886883736,
+    "goal_auprc": 0.9845208019940587,
+    "goal_from_pos_auprc": 0.979030880854769,
+    "mask_iou": 0.8303140788080873
+   },
+   "B": {
+    "pos_err_mm": 11.718781664967537,
+    "goal_auprc": 0.9869111989481032,
+    "goal_from_pos_auprc": 0.9728352279049067,
+    "mask_iou": 0.8276980549706844,
+    "coll_auprc": 0.9212582664501675,
+    "coll_auprc_nonmp": 0.9260663563490651
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 11.603602208197117,
+    "goal_auprc": 0.9286374436084408,
+    "goal_from_pos_auprc": 0.9348128232773515,
+    "mask_iou": 0.8084982907651516
+   },
+   "B": {
+    "pos_err_mm": 12.209038250148296,
+    "goal_auprc": 0.9295165453328478,
+    "goal_from_pos_auprc": 0.9414721903504666,
+    "mask_iou": 0.8038193381263999,
+    "coll_auprc": 0.8576936002839459,
+    "coll_auprc_nonmp": 0.8639467743758618
+   }
+  },
+  "goal_tau_mm": 3.5
+ },
+ {
+  "config": {
+   "rep": "full_num",
+   "enc": "mid_tile",
+   "steps": "raster",
+   "lr": 0.001,
+   "seed": 4,
+   "epochs": 40,
+   "es": true,
+   "patience": 8,
+   "spatial": true,
+   "tag": "cnn"
+  },
+  "name": "full_num__mid_tile__raster__lr0.001__s4__es40__ss__cnn",
+  "params": 2315979,
+  "train_sec": 1113.4,
+  "cache": "C:\\UnityProjects\\PerceptionTestHDRP\\Episodes\\_main_v1v2\\_cache\\wm_128x25.h5",
+  "n_train_pairs": 358,
+  "n_val_pairs": 77,
+  "best_epoch": 28,
+  "train_loss": {
+   "pos": 0.02392,
+   "goal": 0.0652,
+   "coll": 0.1925,
+   "mask": 0.00497,
+   "contact": 0.11143,
+   "total": 0.39802
+  },
+  "val_loss": {
+   "pos": 0.02746,
+   "goal": 0.19939,
+   "coll": 0.32829,
+   "mask": 0.0063,
+   "contact": 0.12447,
+   "total": 0.68591
+  },
+  "train": {
+   "A": {
+    "pos_err_mm": 11.03534922003746,
+    "goal_auprc": 0.9931960969095016,
+    "goal_from_pos_auprc": 0.9815814510786516,
+    "mask_iou": 0.8378058927629363
+   },
+   "B": {
+    "pos_err_mm": 11.410084553062916,
+    "goal_auprc": 0.9945231761763588,
+    "goal_from_pos_auprc": 0.9781064307301771,
+    "mask_iou": 0.8328081411840645,
+    "coll_auprc": 0.942041241378676,
+    "coll_auprc_nonmp": 0.9315897201915755
+   }
+  },
+  "val": {
+   "A": {
+    "pos_err_mm": 12.045715935528278,
+    "goal_auprc": 0.9403142437204614,
+    "goal_from_pos_auprc": 0.9270865849674207,
+    "mask_iou": 0.8083374767255923
+   },
+   "B": {
+    "pos_err_mm": 12.436864897608757,
+    "goal_auprc": 0.9437281428285288,
+    "goal_from_pos_auprc": 0.9288848350860379,
+    "mask_iou": 0.799929866552975,
+    "coll_auprc": 0.8685051425451789,
+    "coll_auprc_nonmp": 0.8719177824038864
+   }
+  },
+  "goal_tau_mm": 3.5
  },
  {
   "config": {

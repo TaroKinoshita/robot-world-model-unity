@@ -238,6 +238,23 @@ class MidFusionEnc(nn.Module):
         return self.head(self.post(torch.cat([self.t_obs(coord(obs)), self.t_act(coord(act))], 1)))
 
 
+class MidTileEnc(nn.Module):
+    """protocol 追記 16 ⑦: 数値の action を NumEnc（1D CNN → d）で読み、線形で 128ch にして 32×32 に敷きつめ、
+    シーンの塔（MidFusionEnc と同じ）の特徴マップに重ねる（Khansari et al. 2020 のベクトル版と同じ考え方）。後半は MidFusionEnc と同じ"""
+    def __init__(self, c_obs, num_dim, num_mean, num_std, d=D, k=64):
+        super().__init__()
+        self.t_obs = nn.Sequential(conv(c_obs + 2, 32), conv(32, 64), conv(64, 96, 1), conv(96, 128, 1))
+        self.num = NumEnc(num_dim, num_mean, num_std, d)
+        self.tile = nn.Sequential(nn.Linear(d, 128), nn.SiLU())
+        self.post = nn.Sequential(conv(256, 128, 1), nn.Conv2d(128, k, 3, 1, 1))
+        self.head = SSHead(k, d)
+
+    def forward(self, obs, act, length):
+        f = self.t_obs(coord(obs))
+        v = self.tile(self.num(act, length))[:, :, None, None].expand(-1, -1, f.shape[2], f.shape[3])
+        return self.head(self.post(torch.cat([f, v], 1)))
+
+
 class StudyWM(nn.Module):
     """P14 の SmokeWM と同じ構造。action エンコーダだけ差し替える。cube=True は診断 Q4 専用（箱の初期位置・向きを渡す）"""
     def __init__(self, rep, enc, frames, num_dim=None, num_mean=None, num_std=None, pos_mean=(0, 0, 0), cube=False, d=D, spatial=False):
@@ -259,6 +276,9 @@ class StudyWM(nn.Module):
         elif enc == "mid":            # protocol 追記 15 ③: action の枝だけ、シーンと 32×32 の特徴マップで合わせる
             assert not num and spatial
             self.act = MidFusionEnc(4, 2 * frames, d)
+        elif enc == "mid_tile":       # protocol 追記 16 ⑦: 数値の action を 32×32 に敷きつめてシーンと合わせる
+            assert num and spatial
+            self.act = MidTileEnc(4, num_dim, num_mean, num_std, d)
         elif enc == "res18":          # protocol 追記 15 ②: シーンと action の 2D CNN の本体を ResNet-18 に
             assert spatial
             self.obs = Res18SSEnc(4, d)
@@ -289,6 +309,8 @@ class StudyWM(nn.Module):
             za = self.act(torch.cat([b["obs"], b["action"].flatten(1, 2)], 1))
         elif self.enc == "mid":
             za = self.act(b["obs"], b["action"].flatten(1, 2))
+        elif self.enc == "mid_tile":
+            za = self.act(b["obs"], b["action"], b["action_len"])
         elif self.enc == "fused":
             R = b["obs"].shape[-1]
             za = self.act(torch.cat([b["obs"], goal_heatmap(b["goal_uv"], R), b["action"].flatten(1, 2)], 1))
@@ -572,6 +594,14 @@ def plan(which, epochs):
     elif which == "cnn_extra":   # protocol 追記 15 ⑥（時間があれば）: 腕全体・数値で、シーンの CNN だけ ResNet-18
         for seed in [0, 1, 2, 3, 4]:
             P.append(dict(rep="full_num", enc="res18", steps="raster", lr=1e-3, seed=seed, epochs=epochs, es=True, patience=8, spatial=True, tag="cnn"))
+    elif which in ("cnn_more", "cnn_more_smoke"):   # protocol 追記 16（探索的、test は使わない）: ⑦ 数値の mid（敷きつめ）、⑧ 手先・画像の mid
+        smoke = which == "cnn_more_smoke"
+        for seed in ([0] if smoke else [0, 1, 2, 3, 4]):
+            for rep, enc, lr in [("full_num", "mid_tile", 1e-3), ("eef_img", "mid", 3e-4)]:
+                c = dict(rep=rep, enc=enc, steps="raster", lr=lr, seed=seed, epochs=epochs, es=True, patience=8, spatial=True, tag="cnn")
+                if smoke:
+                    c["frac"] = 0.25; c["tag"] = "cnnsmoke"
+                P.append(c)
     elif which == "params":   # パラメータ数だけ数える
         pass
     return P
