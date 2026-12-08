@@ -41,3 +41,6 @@ __pycache__.meta
 
 # trained model weights (wm_encoder_study.py saves <out>/models/*.pt, ~8 MB each); keep them out of git
 /Docs/encoder_fix/*/models/
+
+# Paper PDFs (copyright, size)
+Docs/papers/*.pdf
