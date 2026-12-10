@@ -35,7 +35,7 @@ class Bridge(Node):
         # both at "now", so a 30 Hz marker tf is often "too old" and the Take-sample button
         # flickers. Re-publish the latest pose at 100 Hz, but only while it is fresh
         # (< max_age s); when the marker is lost, the tf stops at once.
-        self.create_timer(0.01, self.republish)
+        self.create_timer(1.0 / self.a.rate, self.republish)
 
     def republish(self):
         if self.last is not None and time.monotonic() - self.last[0] < self.a.max_age:
@@ -109,6 +109,7 @@ def main():
     ap.add_argument("--marker-frame", default="aruco_marker_frame")
     ap.add_argument("--max-age", type=float, default=0.2,
                     help="re-publish the last marker pose only while it is younger than this [s]")
+    ap.add_argument("--rate", type=float, default=30.0, help="tf republish rate [Hz] (100 Hz overloaded handeye_server)")
     ap.add_argument("--window", type=float, default=1.0, help="averaging window [s] (0 = no averaging)")
     ap.add_argument("--reset-m", type=float, default=0.03,
                     help="restart the average when the raw pose jumps more than this [m] (arm moving)")

@@ -1,0 +1,20 @@
+parameters:
+  name: ur5e_d455
+  calibration_type: eye_on_base
+  robot_base_frame: base_link
+  robot_effector_frame: tool0
+  tracking_base_frame: camera_color_optical_frame
+  tracking_marker_frame: aruco_marker_frame
+  freehand_robot_movement: true
+  move_group_namespace: /
+  move_group: manipulator
+transform:
+  translation:
+    x: -0.04302944697451233
+    y: -1.6941428601892783
+    z: 0.3511180857066192
+  rotation:
+    x: -0.7616194845083635
+    y: -0.01000423101654857
+    z: 0.01572338530123114
+    w: 0.647756475331317

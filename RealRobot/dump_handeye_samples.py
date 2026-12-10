@@ -21,9 +21,9 @@ def main():
     rclpy.init()
     node = rclpy.create_node("dump_handeye_samples")
     cli = node.create_client(TakeSample, "/easy_handeye2/calibration/get_sample_list")
-    cli.wait_for_service(timeout_sec=5)
+    cli.wait_for_service(timeout_sec=30)
     fut = cli.call_async(TakeSample.Request())
-    rclpy.spin_until_future_complete(node, fut, timeout_sec=5)
+    rclpy.spin_until_future_complete(node, fut, timeout_sec=30)
     res = fut.result().samples          # SampleList (parameters + samples)
     out = [{"robot": tf(s.robot), "tracking": tf(s.tracking)} for s in res.samples]
     json.dump(out, open(sys.argv[1], "w"), indent=1)
