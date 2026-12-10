@@ -91,3 +91,55 @@ wsl -e bash -ic "ros2 launch ur_moveit_config ur_moveit.launch.py ur_type:=ur5e 
 ```powershell
 wsl -e bash -ic "cd /mnt/c/UnityProjects/PerceptionTestHDRP/RealRobot && python3 pick_cube_dryrun.py"
 ```
+
+---
+
+# 追記（2026-12-11 午後）：制御の方法とグリッパー
+
+**ロボットは一度も動かしていません。** ここに書いたテストは、すべて仮想ロボットと仮想グリッパーで行いました。
+
+## 制御の方法：ROS 2 ＋ MoveIt 2 に決定
+| 選択肢 | 判定 | 理由 |
+|---|---|---|
+| Unity から直接つなぐ | ✕ | IK・経路計画・安全チェックを全部自分で作る必要があり、そのミスがそのまま実機に出る |
+| 既存の 3D ソフト（RoboDK など） | ✕ | 有料。カメラで見つけた位置にその場で動かす使い方が苦手 |
+| **ROS 2（ur_robot_driver）＋ MoveIt 2** | ◎ | 安全機能（ぶつからないかのチェック・速度制限）が最初からある。仮想ロボットと実機を同じプログラムで切り替えられる。キャリブレーションや計画が、すでにこの構成で動いている |
+
+- Unity はシミュレーションとデータ作り（学習用）に使います。必要になったら、ROS-TCP-Connector で「目標の位置」だけを ROS に送ります。
+- 学習したモデルは「目」として、`red_cube_detector.py`（OpenCV）の代わりに入れます。モデルは Windows の Python のまま動かし、結果を受け渡します。動かす側（手）はそのままです。
+
+## グリッパー（Robotiq 2F-85）
+- ペンダントの URCap：**Robotiq_Grippers と rs485 の両方が有効**（Settings → System → URCaps）
+- ツール I/O の設定：Controlled by = User、Communication Interface、115200 bps、パリティ None、ストップビット 1、RX 1.5 / TX 3.5、電圧 24V → ROS 2 のドライバに必要な設定と合っている
+- 測った値：パッドの長さ **24〜25mm**、開き幅 **88mm**（全開）
+  - 指先を天板の 10mm 上で止めると、パッドがキューブにかかるのは 10〜27.5mm の範囲（17.5mm 分）
+- ドライバ：`PickNikRobotics/ros2_robotiq_gripper` と `serial` を `~/robotiq_ws` にビルドした（WSL に sudo がないので、apt ではなくソースからビルド）
+- 起動ファイル：`RealRobot/robotiq_gripper.launch.py`
+  - `/gripper` という名前空間に入れて、UR 側と名前がぶつからないようにした
+  - **何も指定しないと仮想のグリッパーで起動する**（実物を動かすときだけ `use_fake_hardware:=false`）
+  - 通信ポートは `/tmp/ttyUR`
+- コントローラの設定：`RealRobot/robotiq_controllers_gripper_ns.yaml`（WSL に入っている `position_controllers/GripperActionController` を使う）
+- 仮想のグリッパーで開け閉めをテストした → 命令が受け付けられ、指が目標の位置まで動いた（SUCCEEDED）
+
+## つかむプログラム：`RealRobot/pick_cube.py`
+- 流れ：グリッパーを開く → 真上 15cm へ（速度 10%）→ まっすぐ下ろす（5%）→ 閉じる → まっすぐ持ち上げる（5%）
+- 安全のための仕組み：
+  - 何も指定しないと**仮想ロボット専用**（`--mode mock`）。実機のドライバが動いていたら実行しない
+  - `--mode real` では、ステップごとに「何が・どこへ・どの速さで動くか」を表示して、`y` を入力するまで待つ
+  - 何も指定しないと、**真上 15cm で止まる**（`--stop-after pre`）
+- 仮想ロボットで最後まで通るのを確認した（キューブ 1、開く → 真上 11.7 秒 → 下ろす 2.6 秒 → 閉じる → 持ち上げる 2.6 秒）
+- 確かめていないこと：仮想か実機かの判定に、UR のダッシュボードのサービスがあるかどうかを使っている。仮想ロボットでは「ない」ことを確認したが、実機のドライバで「ある」ことはまだ確かめていない
+
+## 実機での手順（「動かして」のあと）
+1. UR のドライバを、グリッパーの通信付きで起動する：`ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur5e robot_ip:=192.168.1.118 use_tool_communication:=true launch_rviz:=false kinematics_params_file:=/home/taro/ur_calib/ur5e_calibration.yaml`
+2. MoveIt を起動する：`ros2 launch ur_moveit_config ur_moveit.launch.py ur_type:=ur5e launch_rviz:=false`
+3. グリッパーを起動する：`source ~/robotiq_ws/install/setup.bash; ros2 launch ./robotiq_gripper.launch.py use_fake_hardware:=false`
+   - つながらないときは、Robotiq_Grippers の URCap と rs485 の取り合いが疑われるので、Rekha さんか Sten さんに相談する
+4. キューブを検出する（Windows）：`py -3.11 red_cube_detector.py`
+5. つかむ：`python3 pick_cube.py --cube N --mode real`。まず真上 15cm で止まるので、目で確認してから `--stop-after lift` で続ける
+6. ペンダントの速度スライダーは 30% くらいにして、非常停止ボタンのそばにいる
+
+## 障害物（3D プリント）
+- Unity の SecondObject は、**見た目が円柱**（Unity 標準の Cylinder）で、**当たり判定がカプセル**（Unity の Cylinder を作ると、当たり判定は自動でカプセルになる）
+- 実物は、Norbert さんの図面どおり**両端が平らな円柱**（Ø96 × 400mm）にした。2026-12-11 に返信済み
+- 論文の限界に書くこと：円柱の端（上下それぞれ 48mm の範囲）では、シミュレーションの当たり判定が実物と違う

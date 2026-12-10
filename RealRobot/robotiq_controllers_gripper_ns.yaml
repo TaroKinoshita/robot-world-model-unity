@@ -1,0 +1,24 @@
+# Robotiq 2F-85 controllers, in namespace /gripper (see robotiq_gripper.launch.py).
+# Uses gripper_controllers (installed in WSL) instead of parallel_gripper_action_controller (not installed, no sudo).
+# Action: /gripper/robotiq_gripper_controller/gripper_cmd  (control_msgs/action/GripperCommand)
+#   position 0.0 = open, 0.8 = closed (knuckle joint, rad)
+/gripper/controller_manager:
+  ros__parameters:
+    update_rate: 500  # Hz
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    robotiq_gripper_controller:
+      type: position_controllers/GripperActionController
+    robotiq_activation_controller:
+      type: robotiq_controllers/RobotiqActivationController
+
+/gripper/robotiq_gripper_controller:
+  ros__parameters:
+    joint: robotiq_85_left_knuckle_joint
+    allow_stalling: true
+    stall_timeout: 0.05
+    goal_tolerance: 0.02
+
+/gripper/robotiq_activation_controller:
+  ros__parameters:
+    default: true
