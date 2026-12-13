@@ -1,0 +1,282 @@
+{
+ "rule": {
+  "folder": "Episodes/_reallab_lab_mu040",
+  "n": 8,
+  "min_overlap": 0.02,
+  "min_clear": 0.03,
+  "robust": [
+   "Episodes/_reallab_lab_mu025",
+   "Episodes/_reallab_lab_mu055"
+  ],
+  "max_shift": 0.015,
+  "allow_both": true
+ },
+ "picked": [
+  {
+   "scene": "scene_0003",
+   "seed": 9001,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 101.7,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0001",
+   "seed": 9000,
+   "pair": "mp1",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 62.3,
+   "cands": {
+    "wrist_down": "c002",
+    "wrist_up": "c003"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0011",
+   "seed": 9005,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 89.5,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0005",
+   "seed": 9002,
+   "pair": "mp0",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 57.8,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0015",
+   "seed": 9007,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 81.6,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0009",
+   "seed": 9004,
+   "pair": "mp1",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 64.0,
+   "cands": {
+    "wrist_down": "c002",
+    "wrist_up": "c003"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0019",
+   "seed": 9009,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 93.8,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0013",
+   "seed": 9006,
+   "pair": "mp0",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 45.9,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  }
+ ],
+ "all": [
+  {
+   "scene": "scene_0001",
+   "seed": 9000,
+   "pair": "mp1",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 62.3,
+   "cands": {
+    "wrist_down": "c002",
+    "wrist_up": "c003"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0003",
+   "seed": 9001,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 101.7,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0005",
+   "seed": 9002,
+   "pair": "mp0",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 57.8,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0007",
+   "seed": 9003,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 143.6,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": [
+    "_reallab_lab_mu055 wrist_up: box ends 21 mm apart"
+   ]
+  },
+  {
+   "scene": "scene_0009",
+   "seed": 9004,
+   "pair": "mp1",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 64.0,
+   "cands": {
+    "wrist_down": "c002",
+    "wrist_up": "c003"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0011",
+   "seed": 9005,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 89.5,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0013",
+   "seed": 9006,
+   "pair": "mp0",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 45.9,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0015",
+   "seed": 9007,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 81.6,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0017",
+   "seed": 9008,
+   "pair": "mp0",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 32.9,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": [
+    "_reallab_lab_mu055 wrist_up: box ends 28 mm apart"
+   ]
+  },
+  {
+   "scene": "scene_0019",
+   "seed": 9009,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 93.8,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0021",
+   "seed": 9010,
+   "pair": "mp1",
+   "hit": "both",
+   "overlap_mm": 25.0,
+   "clear_mm": 63.3,
+   "cands": {
+    "wrist_down": "c002",
+    "wrist_up": "c003"
+   },
+   "why": []
+  },
+  {
+   "scene": "scene_0023",
+   "seed": 9011,
+   "pair": "mp0",
+   "hit": "wrist_up",
+   "overlap_mm": 25.0,
+   "clear_mm": 94.0,
+   "cands": {
+    "wrist_down": "c000",
+    "wrist_up": "c001"
+   },
+   "why": []
+  }
+ ]
+}

@@ -115,6 +115,9 @@ def main():
     ap.add_argument("--s-min", type=int, default=100)
     ap.add_argument("--v-min", type=int, default=50)
     ap.add_argument("--min-area", type=int, default=300)
+    ap.add_argument("--after", nargs=2, metavar=("MP", "BRANCH"),
+                    help="after a push: append the final box position to <out>/real_final.csv "
+                         "(e.g. --after mp0 wrist_up); used by estimate_friction.py and the results")
     a = ap.parse_args()
     L = json.load(open(a.layout, encoding="utf-8"))
     T = load_calib(a.calib)
@@ -174,6 +177,19 @@ def main():
     else:
         print("  cylinder: not found (green) - fine for Task A")
     os.makedirs(a.out, exist_ok=True)
+    if a.after:
+        if not cubes:
+            raise SystemExit("cube not found: nothing written")
+        c = np.median(cubes, axis=0)
+        p = os.path.join(a.out, "real_final.csv")
+        new = not os.path.isfile(p)
+        with open(p, "a", encoding="utf-8") as f:
+            if new:
+                f.write("seed,mp,branch,x,y,yaw_rough,time\n")
+            f.write(f"{L.get('seed')},{a.after[0]},{a.after[1]},{c[0]:.4f},{c[1]:.4f},{float(np.median(yaws)):.3f},{out['time']}\n")
+        cv2.imwrite(os.path.join(a.out, f"final_{L.get('seed')}_{a.after[0]}_{a.after[1]}_{time.strftime('%H%M%S')}.png"), col)
+        print(f"  -> appended to {p}")
+        return
     p = os.path.join(a.out, f"seed_{L.get('seed')}.json")
     json.dump(out, open(p, "w"), indent=1)
     print(f"  -> {p}  (camera image: {os.path.join(here, 'measure_last.png')})")
