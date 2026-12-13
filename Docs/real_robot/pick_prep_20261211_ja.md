@@ -203,3 +203,46 @@ wsl -e bash -ic "cd /mnt/c/UnityProjects/PerceptionTestHDRP/RealRobot && python3
 2. **全開のときの、指先の外側の幅を測る**。グリッパーの形のモデルでは 13cm と仮定している。実物がもっと細ければ、近いキューブも取れるようになる
 3. 置き直したキューブを、`red_cube_detector.py` で検出し直す
 4. 実機では最初、`python3 pick_cube.py --mode real --cube N` で、真上で止まるか確認する
+
+---
+
+## 2026-12-14：URSim（UR 公式シミュレーター）での確認
+
+実機なしで、**本物のドライバー**（`ur_robot_driver`、mock ではない）を URSim につないで `pick_cube.py --mode real` を流した。研究室のロボット（192.168.1.118）にはつながっていない（ping 不達を確認）。
+
+**構成**
+- Docker Desktop（Windows）＋ `universalrobots/ursim_e-series:5.25.2`（実機と同じ PolyScope 5.25.2）、ROBOT_MODEL=UR5e
+- External Control URCap 1.0.6 をコンテナの `/urcaps` に入れた
+- ドライバー：`robot_ip:=127.0.0.1 headless_mode:=true reverse_ip:=192.168.65.254`
+  - WSL は mirrored networking なので、WSL から URSim のポート（29999, 30001–30004）は 127.0.0.1 で届く
+  - 逆向き（URSim → PC の 50001–50004）は、PC の LAN の IP では届かず、Docker のホスト（192.168.65.254 = host.docker.internal）なら届いた
+- グリッパーは fake（URSim は Robotiq を真似できない）
+
+**結果**
+
+| テスト | 結果 |
+|---|---|
+| 本物か mock かの判定 | `ur_robot_driver/URPositionHardwareInterface` → real として通った |
+| cube 2 を 1 段ずつ y で、全 8 段（開く→上→下→閉じる→上げる→下ろす→離す→上） | 全部 done、「robot stopped」 |
+| 動いている途中にダッシュボードで stop（ペンダントの停止の代わり） | EXECUTION FAILED → 次の段に進まず終了、プログラム停止、腕は止まったまま |
+| 最初の失敗：戻りの通信が届かない状態 | 腕が動かず、0.2 rad の追従誤差で ABORTED（安全側に失敗した） |
+
+**external_control の流れ（実機と同じやり方）も確認した**
+- ドライバーを `headless_mode:=false` で起動
+- URSim の画面（ブラウザで http://localhost:6080/vnc.html）で：
+  1. 最初の安全設定の確認画面 → Confirm（URSim の初期設定）
+  2. Installation → URCaps → External Control → **Host IP** を PC の IP に（URSim では 192.168.65.254）、ポート 50002
+  3. Program → URCaps → External Control を追加
+  4. 電源 ON・ブレーキ解除 → 再生（Play from beginning）
+- ドライバーのログ：`Robot requested program` → `Sent program to robot` → `Robot connected to reverse interface. Ready to receive control commands.`
+- **速度スライダー 33%** で cube 2 の全 8 段：全部 done。全体 68.9 秒（腕の計画時間は 100% で 20.5 秒 → 33% なら約 62 秒＋グリッパーと計画の時間。スライダーが効いて、ゆっくり動いた）
+- 実機では、手順 2 の Host IP に **研究室の PC の IP**（ロボットと同じネットワーク側）を入れる。ここが違うと腕は動かず、追従誤差で止まる（上の表の最後の行）
+
+**まだ確かめていないこと**
+- 実機のグリッパー接続、実際につかめるか、位置のずれ（実機が必要）
+
+**もう一度やるとき**
+```
+docker start ursim     # Windows（Docker Desktop を起動しておく）
+# WSL：ダッシュボードで power on → brake release、そのあと上のドライバー、MoveIt、fake グリッパー
+```
