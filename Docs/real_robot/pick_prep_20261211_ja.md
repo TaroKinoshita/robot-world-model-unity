@@ -131,7 +131,13 @@ wsl -e bash -ic "cd /mnt/c/UnityProjects/PerceptionTestHDRP/RealRobot && python3
 - 確かめていないこと：仮想か実機かの判定に、UR のダッシュボードのサービスがあるかどうかを使っている。仮想ロボットでは「ない」ことを確認したが、実機のドライバで「ある」ことはまだ確かめていない
 
 ## 実機での手順（「動かして」のあと）
-1. UR のドライバを、グリッパーの通信付きで起動する：`ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur5e robot_ip:=192.168.1.118 use_tool_communication:=true launch_rviz:=false kinematics_params_file:=/home/taro/ur_calib/ur5e_calibration.yaml`
+0. ネットワーク：PC は USB-C LAN で **`192.168.1.10`**（サブネット 255.255.255.0、ゲートウェイ空欄）、ロボットは **`192.168.1.118`**（12/8 の設定のまま。`ping 192.168.1.118` で確認）
+1. UR のドライバを、グリッパーの通信付きで起動する：`ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur5e robot_ip:=192.168.1.118 reverse_ip:=192.168.1.10 use_tool_communication:=true launch_rviz:=false kinematics_params_file:=/home/taro/ur_calib/ur5e_calibration.yaml`
+   - ペンダント側の準備（URSim で確認済みの手順。Taro がペンダントで行う）：
+     1. Installation → URCaps → External Control → **Host IP を `192.168.1.10`**、ポート **50002**（今の値は未確認なので、最初にここを見る）
+     2. Program → URCaps → External Control でプログラムを作る（名前をつけて保存しておくと次回が楽）
+     3. 電源 ON → ブレーキ解除 → 速度スライダーを 30% → **「動かして」のあと**で再生
+   - ドライバーに `Robot connected to reverse interface. Ready to receive control commands.` と出たら準備完了。出ない（Host IP が違う）と腕は動かず、追従誤差で止まる
 2. MoveIt を起動する：`ros2 launch ur_moveit_config ur_moveit.launch.py ur_type:=ur5e launch_rviz:=false`
 3. グリッパーを起動する：`source ~/robotiq_ws/install/setup.bash; ros2 launch ./robotiq_gripper.launch.py use_fake_hardware:=false`
    - つながらないときは、Robotiq_Grippers の URCap と rs485 の取り合いが疑われるので、Rekha さんか Sten さんに相談する
@@ -236,7 +242,7 @@ wsl -e bash -ic "cd /mnt/c/UnityProjects/PerceptionTestHDRP/RealRobot && python3
   4. 電源 ON・ブレーキ解除 → 再生（Play from beginning）
 - ドライバーのログ：`Robot requested program` → `Sent program to robot` → `Robot connected to reverse interface. Ready to receive control commands.`
 - **速度スライダー 33%** で cube 2 の全 8 段：全部 done。全体 68.9 秒（腕の計画時間は 100% で 20.5 秒 → 33% なら約 62 秒＋グリッパーと計画の時間。スライダーが効いて、ゆっくり動いた）
-- 実機では、手順 2 の Host IP に **研究室の PC の IP**（ロボットと同じネットワーク側）を入れる。ここが違うと腕は動かず、追従誤差で止まる（上の表の最後の行）
+- 実機では、手順 2 の Host IP に **研究室の PC の IP `192.168.1.10`**（12/8 の設定）を入れる（「実機での手順」の 1 にも記載）。ここが違うと腕は動かず、追従誤差で止まる（上の表の最後の行）
 
 **まだ確かめていないこと**
 - 実機のグリッパー接続、実際につかめるか、位置のずれ（実機が必要）
