@@ -232,6 +232,7 @@ def main():
     ap.add_argument("--push-pos", type=int, default=66,
                     help="socket gripper position for the push opening (0 open .. 255 closed); 66 = 63 mm measured (lab 12-14). "
                          "Check with a ruler that the pads are 63 mm apart (gripper_push_test.py)")
+    ap.add_argument("--yes", action="store_true", help="real: no y prompts (operator at the e-stop)")
     ap.add_argument("--allow-gripper-mismatch", action="store_true", help="mock only: run a 2F-140 plan anyway")
     ap.add_argument("--guide", help="x,y in base_link: freedrive placement helper (no motion)")
     ap.add_argument("--measure", action="store_true", help="backup: measure the real cube/cylinder with the fingertip (no motion)")
@@ -241,6 +242,8 @@ def main():
 
     rclpy.init()
     n = Runner(a.mode)
+    if a.yes:
+        n.confirm_mode = "cube"     # no y prompts (Taro authorized the whole run; checks still refuse bad plans)
     n.fk_cli.wait_for_service(timeout_sec=30)
     if a.guide:
         guide(n, [float(v) for v in a.guide.split(",")])
