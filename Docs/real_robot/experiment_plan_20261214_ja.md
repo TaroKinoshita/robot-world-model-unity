@@ -205,6 +205,17 @@ Unity：その位置でシーンを組み直す（円柱は青のまま描く）
 | 07 | 9009 | scene_0019 | mp0 | wrist_up だけ当たる | c000 / c001 |
 | 08 | 9006 | scene_0013 | mp0 | 両方当たる（対照） | c000 / c001 |
 
+### 予言を実験の前に固定する（Taro が A を選択、2026-12-14 夜）
+
+- 理由：「予言を先に記録して、あとで答え合わせした」と書けるようにする（事前登録の考え方）。モデルは実機データを一度も見ないが、時刻の順番でも示す
+- 手順（オランダ時間）：
+  1. 07:00 その時点で検証まで終わったペアを固定する：`py -3.11 Learning/reallab_snapshot.py Episodes/_reallab_v1 Episodes/_reallab_v1_pre`（コピーせずリンクを張る。生成は止めない）→ `make_exclusions.py` → `wm_cache.py --memo Episodes/_wm_memo_reallab_v1_128x25`（夜のうちに終わったペアの処理結果をためておくので、新しいペアだけ計算すればよい。出力は再計算と同じことを確認済み）
+  2. **RunPod は使わず、この PC（RTX 4060 Laptop）で学習する**（Taro、12/14 未明に変更）。`bash Learning/reallab_local_pre.sh 202612140600` が 1.〜4. を全部自動でやる：学習 20 モデル（`reallab_train.sh`）→ ラボの配置と val の予言（`reallab_predict.sh`）。Unity の生成は止めずに並行して進める
+  3. 終わったら `results_reallab_pre/FROZEN.txt` に、時刻・使ったペア数・git の HEAD・全ファイルとキャッシュの sha256 を書く。**実験の前にコミット**する。このあとは学習も予言も一切変えない
+  4. ログ：`Docs/encoder_fix/train_reallab_pre.log`
+  5. 手元の PC は 11:00 まで生成を続け、そのデータで本番のモデル（`results_reallab_v1`）も作る。論文の主な結果はどちらを使うか、実験の前にここに書く：**主＝実験前に固定したモデル（`results_reallab_pre`）**、本番モデルは参考
+- 費用：0（手元の PC）。時間の見込み：キャッシュ約 10 分＋学習 1〜2 時間（Unity と GPU を分け合うので遅め）
+
 **本番の学習データ `Episodes/_reallab_v1`**：520 ペア（元の `_main_v1v2` と同じ数）、seed 6000〜、生成の設定は元と同じ（16 倍速）。1 ペア約 3 分 → 約 26 時間。
 - git はコミットしていないので、`_source_snapshot/` に生成時のコード・シーン・差分を保存した
 - このあと：キャッシュ → 4 モデル × seed 0〜4 を元と同じ設定で学習（`wm_encoder_study.py sweep --plan main_ss5 --epochs 40`）→ 同じ評価

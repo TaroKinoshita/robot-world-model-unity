@@ -214,6 +214,67 @@ def load_final(cd, res, tol):
     return out
 
 
+# ---------- 任意: 処理結果のディスクメモ(--memo) ----------
+# 候補 1 本ぶんの読み込み(PNG 100 枚の縮小など)は重いので、結果をファイルに取っておき、
+# 入力ファイルの (相対パス, サイズ, 更新時刻) が同じなら再利用する。出力は再計算と同じになる。
+_MEMO = None
+
+
+def _fingerprint(paths):
+    fp = []
+    for p in paths:
+        p = Path(p)
+        files = [p] if p.is_file() else sorted(x for x in p.rglob("*") if x.is_file()) if p.is_dir() else []
+        for f in files:
+            st = f.stat()
+            fp.append((f.name if f == p else str(f.relative_to(p)), st.st_size, st.st_mtime_ns))
+    return fp
+
+
+def _memo(kind, key_dir, inputs, params, fn):
+    if _MEMO is None:
+        return fn()
+    import pickle
+    mf = _MEMO / key_dir.parent.name / f"{key_dir.name}_{kind}.pkl" if kind != "initial" else _MEMO / key_dir.name / "initial.pkl"
+    fp = (params, _fingerprint(inputs))
+    if mf.is_file():
+        try:
+            with open(mf, "rb") as f:
+                old_fp, val = pickle.load(f)
+            if old_fp == fp:
+                return val
+        except Exception:
+            pass
+    val = fn()
+    mf.parent.mkdir(parents=True, exist_ok=True)
+    tmp = mf.with_suffix(".tmp")
+    with open(tmp, "wb") as f:
+        pickle.dump((fp, val), f, protocol=pickle.HIGHEST_PROTOCOL)
+    os.replace(tmp, mf)
+    return val
+
+
+def load_action_m(cd, res, frames):
+    # key_dir = .../scene_xxxx/candidates/c000 → memo/<scene>/c000_action.pkl にするため parent を candidates の親にそろえる
+    return _memo("action", _CandKey(cd), [cd / "actions"], (res, frames), lambda: load_action(cd, res, frames))
+
+
+def load_final_m(cd, res, tol):
+    return _memo("final", _CandKey(cd), [cd / "final", cd / "executed" / "contacts.csv"], (res, tol), lambda: load_final(cd, res, tol))
+
+
+def load_initial_m(sd, res):
+    return _memo("initial", sd, [sd / "initial" / "robot_free" / "rgb.png", sd / "initial" / "robot_free" / "depth.exr"], (res,),
+                 lambda: load_initial(sd, res))
+
+
+class _CandKey:
+    """memo のファイル名用: parent.name = シーン名、name = 候補 ID。"""
+    def __init__(self, cd):
+        self.name = cd.name
+        self.parent = cd.parent.parent
+
+
 def git_commit(sd):
     try:
         g = (_json(sd / "metadata.json").get("provenance") or {}).get("git") or {}
@@ -280,7 +341,7 @@ def build(root: Path, out_path: Path, res: int, frames: int, tol: float, log=pri
                 sd = scenes[pair_scene[p][t]]["dir"]
                 commits.add(git_commit(sd))
                 gen = _json(sd / "scene_generation.json") if (sd / "scene_generation.json").is_file() else {}
-                rgb, dep = load_initial(sd, res)
+                rgb, dep = load_initial_m(sd, res)
                 sec = gen.get("secondary") or {}
                 S.append({"scene_id": sd.name, "pair_idx": pi, "task": 0 if t == "A" else 1, "rgb": rgb, "depth": dep,
                           "goal_xz": [gen["goal"]["center_world"][0], gen["goal"]["center_world"][2]],
@@ -292,7 +353,7 @@ def build(root: Path, out_path: Path, res: int, frames: int, tol: float, log=pri
             cands = _json(sA / "candidates.json")["candidates"]
             for ci, c in enumerate(cands):
                 cid = c["candidate_id"]
-                a = load_action(sA / "candidates" / cid, res, frames)
+                a = load_action_m(sA / "candidates" / cid, res, frames)
                 # A/B で action が同じか(planned を共有しているはず)
                 for f in ["eef_numeric.csv", "fullbody_numeric.csv"]:
                     if (sA / "candidates" / cid / "actions" / f).read_bytes() != (sB / "candidates" / cid / "actions" / f).read_bytes():
@@ -325,7 +386,7 @@ def build(root: Path, out_path: Path, res: int, frames: int, tol: float, log=pri
                         for k in ["eef_mask", "eef_depth_mm"]:
                             img_ds[k][dst] = img_ds[k][src]
                 for t, sd in [("A", sA), ("B", sB)]:
-                    fin = load_final(sd / "candidates" / cid, res, tol)
+                    fin = load_final_m(sd / "candidates" / cid, res, tol)
                     E.append({"scene_idx": 2 * pi + (0 if t == "A" else 1), "action_idx": ai, "pair_idx": pi,
                               "task": 0 if t == "A" else 1, "cand_idx": ci, "kind": KINDS.index(kind_of(c)),
                               "mp": mp, "branch": br, **fin})
@@ -405,7 +466,11 @@ def main():
     ap.add_argument("--frames", type=int, default=25)
     ap.add_argument("--touch-tol", type=float, default=0.001)
     ap.add_argument("--no-share-eef", action="store_true", help="matched pair の EEF action を共有しない(v2 と同じ)")
+    ap.add_argument("--memo", default=None, help="候補ごとの処理結果をここに取っておき、入力が変わっていなければ再利用する(出力は同じ)")
     args = ap.parse_args()
+    if args.memo:
+        global _MEMO
+        _MEMO = Path(args.memo).resolve()
     project = Path(__file__).resolve().parents[1]
     roots = [Path(e) if Path(e).is_absolute() else project / e for e in args.episodes]
     if len(roots) > 1 and not args.out:
