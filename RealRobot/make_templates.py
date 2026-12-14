@@ -106,13 +106,47 @@ def bounds(L, refs):
             min(y - r for x, y, r in boxes) - m, max(y + r for x, y, r in boxes) + m)
 
 
+def shapes(L, refs):
+    """bounding boxes [mm] of the things that must not be cut by a sheet edge"""
+    c = [(1000 * x, 1000 * y) for x, y in L["cube_corners"]]
+    out = [(min(x for x, y in c), max(x for x, y in c), min(y for x, y in c), max(y for x, y in c))]
+    def circ(cx, cy, r):
+        return (1000 * cx - r, 1000 * cx + r, 1000 * cy - r, 1000 * cy + r)
+    out.append(circ(*L["goal_center"], 1000 * GOAL_R))
+    out += [circ(x, y, 16) for x, y in refs]
+    if "cylinder_center" in L:
+        out.append(circ(*L["cylinder_center"], 1000 * CYL_R))
+    return out
+
+
 def grid(L, refs, landscape):
+    """A4 tiles over the drawing. Among the tilings with the fewest sheets, shift the grid so that
+    as few shapes as possible are cut by a sheet edge (each shape whole on one sheet)."""
     x0, x1, y0, y1 = bounds(L, refs)
     pw, ph = (A4[1], A4[0]) if landscape else A4
     W, H = pw - 2 * MARGIN, ph - 2 * MARGIN - 14
-    nx = max(1, math.ceil((x1 - x0 - OVERLAP) / (W - OVERLAP)))
-    ny = max(1, math.ceil((y1 - y0 - OVERLAP) / (H - OVERLAP)))
-    return nx * ny, nx, ny, W, H, (pw, ph), (x0, y0)
+    sh = shapes(L, refs)
+    best = None
+    for sx in range(0, int(W - OVERLAP), 5):
+        for sy in range(0, int(H - OVERLAP), 5):
+            ox, oy = x0 - sx, y0 - sy
+            nx = max(1, math.ceil((x1 - ox - OVERLAP) / (W - OVERLAP)))
+            ny = max(1, math.ceil((y1 - oy - OVERLAP) / (H - OVERLAP)))
+            cut = 0
+            for a, b, c, d in sh:
+                whole = False
+                for i in range(nx):
+                    for j in range(ny):
+                        tx, ty = ox + i * (W - OVERLAP), oy + j * (H - OVERLAP)
+                        if tx <= a and b <= tx + W and ty <= c and d <= ty + H:
+                            whole = True
+                if not whole:
+                    cut += 1
+            key = (nx * ny, cut, sx + sy)
+            if best is None or key < best[0]:
+                best = (key, nx, ny, ox, oy)
+    (n, cut, _), nx, ny, ox, oy = best
+    return n + 0.01 * cut, nx, ny, W, H, (pw, ph), (ox, oy)
 
 
 def page(pdf, title, x0, y0, W, H, paper, L, refs, note):
@@ -145,6 +179,7 @@ class _Tee:
 
 def make(L, refs, out_pdf, tag, combined=None):
     n, nx, ny, W, H, paper, (x0, y0) = min(grid(L, refs, False), grid(L, refs, True), key=lambda g: g[0])
+    print(f"  {tag}: {nx * ny} sheets, {round(100 * (n - nx * ny))} shape(s) cut by a sheet edge")
     tiles = [(i, j) for j in range(ny - 1, -1, -1) for i in range(nx)]       # top row first
     with PdfPages(out_pdf) as one:
         pdf = _Tee(one, combined)
@@ -166,7 +201,7 @@ def make(L, refs, out_pdf, tag, combined=None):
                  "1. Join the tiles on the blue corner marks.  2. Put the R1/R2 crosses on the table dots, tape the paper.\n"
                  "3. Mark the cube and cylinder outlines on the table with masking tape.  4. Remove the paper.  5. Place the objects.",
                  fontsize=7, va="top")
-        pdf.savefig(fig)
+        one.savefig(fig)
         plt.close(fig)
         for k, (i, j) in enumerate(tiles):
             tx, ty = x0 + i * (W - OVERLAP), y0 + j * (H - OVERLAP)
@@ -183,7 +218,7 @@ def make(L, refs, out_pdf, tag, combined=None):
         for x in (30, 130):
             ax.plot([x, x], [195, 205], color="black", lw=0.8)
         ax.text(30, 210, "This line must be exactly 100 mm. If not, print again at 100 % (no 'fit to page').", fontsize=8)
-        pdf.savefig(fig)
+        one.savefig(fig)
         plt.close(fig)
     return len(tiles)
 
@@ -192,6 +227,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--scenes", nargs="+", required=True, help="Task B scene folders (with the cylinder)")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--print-only", default="", help="layout numbers for all_layouts_print.pdf, e.g. 03,05,07 (tile pages only)")
     ap.add_argument("--refs", help="x1,y1;x2,y2 in base_link metres (default %s)" % REFS)
     a = ap.parse_args()
     refs = [tuple(float(v) for v in p.split(",")) for p in a.refs.split(";")] if a.refs else REFS
@@ -200,7 +236,7 @@ def main():
     for n, s in enumerate(a.scenes):
         L = layout(s)
         tag = f"layout {n + 1:02d}"
-        k = make(L, refs, os.path.join(a.out, f"layout_{n + 1:02d}.pdf"), tag, combined)
+        k = make(L, refs, os.path.join(a.out, f"layout_{n + 1:02d}.pdf"), tag, combined if (not a.print_only or f"{n + 1:02d}" in a.print_only.split(",")) else None)
         L["refs"] = refs
         json.dump(L, open(os.path.join(a.out, f"layout_{n + 1:02d}.json"), "w"), indent=1)
         print(f"{tag}: {s} -> {k} A4 tiles; cube {L['cube_center']}, cylinder {L.get('cylinder_center')}")
