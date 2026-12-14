@@ -1,0 +1,497 @@
+== 2026-12-14 06:00:08 UTC  snapshot
+141 finished pairs -> Episodes/_reallab_v1_pre (junctions)
+== 2026-12-14 06:00:39 UTC  data Episodes/_reallab_v1_pre  out Docs/encoder_fix/results_reallab_pre
+0 pairs excluded: []
+[cache] C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1_pre: ƒyƒA 141
+[cache] pair_0000: Œó•â 16(‡Œv action 16Aepisode 32)
+[cache] pair_0001: Œó•â 16(‡Œv action 32Aepisode 64)
+[cache] pair_0002: Œó•â 16(‡Œv action 48Aepisode 96)
+[cache] pair_0003: Œó•â 16(‡Œv action 64Aepisode 128)
+[cache] pair_0004: Œó•â 16(‡Œv action 80Aepisode 160)
+[cache] pair_0005: Œó•â 16(‡Œv action 96Aepisode 192)
+[cache] pair_0006: Œó•â 16(‡Œv action 112Aepisode 224)
+[cache] pair_0007: Œó•â 16(‡Œv action 128Aepisode 256)
+[cache] pair_0008: Œó•â 16(‡Œv action 144Aepisode 288)
+[cache] pair_0009: Œó•â 16(‡Œv action 160Aepisode 320)
+[cache] pair_0010: Œó•â 16(‡Œv action 176Aepisode 352)
+[cache] pair_0011: Œó•â 16(‡Œv action 192Aepisode 384)
+[cache] pair_0012: Œó•â 16(‡Œv action 208Aepisode 416)
+[cache] pair_0013: Œó•â 16(‡Œv action 224Aepisode 448)
+[cache] pair_0014: Œó•â 16(‡Œv action 240Aepisode 480)
+[cache] pair_0015: Œó•â 16(‡Œv action 256Aepisode 512)
+[cache] pair_0016: Œó•â 16(‡Œv action 272Aepisode 544)
+[cache] pair_0017: Œó•â 16(‡Œv action 288Aepisode 576)
+[cache] pair_0018: Œó•â 16(‡Œv action 304Aepisode 608)
+[cache] pair_0019: Œó•â 16(‡Œv action 320Aepisode 640)
+[cache] pair_0020: Œó•â 16(‡Œv action 336Aepisode 672)
+[cache] pair_0021: Œó•â 16(‡Œv action 352Aepisode 704)
+[cache] pair_0022: Œó•â 16(‡Œv action 368Aepisode 736)
+[cache] pair_0023: Œó•â 16(‡Œv action 384Aepisode 768)
+[cache] pair_0024: Œó•â 16(‡Œv action 400Aepisode 800)
+[cache] pair_0025: Œó•â 16(‡Œv action 416Aepisode 832)
+[cache] pair_0026: Œó•â 16(‡Œv action 432Aepisode 864)
+[cache] pair_0027: Œó•â 16(‡Œv action 448Aepisode 896)
+[cache] pair_0028: Œó•â 16(‡Œv action 464Aepisode 928)
+[cache] pair_0029: Œó•â 16(‡Œv action 480Aepisode 960)
+[cache] pair_0030: Œó•â 16(‡Œv action 496Aepisode 992)
+[cache] pair_0031: Œó•â 16(‡Œv action 512Aepisode 1024)
+[cache] pair_0032: Œó•â 16(‡Œv action 528Aepisode 1056)
+[cache] pair_0033: Œó•â 16(‡Œv action 544Aepisode 1088)
+[cache] pair_0034: Œó•â 16(‡Œv action 560Aepisode 1120)
+[cache] pair_0035: Œó•â 16(‡Œv action 576Aepisode 1152)
+[cache] pair_0036: Œó•â 16(‡Œv action 592Aepisode 1184)
+[cache] pair_0037: Œó•â 16(‡Œv action 608Aepisode 1216)
+[cache] pair_0038: Œó•â 16(‡Œv action 624Aepisode 1248)
+[cache] pair_0039: Œó•â 16(‡Œv action 640Aepisode 1280)
+[cache] pair_0040: Œó•â 16(‡Œv action 656Aepisode 1312)
+[cache] pair_0041: Œó•â 16(‡Œv action 672Aepisode 1344)
+[cache] pair_0042: Œó•â 16(‡Œv action 688Aepisode 1376)
+[cache] pair_0043: Œó•â 16(‡Œv action 704Aepisode 1408)
+[cache] pair_0044: Œó•â 16(‡Œv action 720Aepisode 1440)
+[cache] pair_0045: Œó•â 16(‡Œv action 736Aepisode 1472)
+[cache] pair_0046: Œó•â 16(‡Œv action 752Aepisode 1504)
+[cache] pair_0047: Œó•â 16(‡Œv action 768Aepisode 1536)
+[cache] pair_0048: Œó•â 16(‡Œv action 784Aepisode 1568)
+[cache] pair_0049: Œó•â 16(‡Œv action 800Aepisode 1600)
+[cache] pair_0050: Œó•â 16(‡Œv action 816Aepisode 1632)
+[cache] pair_0051: Œó•â 16(‡Œv action 832Aepisode 1664)
+[cache] pair_0052: Œó•â 16(‡Œv action 848Aepisode 1696)
+[cache] pair_0053: Œó•â 16(‡Œv action 864Aepisode 1728)
+[cache] pair_0054: Œó•â 16(‡Œv action 880Aepisode 1760)
+[cache] pair_0055: Œó•â 16(‡Œv action 896Aepisode 1792)
+[cache] pair_0056: Œó•â 16(‡Œv action 912Aepisode 1824)
+[cache] pair_0057: Œó•â 16(‡Œv action 928Aepisode 1856)
+[cache] pair_0058: Œó•â 16(‡Œv action 944Aepisode 1888)
+[cache] pair_0059: Œó•â 16(‡Œv action 960Aepisode 1920)
+[cache] pair_0060: Œó•â 16(‡Œv action 976Aepisode 1952)
+[cache] pair_0061: Œó•â 16(‡Œv action 992Aepisode 1984)
+[cache] pair_0062: Œó•â 16(‡Œv action 1008Aepisode 2016)
+[cache] pair_0063: Œó•â 16(‡Œv action 1024Aepisode 2048)
+[cache] pair_0064: Œó•â 16(‡Œv action 1040Aepisode 2080)
+[cache] pair_0065: Œó•â 16(‡Œv action 1056Aepisode 2112)
+[cache] pair_0066: Œó•â 16(‡Œv action 1072Aepisode 2144)
+[cache] pair_0067: Œó•â 16(‡Œv action 1088Aepisode 2176)
+[cache] pair_0068: Œó•â 16(‡Œv action 1104Aepisode 2208)
+[cache] pair_0069: Œó•â 16(‡Œv action 1120Aepisode 2240)
+[cache] pair_0070: Œó•â 16(‡Œv action 1136Aepisode 2272)
+[cache] pair_0071: Œó•â 16(‡Œv action 1152Aepisode 2304)
+[cache] pair_0072: Œó•â 16(‡Œv action 1168Aepisode 2336)
+[cache] pair_0073: Œó•â 16(‡Œv action 1184Aepisode 2368)
+[cache] pair_0074: Œó•â 16(‡Œv action 1200Aepisode 2400)
+[cache] pair_0075: Œó•â 16(‡Œv action 1216Aepisode 2432)
+[cache] pair_0076: Œó•â 16(‡Œv action 1232Aepisode 2464)
+[cache] pair_0077: Œó•â 16(‡Œv action 1248Aepisode 2496)
+[cache] pair_0078: Œó•â 16(‡Œv action 1264Aepisode 2528)
+[cache] pair_0079: Œó•â 16(‡Œv action 1280Aepisode 2560)
+[cache] pair_0080: Œó•â 16(‡Œv action 1296Aepisode 2592)
+[cache] pair_0081: Œó•â 16(‡Œv action 1312Aepisode 2624)
+[cache] pair_0082: Œó•â 16(‡Œv action 1328Aepisode 2656)
+[cache] pair_0083: Œó•â 16(‡Œv action 1344Aepisode 2688)
+[cache] pair_0084: Œó•â 16(‡Œv action 1360Aepisode 2720)
+[cache] pair_0085: Œó•â 16(‡Œv action 1376Aepisode 2752)
+[cache] pair_0086: Œó•â 16(‡Œv action 1392Aepisode 2784)
+[cache] pair_0087: Œó•â 16(‡Œv action 1408Aepisode 2816)
+[cache] pair_0088: Œó•â 16(‡Œv action 1424Aepisode 2848)
+[cache] pair_0089: Œó•â 16(‡Œv action 1440Aepisode 2880)
+[cache] pair_0090: Œó•â 16(‡Œv action 1456Aepisode 2912)
+[cache] pair_0091: Œó•â 16(‡Œv action 1472Aepisode 2944)
+[cache] pair_0092: Œó•â 16(‡Œv action 1488Aepisode 2976)
+[cache] pair_0093: Œó•â 16(‡Œv action 1504Aepisode 3008)
+[cache] pair_0094: Œó•â 16(‡Œv action 1520Aepisode 3040)
+[cache] pair_0095: Œó•â 16(‡Œv action 1536Aepisode 3072)
+[cache] pair_0096: Œó•â 16(‡Œv action 1552Aepisode 3104)
+[cache] pair_0097: Œó•â 16(‡Œv action 1568Aepisode 3136)
+[cache] pair_0098: Œó•â 16(‡Œv action 1584Aepisode 3168)
+[cache] pair_0099: Œó•â 16(‡Œv action 1600Aepisode 3200)
+[cache] pair_0100: Œó•â 16(‡Œv action 1616Aepisode 3232)
+[cache] pair_0101: Œó•â 16(‡Œv action 1632Aepisode 3264)
+[cache] pair_0102: Œó•â 16(‡Œv action 1648Aepisode 3296)
+[cache] pair_0103: Œó•â 16(‡Œv action 1664Aepisode 3328)
+[cache] pair_0104: Œó•â 16(‡Œv action 1680Aepisode 3360)
+[cache] pair_0105: Œó•â 16(‡Œv action 1696Aepisode 3392)
+[cache] pair_0106: Œó•â 16(‡Œv action 1712Aepisode 3424)
+[cache] pair_0107: Œó•â 16(‡Œv action 1728Aepisode 3456)
+[cache] pair_0108: Œó•â 16(‡Œv action 1744Aepisode 3488)
+[cache] pair_0109: Œó•â 16(‡Œv action 1760Aepisode 3520)
+[cache] pair_0110: Œó•â 16(‡Œv action 1776Aepisode 3552)
+[cache] pair_0111: Œó•â 16(‡Œv action 1792Aepisode 3584)
+[cache] pair_0112: Œó•â 16(‡Œv action 1808Aepisode 3616)
+[cache] pair_0113: Œó•â 16(‡Œv action 1824Aepisode 3648)
+[cache] pair_0114: Œó•â 16(‡Œv action 1840Aepisode 3680)
+[cache] pair_0115: Œó•â 16(‡Œv action 1856Aepisode 3712)
+[cache] pair_0116: Œó•â 16(‡Œv action 1872Aepisode 3744)
+[cache] pair_0117: Œó•â 16(‡Œv action 1888Aepisode 3776)
+[cache] pair_0118: Œó•â 16(‡Œv action 1904Aepisode 3808)
+[cache] pair_0119: Œó•â 16(‡Œv action 1920Aepisode 3840)
+[cache] pair_0120: Œó•â 16(‡Œv action 1936Aepisode 3872)
+[cache] pair_0121: Œó•â 16(‡Œv action 1952Aepisode 3904)
+[cache] pair_0122: Œó•â 16(‡Œv action 1968Aepisode 3936)
+[cache] pair_0123: Œó•â 16(‡Œv action 1984Aepisode 3968)
+[cache] pair_0124: Œó•â 16(‡Œv action 2000Aepisode 4000)
+[cache] pair_0125: Œó•â 16(‡Œv action 2016Aepisode 4032)
+[cache] pair_0126: Œó•â 16(‡Œv action 2032Aepisode 4064)
+[cache] pair_0127: Œó•â 16(‡Œv action 2048Aepisode 4096)
+[cache] pair_0128: Œó•â 16(‡Œv action 2064Aepisode 4128)
+[cache] pair_0129: Œó•â 16(‡Œv action 2080Aepisode 4160)
+[cache] pair_0130: Œó•â 16(‡Œv action 2096Aepisode 4192)
+[cache] pair_0131: Œó•â 16(‡Œv action 2112Aepisode 4224)
+[cache] pair_0132: Œó•â 16(‡Œv action 2128Aepisode 4256)
+[cache] pair_0133: Œó•â 16(‡Œv action 2144Aepisode 4288)
+[cache] pair_0134: Œó•â 16(‡Œv action 2160Aepisode 4320)
+[cache] pair_0135: Œó•â 16(‡Œv action 2176Aepisode 4352)
+[cache] pair_0136: Œó•â 16(‡Œv action 2192Aepisode 4384)
+[cache] pair_0137: Œó•â 16(‡Œv action 2208Aepisode 4416)
+[cache] pair_0138: Œó•â 16(‡Œv action 2224Aepisode 4448)
+[cache] pair_0139: Œó•â 16(‡Œv action 2240Aepisode 4480)
+[cache] pair_0140: Œó•â 16(‡Œv action 2256Aepisode 4512)
+[cache] matched pair ‚Ì EEF action ‚ð‹¤—L(wrist_down ‘¤)B‹¤—L‘O‚ÌÅ‘å‚Ì·: {'eef_num': 0.003058135509490967, 'eef_mask_px': 58, 'eef_depth_mm': 1226}
+[cache] ‘‚¢‚½: C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1_pre\_cache\wm_128x25.h5  (482.2 MB)  scenes 282, actions 2256, episodes 4512
+[cache] 742 s
+===== P15 sweep main_ss5 2026-12-14 15:13:21  device cuda  torch 2.5.1+cu121  runs 20
+cache C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1_pre\_cache\wm_128x25.h5  pairs train 99 / val 21 / test 21  excluded 0
+--- [1/20] eef_img__base__raster__lr0.0003__s0__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] epoch   1  train 1.8754  val 1.5338
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] epoch  10  train 1.0229  val 1.2435
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] epoch 16: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] early stopping: best epoch 8ival 1.1178j
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_encoder_study.py:395: RuntimeWarning: overflow encountered in exp
+  p = np.clip(1 / (1 + np.exp(-(GOAL_RADIUS - d) / tau)), 1e-6, 1 - 1e-6)
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] done 296s params 1,872,139  TRAIN A pos 18.1 goal 0.664 | B pos 18.0 goal 0.666 coll 0.735 | val 1.1178
+--- [2/20] full_img__base__raster__lr0.0003__s0__es40__ss__main
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] epoch   1  train 1.8559  val 1.5491
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] epoch  10  train 0.9298  val 1.0746
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] epoch 17: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] early stopping: best epoch 9ival 1.0196j
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] done 323s params 1,872,139  TRAIN A pos 16.9 goal 0.635 | B pos 16.8 goal 0.638 coll 0.876 | val 1.0196
+--- [3/20] eef_num__base__raster__lr0.001__s0__es40__ss__main
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch   1  train 1.6550  val 1.4146
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  10  train 0.9857  val 0.9574
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  20  train 0.8109  val 0.8565
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  30  train 0.6591  val 0.8042
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  40  train 0.5884  val 0.7725
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] early stopping: best epoch 38ival 0.7710j
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] done 487s params 1,698,826  TRAIN A pos 6.9 goal 0.953 | B pos 6.9 goal 0.955 coll 0.814 | val 0.7710
+--- [4/20] full_num__base__raster__lr0.001__s0__es40__ss__main
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch   1  train 1.6175  val 1.2906
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch  10  train 0.8525  val 0.8644
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch  20  train 0.5750  val 0.7729
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch 29: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] early stopping: best epoch 21ival 0.7675j
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] done 381s params 1,718,666  TRAIN A pos 10.7 goal 0.914 | B pos 11.0 goal 0.916 coll 0.953 | val 0.7675
+--- [5/20] eef_img__base__raster__lr0.0003__s1__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch   1  train 1.8494  val 1.5430
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  10  train 1.0441  val 1.1252
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  20  train 0.6535  val 1.4578
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch 20: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] early stopping: best epoch 12ival 1.1025j
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] done 355s params 1,872,139  TRAIN A pos 11.8 goal 0.757 | B pos 11.7 goal 0.760 coll 0.758 | val 1.1025
+--- [6/20] full_img__base__raster__lr0.0003__s1__es40__ss__main
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch   1  train 1.8961  val 1.5838
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  10  train 0.9359  val 0.9855
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  20  train 0.6259  val 1.1708
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch 21: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] early stopping: best epoch 13ival 0.9463j
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] done 419s params 1,872,139  TRAIN A pos 15.3 goal 0.662 | B pos 15.3 goal 0.665 coll 0.897 | val 0.9463
+--- [7/20] eef_num__base__raster__lr0.001__s1__es40__ss__main
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch   1  train 1.6731  val 1.5176
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  10  train 0.9638  val 0.9634
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  20  train 0.8107  val 0.8469
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  30  train 0.6557  val 0.7876
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  40  train 0.5835  val 0.7480
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] early stopping: best epoch 35ival 0.7473j
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] done 480s params 1,698,826  TRAIN A pos 7.3 goal 0.962 | B pos 7.2 goal 0.962 coll 0.812 | val 0.7473
+--- [8/20] full_num__base__raster__lr0.001__s1__es40__ss__main
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch   1  train 1.6574  val 1.4170
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch  10  train 0.8242  val 0.8309
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch  20  train 0.5880  val 0.8041
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch 27: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] early stopping: best epoch 19ival 0.7543j
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] done 340s params 1,718,666  TRAIN A pos 11.6 goal 0.907 | B pos 11.6 goal 0.909 coll 0.932 | val 0.7543
+--- [9/20] eef_img__base__raster__lr0.0003__s2__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch   1  train 1.9488  val 1.6533
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  10  train 1.0826  val 1.1208
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch 19: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] early stopping: best epoch 11ival 1.0912j
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] done 353s params 1,872,139  TRAIN A pos 15.1 goal 0.627 | B pos 15.1 goal 0.637 coll 0.744 | val 1.0912
+--- [10/20] full_img__base__raster__lr0.0003__s2__es40__ss__main
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch   1  train 2.0102  val 1.8274
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  10  train 0.9974  val 1.0054
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  20  train 0.7449  val 1.0050
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch 23: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] early stopping: best epoch 15ival 0.9509j
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] done 454s params 1,872,139  TRAIN A pos 15.0 goal 0.724 | B pos 15.0 goal 0.725 coll 0.883 | val 0.9509
+--- [11/20] eef_num__base__raster__lr0.001__s2__es40__ss__main
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch   1  train 1.6634  val 1.4410
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  10  train 0.9873  val 0.9850
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  20  train 0.8160  val 0.9010
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  30  train 0.6506  val 0.7903
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  40  train 0.5740  val 0.7342
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] early stopping: best epoch 40ival 0.7342j
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] done 484s params 1,698,826  TRAIN A pos 6.9 goal 0.972 | B pos 6.9 goal 0.973 coll 0.815 | val 0.7342
+--- [12/20] full_num__base__raster__lr0.001__s2__es40__ss__main
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch   1  train 1.6315  val 1.3604
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch  10  train 0.8256  val 0.8696
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch  20  train 0.6056  val 0.8094
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch 26: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] early stopping: best epoch 18ival 0.7697j
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] done 351s params 1,718,666  TRAIN A pos 11.6 goal 0.858 | B pos 11.5 goal 0.858 coll 0.927 | val 0.7697
+--- [13/20] eef_img__base__raster__lr0.0003__s3__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] epoch   1  train 1.8022  val 1.5090
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] epoch  10  train 1.0382  val 1.0982
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] epoch 16: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] early stopping: best epoch 8ival 1.0925j
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] done 317s params 1,872,139  TRAIN A pos 12.0 goal 0.647 | B pos 12.0 goal 0.650 coll 0.718 | val 1.0925
+--- [14/20] full_img__base__raster__lr0.0003__s3__es40__ss__main
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] epoch   1  train 1.8628  val 1.5645
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] epoch  10  train 0.9379  val 0.9924
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] epoch 16: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] early stopping: best epoch 8ival 0.9768j
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] done 307s params 1,872,139  TRAIN A pos 16.7 goal 0.616 | B pos 16.7 goal 0.622 coll 0.860 | val 0.9768
+--- [15/20] eef_num__base__raster__lr0.001__s3__es40__ss__main
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch   1  train 1.6666  val 1.4392
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  10  train 1.0098  val 0.9757
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  20  train 0.8147  val 0.8806
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  30  train 0.6438  val 0.7657
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  40  train 0.5622  val 0.7548
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] early stopping: best epoch 35ival 0.7542j
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] done 520s params 1,698,826  TRAIN A pos 7.2 goal 0.940 | B pos 7.3 goal 0.947 coll 0.832 | val 0.7542
+--- [16/20] full_num__base__raster__lr0.001__s3__es40__ss__main
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch   1  train 1.6600  val 1.4188
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch  10  train 0.8380  val 0.8328
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch  20  train 0.6199  val 0.8487
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch 23: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] early stopping: best epoch 15ival 0.7783j
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] done 296s params 1,718,666  TRAIN A pos 16.1 goal 0.830 | B pos 16.1 goal 0.830 coll 0.910 | val 0.7783
+--- [17/20] eef_img__base__raster__lr0.0003__s4__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch   1  train 1.9235  val 1.6445
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  10  train 1.0611  val 1.0773
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  20  train 0.8644  val 1.1305
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch 22: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] early stopping: best epoch 14ival 1.0364j
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] done 443s params 1,872,139  TRAIN A pos 10.8 goal 0.658 | B pos 10.7 goal 0.658 coll 0.746 | val 1.0364
+--- [18/20] full_img__base__raster__lr0.0003__s4__es40__ss__main
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch   1  train 1.9274  val 1.6387
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  10  train 0.9697  val 0.9779
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  20  train 0.6093  val 1.2911
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch 22: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] early stopping: best epoch 14ival 0.9727j
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] done 442s params 1,872,139  TRAIN A pos 16.2 goal 0.666 | B pos 16.4 goal 0.670 coll 0.892 | val 0.9727
+--- [19/20] eef_num__base__raster__lr0.001__s4__es40__ss__main
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch   1  train 1.6611  val 1.4703
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  10  train 0.9837  val 0.9859
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  20  train 0.8228  val 0.8458
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  30  train 0.6421  val 0.7743
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  40  train 0.5588  val 0.7510
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] early stopping: best epoch 33ival 0.7499j
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] done 514s params 1,698,826  TRAIN A pos 7.3 goal 0.946 | B pos 7.4 goal 0.951 coll 0.829 | val 0.7499
+--- [20/20] full_num__base__raster__lr0.001__s4__es40__ss__main
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch   1  train 1.6310  val 1.4024
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  10  train 0.8255  val 0.8660
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  20  train 0.6349  val 0.8293
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch 26: 8 epoch ‰ü‘P‚È‚µ‚Å‘Å‚¿Ø‚è
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] early stopping: best epoch 18ival 0.8027j
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] done 342s params 1,718,666  TRAIN A pos 14.6 goal 0.835 | B pos 14.6 goal 0.834 coll 0.920 | val 0.8027
+===== P15 sweep main_ss5 finished 2026-12-14 17:31:58
+== 2026-12-14 08:32:00 UTC  training done
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_eval.py:264: RuntimeWarning: Mean of empty slice
+  bt[k][b] = np.nanmean([m[k] for m in ms])
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_predict.py:101: RuntimeWarning: Mean of empty slice
+  return {k: float(np.nanmean(v)) for k, v in r.items()}
+C:\Users\kinos\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\lib\nanfunctions.py:1384: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+äºˆæ¸¬ã™ã‚‹ãƒ‡ãƒ¼ã‚¿: C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_lab_mu040\_cache\wm_128x25.h5ï¼ˆé™¤å¤–ä»¥å¤–ã®å…¨ãƒšã‚¢ã€12 ãƒšã‚¢ï¼‰ã€device cuda
+eef_num: seed 5 å€‹ã‚’äºˆæ¸¬
+full_num: seed 5 å€‹ã‚’äºˆæ¸¬
+eef_img: seed 5 å€‹ã‚’äºˆæ¸¬
+full_img: seed 5 å€‹ã‚’äºˆæ¸¬
+# lab_layouts ã§ã®è©•ä¾¡ï¼ˆresults_reallab_preã€tag mainï¼‰
+
+- è©•ä¾¡ã—ãŸãƒšã‚¢ 12ã€bootstrap 2000 å›žï¼ˆã‚·ãƒ¼ãƒ³å˜ä½ã€å…¨ãƒ¢ãƒ‡ãƒ«ãƒ»ä¸¡ Task ã§åŒã˜æŠ½å‡ºï¼‰
+
+## Task A
+
+| æŒ‡æ¨™ | eef_num | full_num | eef_img | full_img | base_kind | base_kind_branch |
+|---|---|---|---|---|---|---|
+| pos_err_mm | 8.1 [6.8, 9.4] | 12.5 [11.3, 13.7] | 14.7 [13.5, 15.9] | 17.0 [15.1, 18.9] | 64.2 [58.3, 70.1] | 64.2 [58.3, 70.1] |
+| goal_auprc | 0.937 [0.889, 0.986] | 0.904 [0.837, 0.963] | 0.859 [0.785, 0.931] | 0.856 [0.809, 0.900] | 0.722 [0.606, 0.837] | 0.722 [0.606, 0.837] |
+| mask_iou | 0.823 [0.809, 0.838] | 0.784 [0.771, 0.798] | 0.754 [0.741, 0.767] | 0.734 [0.717, 0.749] | â€” | â€” |
+| contact_err_mm | 32.8 [30.3, 35.2] | 35.0 [33.0, 37.1] | 36.7 [34.9, 38.6] | 36.7 [34.4, 39.7] | â€” | â€” |
+| success_rate | 1.000 [1.000, 1.000] | 0.950 [0.900, 1.000] | 0.917 [0.850, 0.983] | 0.950 [0.883, 1.000] | 0.833 [0.583, 1.000] | 0.833 [0.583, 1.000] |
+| regret | 0.000 [0.000, 0.000] | 0.050 [0.000, 0.100] | 0.083 [0.017, 0.150] | 0.050 [0.000, 0.117] | 0.167 [0.000, 0.417] | 0.167 [0.000, 0.417] |
+| dist_regret_mm | 0.6 [0.1, 1.1] | 3.4 [1.9, 5.0] | 4.6 [2.9, 6.1] | 5.7 [3.3, 8.4] | 7.2 [3.1, 11.8] | 7.2 [3.1, 11.8] |
+| random_success | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] |
+| oracle_success | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| ranking_acc | 0.979 [0.958, 0.995] | 0.971 [0.944, 0.990] | 0.959 [0.932, 0.981] | 0.957 [0.938, 0.974] | 0.908 [0.862, 0.951] | 0.908 [0.862, 0.951] |
+
+## Task B
+
+| æŒ‡æ¨™ | eef_num | full_num | eef_img | full_img | base_kind | base_kind_branch |
+|---|---|---|---|---|---|---|
+| pos_err_mm | 8.4 [7.1, 9.8] | 12.7 [11.3, 14.0] | 14.8 [13.6, 16.0] | 17.3 [15.4, 19.2] | 64.0 [58.1, 70.0] | 64.0 [58.1, 70.0] |
+| goal_auprc | 0.939 [0.888, 0.988] | 0.907 [0.838, 0.965] | 0.859 [0.787, 0.931] | 0.852 [0.801, 0.897] | 0.722 [0.606, 0.837] | 0.722 [0.606, 0.837] |
+| coll_auprc | 0.776 [0.690, 0.857] | 0.716 [0.606, 0.845] | 0.786 [0.710, 0.848] | 0.747 [0.644, 0.853] | 0.695 [0.586, 0.787] | 0.656 [0.534, 0.781] |
+| mask_iou | 0.820 [0.805, 0.836] | 0.781 [0.767, 0.796] | 0.751 [0.737, 0.765] | 0.729 [0.713, 0.746] | â€” | â€” |
+| contact_err_mm | 32.7 [30.2, 35.2] | 35.2 [33.1, 37.4] | 36.5 [34.7, 38.5] | 36.6 [34.3, 39.4] | â€” | â€” |
+| success_rate | 0.967 [0.900, 1.000] | 0.800 [0.600, 0.967] | 0.800 [0.617, 0.933] | 0.867 [0.750, 0.967] | 0.667 [0.417, 0.917] | 0.667 [0.417, 0.917] |
+| regret | 0.033 [0.000, 0.100] | 0.200 [0.033, 0.400] | 0.200 [0.067, 0.383] | 0.133 [0.033, 0.250] | 0.333 [0.083, 0.583] | 0.333 [0.083, 0.583] |
+| dist_regret_mm | 4.4 [1.4, 8.8] | 2.8 [0.5, 5.4] | 4.8 [3.0, 6.3] | 7.0 [4.6, 9.6] | 6.5 [2.8, 10.7] | 6.5 [2.8, 10.7] |
+| random_success | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] |
+| oracle_success | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| coll_rate | 0.000 [0.000, 0.000] | 0.133 [0.000, 0.333] | 0.083 [0.000, 0.200] | 0.050 [0.000, 0.133] | 0.167 [0.000, 0.417] | 0.167 [0.000, 0.417] |
+| ranking_acc | 0.968 [0.945, 0.988] | 0.945 [0.900, 0.979] | 0.938 [0.899, 0.967] | 0.934 [0.909, 0.954] | 0.885 [0.825, 0.939] | 0.886 [0.826, 0.938] |
+| h5_acc | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] |
+
+## åŸºæº–ã¨ã®æ¯”è¼ƒï¼ˆãƒ¢ãƒ‡ãƒ« âˆ’ åŸºæº–ã€95% CIï¼‰
+
+- base_kind = å€™è£œã®ç¨®é¡žã ã‘ï¼ˆtrain ã®å‰²åˆï¼‰ã€base_kind_branch = ç¨®é¡ž + matched pair ã®æžã€‚H5 ã¯ 0.5 ã§ã¯ãªã base_kind_branch ã¨æ¯”ã¹ã‚‹
+
+| Task A | eef_num | full_num | eef_img | full_img |
+|---|---|---|---|---|
+| goal_auprc âˆ’ base_kind | +0.214 [+0.102, +0.333] | +0.181 [+0.066, +0.293] | +0.136 [+0.031, +0.243] | +0.134 [+0.036, +0.240] |
+| ranking_acc âˆ’ base_kind | +0.071 [+0.034, +0.115] | +0.062 [+0.025, +0.105] | +0.050 [+0.016, +0.086] | +0.049 [+0.014, +0.090] |
+
+| Task B | eef_num | full_num | eef_img | full_img |
+|---|---|---|---|---|
+| goal_auprc âˆ’ base_kind | +0.216 [+0.101, +0.337] | +0.184 [+0.070, +0.293] | +0.137 [+0.031, +0.244] | +0.130 [+0.027, +0.238] |
+| coll_auprc âˆ’ base_kind | +0.082 [+0.044, +0.138] | +0.021 [-0.049, +0.130] | +0.091 [+0.021, +0.168] | +0.052 [-0.037, +0.154] |
+| ranking_acc âˆ’ base_kind | +0.084 [+0.047, +0.126] | +0.061 [+0.027, +0.100] | +0.053 [+0.016, +0.093] | +0.050 [+0.006, +0.096] |
+| h5_acc âˆ’ base_kind_branch | -0.500 [-0.500, -0.500] | +0.000 [+0.000, +0.000] | -0.500 [-0.500, -0.500] | +0.000 [+0.000, +0.000] |
+
+## å€™è£œã®ç¨®é¡žã”ã¨ï¼ˆAUPRC ã®ç‚¹æŽ¨å®šã€‚ç¨®é¡žã®ä¸­ã§ãƒ©ãƒ™ãƒ«ãŒå…¨éƒ¨åŒã˜ãªã‚‰ â€”ï¼‰
+
+| Task A | eef_num goal | full_num goal | eef_img goal | full_img goal |
+|---|---|---|---|---|
+| matched pair | 1.000 | 0.916 | 0.830 | 0.771 |
+| ã‚´ãƒ¼ãƒ«æ–¹å‘ | 0.978 | 0.983 | 0.954 | 0.948 |
+| ã‚´ãƒ¼ãƒ«ã®ç¸ | 0.839 | 0.738 | 0.730 | 0.715 |
+| ãƒ©ãƒ³ãƒ€ãƒ  | 0.842 | 0.696 | 0.693 | 0.693 |
+| å††æŸ±ã®æ–¹å‘ | â€” | â€” | â€” | â€” |
+
+| Task B | eef_num goal | eef_num coll | full_num goal | full_num coll | eef_img goal | eef_img coll | full_img goal | full_img coll |
+|---|---|---|---|---|---|---|---|---|
+| matched pair | 1.000 | 0.472 | 0.916 | 0.664 | 0.830 | 0.602 | 0.788 | 0.701 |
+| ã‚´ãƒ¼ãƒ«æ–¹å‘ | 0.981 | 0.368 | 0.983 | 0.207 | 0.954 | 0.242 | 0.944 | 0.275 |
+| ã‚´ãƒ¼ãƒ«ã®ç¸ | 0.841 | 0.246 | 0.755 | 0.320 | 0.727 | 0.817 | 0.714 | 0.967 |
+| ãƒ©ãƒ³ãƒ€ãƒ  | 0.836 | 0.813 | 0.730 | 0.724 | 0.671 | 0.422 | 0.672 | 0.466 |
+| å††æŸ±ã®æ–¹å‘ | â€” | 0.974 | â€” | 0.961 | â€” | 0.997 | â€” | 0.984 |
+
+
+## H5ï¼ˆå½“ãŸã£ãŸå´ã®æžã”ã¨ã® h5_acc ã¨ã€ãã®å¹³å‡ã€‚æ‰‹é¦–ã®å‘ãã ã‘ã®åŸºæº–ã¯ balanced = 0.5ï¼‰
+
+| ãƒ¢ãƒ‡ãƒ« | wrist_down å´ãŒå½“ãŸã£ãŸçµ„ | wrist_up å´ãŒå½“ãŸã£ãŸçµ„ | **balancedï¼ˆ2 ã¤ã®å¹³å‡ï¼‰** | çµ„ã®æ•°ï¼ˆdown / upï¼‰ |
+|---|---|---|---|---|
+| eef_num | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 11 |
+| full_num | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 11 |
+| eef_img | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 11 |
+| full_img | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 11 |
+| base_kind | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 11 |
+| base_kind_branch | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 11 |
+
+## H3ï¼ˆmask IoU ç”»åƒ âˆ’ æ•°å€¤ã® CI ä¸‹é™ > 0ã€ã‹ã¤ä½ç½®èª¤å·® æ•°å€¤ âˆ’ ç”»åƒã® CI ä¸Šé™ â‰¤ 3 mmï¼‰
+
+- H3ï¼ˆA/eefï¼‰ï¼š**not supported** â€” IoU æ”¹å–„ -0.069 [-0.082, -0.057]ã€æ•°å€¤ã®ä½ç½®èª¤å·®ã®è¶…éŽ -6.7 mm [-7.4, -6.0]
+- H3ï¼ˆA/fullï¼‰ï¼š**not supported** â€” IoU æ”¹å–„ -0.051 [-0.060, -0.042]ã€æ•°å€¤ã®ä½ç½®èª¤å·®ã®è¶…éŽ -4.5 mm [-6.2, -2.8]
+- H3ï¼ˆB/eefï¼‰ï¼š**not supported** â€” IoU æ”¹å–„ -0.068 [-0.080, -0.058]ã€æ•°å€¤ã®ä½ç½®èª¤å·®ã®è¶…éŽ -6.4 mm [-7.1, -5.6]
+- H3ï¼ˆB/fullï¼‰ï¼š**not supported** â€” IoU æ”¹å–„ -0.052 [-0.060, -0.044]ã€æ•°å€¤ã®ä½ç½®èª¤å·®ã®è¶…éŽ -4.6 mm [-6.4, -2.9]
+
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_predict.py:101: RuntimeWarning: Mean of empty slice
+  return {k: float(np.nanmean(v)) for k, v in r.items()}
+C:\Users\kinos\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\lib\nanfunctions.py:1384: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+äºˆæ¸¬ã™ã‚‹ãƒ‡ãƒ¼ã‚¿: C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1_pre\_cache\wm_128x25.h5ï¼ˆvalã€21 ãƒšã‚¢ï¼‰ã€device cuda
+eef_num: seed 5 å€‹ã‚’äºˆæ¸¬
+full_num: seed 5 å€‹ã‚’äºˆæ¸¬
+eef_img: seed 5 å€‹ã‚’äºˆæ¸¬
+full_img: seed 5 å€‹ã‚’äºˆæ¸¬
+# val ã§ã®è©•ä¾¡ï¼ˆresults_reallab_preã€tag mainï¼‰
+
+- è©•ä¾¡ã—ãŸãƒšã‚¢ 21ã€bootstrap 2000 å›žï¼ˆã‚·ãƒ¼ãƒ³å˜ä½ã€å…¨ãƒ¢ãƒ‡ãƒ«ãƒ»ä¸¡ Task ã§åŒã˜æŠ½å‡ºï¼‰
+
+## Task A
+
+| æŒ‡æ¨™ | eef_num | full_num | eef_img | full_img | base_kind | base_kind_branch |
+|---|---|---|---|---|---|---|
+| pos_err_mm | 9.4 [8.3, 10.5] | 14.6 [13.4, 16.0] | 14.9 [13.8, 16.2] | 17.9 [16.5, 19.6] | 67.3 [62.1, 72.3] | 67.3 [62.1, 72.3] |
+| goal_auprc | 0.903 [0.851, 0.950] | 0.852 [0.820, 0.895] | 0.818 [0.773, 0.879] | 0.736 [0.677, 0.817] | 0.744 [0.671, 0.815] | 0.744 [0.671, 0.815] |
+| mask_iou | 0.810 [0.794, 0.824] | 0.773 [0.758, 0.787] | 0.747 [0.733, 0.760] | 0.722 [0.708, 0.732] | â€” | â€” |
+| contact_err_mm | 33.1 [30.8, 35.4] | 35.5 [33.3, 37.8] | 36.7 [35.5, 38.0] | 37.2 [35.8, 38.7] | â€” | â€” |
+| success_rate | 0.971 [0.914, 1.000] | 0.905 [0.838, 0.962] | 0.914 [0.848, 0.971] | 0.848 [0.752, 0.914] | 0.810 [0.619, 0.952] | 0.810 [0.619, 0.952] |
+| regret | 0.029 [0.000, 0.086] | 0.095 [0.038, 0.162] | 0.086 [0.029, 0.152] | 0.152 [0.086, 0.248] | 0.190 [0.048, 0.381] | 0.190 [0.048, 0.381] |
+| dist_regret_mm | 1.5 [0.4, 2.8] | 4.5 [3.0, 6.0] | 4.7 [3.2, 6.1] | 6.8 [4.9, 9.0] | 8.7 [4.9, 12.7] | 8.7 [4.9, 12.7] |
+| random_success | 0.256 [0.229, 0.280] | 0.256 [0.229, 0.280] | 0.256 [0.229, 0.280] | 0.256 [0.229, 0.280] | 0.256 [0.229, 0.280] | 0.256 [0.229, 0.280] |
+| oracle_success | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| ranking_acc | 0.973 [0.958, 0.987] | 0.958 [0.946, 0.971] | 0.944 [0.921, 0.965] | 0.918 [0.883, 0.947] | 0.918 [0.876, 0.951] | 0.918 [0.876, 0.951] |
+
+## Task B
+
+| æŒ‡æ¨™ | eef_num | full_num | eef_img | full_img | base_kind | base_kind_branch |
+|---|---|---|---|---|---|---|
+| pos_err_mm | 9.5 [8.3, 10.8] | 14.6 [13.2, 16.0] | 14.9 [13.7, 16.2] | 18.2 [16.7, 19.8] | 67.3 [62.1, 72.4] | 67.3 [62.1, 72.4] |
+| goal_auprc | 0.898 [0.849, 0.945] | 0.845 [0.809, 0.892] | 0.819 [0.775, 0.881] | 0.735 [0.674, 0.815] | 0.744 [0.671, 0.815] | 0.744 [0.671, 0.815] |
+| coll_auprc | 0.814 [0.753, 0.863] | 0.917 [0.873, 0.952] | 0.755 [0.683, 0.819] | 0.876 [0.829, 0.920] | 0.752 [0.684, 0.811] | 0.824 [0.766, 0.884] |
+| mask_iou | 0.807 [0.791, 0.823] | 0.772 [0.757, 0.787] | 0.746 [0.731, 0.758] | 0.717 [0.705, 0.728] | â€” | â€” |
+| contact_err_mm | 33.1 [30.8, 35.4] | 35.6 [33.4, 37.8] | 36.6 [35.3, 37.9] | 37.3 [35.9, 38.6] | â€” | â€” |
+| success_rate | 0.971 [0.914, 1.000] | 0.905 [0.829, 0.971] | 0.914 [0.848, 0.971] | 0.800 [0.714, 0.876] | 0.810 [0.619, 0.952] | 0.810 [0.619, 0.952] |
+| regret | 0.029 [0.000, 0.086] | 0.095 [0.029, 0.171] | 0.086 [0.029, 0.152] | 0.200 [0.124, 0.286] | 0.190 [0.048, 0.381] | 0.190 [0.048, 0.381] |
+| dist_regret_mm | 2.1 [0.8, 3.6] | 4.1 [2.7, 5.6] | 4.4 [2.9, 6.0] | 7.5 [5.3, 9.8] | 8.7 [4.9, 12.7] | 8.7 [4.9, 12.7] |
+| random_success | 0.250 [0.226, 0.274] | 0.250 [0.226, 0.274] | 0.250 [0.226, 0.274] | 0.250 [0.226, 0.274] | 0.250 [0.226, 0.274] | 0.250 [0.226, 0.274] |
+| oracle_success | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| coll_rate | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.019 [0.000, 0.048] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+| ranking_acc | 0.968 [0.953, 0.983] | 0.961 [0.949, 0.975] | 0.945 [0.920, 0.967] | 0.926 [0.897, 0.949] | 0.934 [0.902, 0.959] | 0.934 [0.903, 0.957] |
+| h5_acc | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] |
+
+## åŸºæº–ã¨ã®æ¯”è¼ƒï¼ˆãƒ¢ãƒ‡ãƒ« âˆ’ åŸºæº–ã€95% CIï¼‰
+
+- base_kind = å€™è£œã®ç¨®é¡žã ã‘ï¼ˆtrain ã®å‰²åˆï¼‰ã€base_kind_branch = ç¨®é¡ž + matched pair ã®æžã€‚H5 ã¯ 0.5 ã§ã¯ãªã base_kind_branch ã¨æ¯”ã¹ã‚‹
+
+| Task A | eef_num | full_num | eef_img | full_img |
+|---|---|---|---|---|
+| goal_auprc âˆ’ base_kind | +0.159 [+0.066, +0.250] | +0.108 [+0.027, +0.199] | +0.074 [-0.006, +0.166] | -0.007 [-0.090, +0.093] |
+| ranking_acc âˆ’ base_kind | +0.055 [+0.019, +0.097] | +0.040 [+0.005, +0.084] | +0.026 [-0.010, +0.070] | -0.000 [-0.033, +0.039] |
+
+| Task B | eef_num | full_num | eef_img | full_img |
+|---|---|---|---|---|
+| goal_auprc âˆ’ base_kind | +0.154 [+0.062, +0.244] | +0.101 [+0.016, +0.195] | +0.076 [-0.006, +0.167] | -0.009 [-0.094, +0.092] |
+| coll_auprc âˆ’ base_kind | +0.063 [+0.023, +0.099] | +0.165 [+0.114, +0.218] | +0.004 [-0.064, +0.067] | +0.124 [+0.061, +0.192] |
+| ranking_acc âˆ’ base_kind | +0.034 [+0.007, +0.066] | +0.028 [-0.002, +0.063] | +0.011 [-0.015, +0.040] | -0.008 [-0.033, +0.019] |
+| h5_acc âˆ’ base_kind_branch | -0.500 [-0.500, -0.500] | +0.000 [+0.000, +0.000] | -0.500 [-0.500, -0.500] | +0.000 [+0.000, +0.000] |
+
+## å€™è£œã®ç¨®é¡žã”ã¨ï¼ˆAUPRC ã®ç‚¹æŽ¨å®šã€‚ç¨®é¡žã®ä¸­ã§ãƒ©ãƒ™ãƒ«ãŒå…¨éƒ¨åŒã˜ãªã‚‰ â€”ï¼‰
+
+| Task A | eef_num goal | full_num goal | eef_img goal | full_img goal |
+|---|---|---|---|---|
+| matched pair | 0.933 | 0.858 | 0.817 | 0.516 |
+| ã‚´ãƒ¼ãƒ«æ–¹å‘ | 0.985 | 0.980 | 0.976 | 0.952 |
+| ã‚´ãƒ¼ãƒ«ã®ç¸ | 0.663 | 0.628 | 0.608 | 0.502 |
+| ãƒ©ãƒ³ãƒ€ãƒ  | 0.900 | 0.851 | 0.833 | 0.619 |
+| å††æŸ±ã®æ–¹å‘ | â€” | â€” | â€” | â€” |
+
+| Task B | eef_num goal | eef_num coll | full_num goal | full_num coll | eef_img goal | eef_img coll | full_img goal | full_img coll |
+|---|---|---|---|---|---|---|---|---|
+| matched pair | 0.900 | 0.478 | 0.858 | 0.944 | 0.817 | 0.459 | 0.432 | 0.932 |
+| ã‚´ãƒ¼ãƒ«æ–¹å‘ | 0.982 | â€” | 0.978 | â€” | 0.977 | â€” | 0.952 | â€” |
+| ã‚´ãƒ¼ãƒ«ã®ç¸ | 0.676 | 0.170 | 0.616 | 0.095 | 0.614 | 0.060 | 0.508 | 0.070 |
+| ãƒ©ãƒ³ãƒ€ãƒ  | 0.887 | 0.372 | 0.841 | 0.387 | 0.840 | 0.217 | 0.619 | 0.218 |
+| å††æŸ±ã®æ–¹å‘ | â€” | 0.951 | â€” | 0.956 | â€” | 0.957 | â€” | 0.947 |
+
+
+## H5ï¼ˆå½“ãŸã£ãŸå´ã®æžã”ã¨ã® h5_acc ã¨ã€ãã®å¹³å‡ã€‚æ‰‹é¦–ã®å‘ãã ã‘ã®åŸºæº–ã¯ balanced = 0.5ï¼‰
+
+| ãƒ¢ãƒ‡ãƒ« | wrist_down å´ãŒå½“ãŸã£ãŸçµ„ | wrist_up å´ãŒå½“ãŸã£ãŸçµ„ | **balancedï¼ˆ2 ã¤ã®å¹³å‡ï¼‰** | çµ„ã®æ•°ï¼ˆdown / upï¼‰ |
+|---|---|---|---|---|
+| eef_num | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 35 |
+| full_num | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 35 |
+| eef_img | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 35 |
+| full_img | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 35 |
+| base_kind | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 35 |
+| base_kind_branch | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 35 |
+
+## H3ï¼ˆmask IoU ç”»åƒ âˆ’ æ•°å€¤ã® CI ä¸‹é™ > 0ã€ã‹ã¤ä½ç½®èª¤å·® æ•°å€¤ âˆ’ ç”»åƒã® CI ä¸Šé™ â‰¤ 3 mmï¼‰
+
+- H3ï¼ˆA/eefï¼‰ï¼š**not supported** â€” IoU æ”¹å–„ -0.062 [-0.071, -0.053]ã€æ•°å€¤ã®ä½ç½®èª¤å·®ã®è¶…éŽ -5.5 mm [-6.1, -4.9]
+- H3ï¼ˆA/fullï¼‰ï¼š**not supported** â€” IoU æ”¹å–„ -0.051 [-0.061, -0.041]ã€æ•°å€¤ã®ä½ç½®èª¤å·®ã®è¶…éŽ -3.3 mm [-4.7, -2.1]
+- H3ï¼ˆB/eefï¼‰ï¼š**not supported** â€” IoU æ”¹å–„ -0.061 [-0.070, -0.052]ã€æ•°å€¤ã®ä½ç½®èª¤å·®ã®è¶…éŽ -5.4 mm [-6.0, -4.7]
+- H3ï¼ˆB/fullï¼‰ï¼š**not supported** â€” IoU æ”¹å–„ -0.055 [-0.065, -0.044]ã€æ•°å€¤ã®ä½ç½®èª¤å·®ã®è¶…éŽ -3.6 mm [-5.0, -2.4]
+
+== predictions: Docs/encoder_fix/results_reallab_pre/preds_lab_layouts, Docs/encoder_fix/results_reallab_pre/eval_lab_layouts.md, Docs/encoder_fix/results_reallab_pre/eval_val.md
+== 2026-12-14 08:38:07 UTC  PRE_DONE  -> Docs/encoder_fix/results_reallab_pre/FROZEN.txt
