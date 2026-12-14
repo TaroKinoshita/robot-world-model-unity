@@ -1,0 +1,52 @@
+23:21:48 cubes file written 17 s ago (detection time 2026-12-14 23:21:31)
+23:21:48 start: 4 cubes from /mnt/c/UnityProjects/PerceptionTestHDRP/RealRobot/cubes_latest_red.json; fingertips 25 mm above table (planned)
+23:21:48   cube 0: x -0.115  y -0.895  (distance from base 90 cm)
+23:21:48   cube 1: x +0.222  y -0.833  (distance from base 86 cm)
+23:21:48   cube 2: x -0.158  y -0.701  (distance from base 72 cm)
+23:21:48   cube 3: x +0.071  y -0.664  (distance from base 67 cm)
+23:21:48 gripper connected: position 3, speed 128, force 200
+23:21:56 cube 0: UNREACHABLE (no safe top-down grasp) -> skipped
+23:21:57 cube 1: open     gripper -> 0: stopped at 3 (OBJ 3)
+23:21:57 cube 1: pre      to 15 cm above the cube (joint move, 10 %) (3.5 s planned) ...
+23:22:00 cube 1: pre      done
+23:22:00 cube 1: down     straight down (5 %) (3.3 s planned) ...
+23:22:04 cube 1: down     done
+23:22:05 cube 1: close    gripper -> 255: stopped at 160 (OBJ 2)
+23:22:05 cube 1: lift     straight up with the cube (5 %) (3.3 s planned) ...
+23:22:08 cube 1: lift     done
+23:22:08 cube 1: after lift gripper at 160 (was 160)
+23:22:08 cube 1: place    straight down, put the cube back (5 %) (3.3 s planned) ...
+23:22:11 cube 1: place    done
+23:22:12 cube 1: release  gripper -> 0: stopped at 3 (OBJ 3)
+23:22:12 cube 1: up       straight up without the cube (5 %) (3.3 s planned) ...
+23:22:16 cube 1: up       done
+23:22:16 cube 2: open     gripper -> 0: stopped at 3 (OBJ 3)
+23:22:16 cube 2: pre      to 15 cm above the cube (joint move, 10 %) (3.4 s planned) ...
+23:22:19 cube 2: pre      done
+23:22:19 cube 2: down     straight down (5 %) (2.7 s planned) ...
+23:22:22 cube 2: down     done
+23:22:23 cube 2: close    gripper -> 255: stopped at 160 (OBJ 2)
+23:22:23 cube 2: lift     straight up with the cube (5 %) (2.7 s planned) ...
+23:22:26 cube 2: lift     done
+23:22:26 cube 2: after lift gripper at 160 (was 160)
+23:22:26 cube 2: place    straight down, put the cube back (5 %) (2.7 s planned) ...
+23:22:29 cube 2: place    done
+23:22:29 cube 2: release  gripper -> 0: stopped at 3 (OBJ 3)
+23:22:30 cube 2: up       straight up without the cube (5 %) (2.7 s planned) ...
+23:22:32 cube 2: up       done
+23:22:33 cube 3: open     gripper -> 0: stopped at 3 (OBJ 3)
+23:22:33 cube 3: pre      to 15 cm above the cube (joint move, 10 %) (1.6 s planned) ...
+23:22:34 cube 3: pre      done
+23:22:34 cube 3: down     straight down (5 %) (2.8 s planned) ...
+23:22:37 cube 3: down     done
+23:22:38 cube 3: close    gripper -> 255: stopped at 161 (OBJ 2)
+23:22:38 cube 3: lift     straight up with the cube (5 %) (2.8 s planned) ...
+23:22:41 cube 3: lift     done
+23:22:41 cube 3: after lift gripper at 161 (was 161)
+23:22:41 cube 3: place    straight down, put the cube back (5 %) (2.8 s planned) ...
+23:22:44 cube 3: place    done
+23:22:45 cube 3: release  gripper -> 0: stopped at 3 (OBJ 3)
+23:22:45 cube 3: up       straight up without the cube (5 %) (2.8 s planned) ...
+23:22:47 cube 3: up       done
+23:22:47 summary: cube 0: unreachable | cube 1: done (picked, lifted, put back) | cube 2: done (picked, lifted, put back) | cube 3: done (picked, lifted, put back)
+23:22:47 log file: /mnt/c/UnityProjects/PerceptionTestHDRP/RealRobot/logs/pick_auto_20261214_232148.log

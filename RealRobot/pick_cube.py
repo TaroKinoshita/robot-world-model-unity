@@ -169,7 +169,7 @@ def choose_pre(n, x, y, z_grasp, pre):
     """above-the-cube configuration FROM WHICH the straight down and up lines also work
     (some IK solutions are above the cube but cannot go straight down without a flip).
     Returns (yaw, q_pre) or (0, None)."""
-    for seed in (START, n.current()):
+    for seed in (n.current(), START):   # current first: a goal near the present pose (no flip)
         for yd in (0, 90, -90, 180):
             yw = math.radians(yd)
             q = n.solve_ik(down_pose(x, y, z_grasp + pre, yw), seed)
@@ -246,7 +246,8 @@ def main():
     ap.add_argument("--mode", choices=["mock", "real"], default="mock")
     ap.add_argument("--stop-after", choices=STEPS + ["none"], default="pre",
                     help="stop after this step of each cube. 'none' = full pick and put back")
-    ap.add_argument("--grasp-above-table", type=float, default=0.010)
+    # 0.025: on the real arm the fingertips end ~13 mm lower than planned (lab 2026-12-14); 0.010 pressed them on the table
+    ap.add_argument("--grasp-above-table", type=float, default=0.025)
     ap.add_argument("--pre", type=float, default=0.15)
     a = ap.parse_args()
 

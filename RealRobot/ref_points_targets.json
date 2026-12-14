@@ -1,0 +1,8 @@
+{
+ "time": "2026-12-14 lab",
+ "note": "reference points of the lab templates, used as fake 'cubes' so pick_cube.py --stop-after pre puts the fingertip right above them",
+ "cubes": [
+  {"x": -0.200, "y": -0.600, "z": 0.026},
+  {"x": 0.000, "y": -0.700, "z": 0.026}
+ ]
+}
