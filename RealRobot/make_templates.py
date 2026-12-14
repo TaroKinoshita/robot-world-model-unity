@@ -133,10 +133,21 @@ def page(pdf, title, x0, y0, W, H, paper, L, refs, note):
     plt.close(fig)
 
 
-def make(L, refs, out_pdf, tag):
+class _Tee:
+    """write every page to the layout PDF and to the all-in-one PDF"""
+    def __init__(self, *pdfs):
+        self.pdfs = [p for p in pdfs if p is not None]
+
+    def savefig(self, fig):
+        for p in self.pdfs:
+            p.savefig(fig)
+
+
+def make(L, refs, out_pdf, tag, combined=None):
     n, nx, ny, W, H, paper, (x0, y0) = min(grid(L, refs, False), grid(L, refs, True), key=lambda g: g[0])
     tiles = [(i, j) for j in range(ny - 1, -1, -1) for i in range(nx)]       # top row first
-    with PdfPages(out_pdf) as pdf:
+    with PdfPages(out_pdf) as one:
+        pdf = _Tee(one, combined)
         # overview
         fig = plt.figure(figsize=(A4[0] / 25.4, A4[1] / 25.4))
         ax = fig.add_axes([0.08, 0.25, 0.84, 0.6])
@@ -185,13 +196,15 @@ def main():
     a = ap.parse_args()
     refs = [tuple(float(v) for v in p.split(",")) for p in a.refs.split(";")] if a.refs else REFS
     os.makedirs(a.out, exist_ok=True)
+    combined = PdfPages(os.path.join(a.out, "all_layouts_print.pdf"))
     for n, s in enumerate(a.scenes):
         L = layout(s)
         tag = f"layout {n + 1:02d}"
-        k = make(L, refs, os.path.join(a.out, f"layout_{n + 1:02d}.pdf"), tag)
+        k = make(L, refs, os.path.join(a.out, f"layout_{n + 1:02d}.pdf"), tag, combined)
         L["refs"] = refs
         json.dump(L, open(os.path.join(a.out, f"layout_{n + 1:02d}.json"), "w"), indent=1)
         print(f"{tag}: {s} -> {k} A4 tiles; cube {L['cube_center']}, cylinder {L.get('cylinder_center')}")
+    combined.close()
 
 
 if __name__ == "__main__":
