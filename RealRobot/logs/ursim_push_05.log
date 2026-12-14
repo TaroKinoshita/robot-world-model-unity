@@ -1,0 +1,30 @@
+ARM MOVES in 10 s
+ARM MOVES in 9 s
+ARM MOVES in 8 s
+ARM MOVES in 7 s
+ARM MOVES in 6 s
+ARM MOVES in 5 s
+ARM MOVES in 4 s
+ARM MOVES in 3 s
+ARM MOVES in 2 s
+ARM MOVES in 1 s
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0015/candidates/c000
+  branch wrist_down, 446 points, 8.9 s, max joint speed 85.4 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 90/90 points free (cylinder not included)
+checks: all OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 11.4 s)
+    done
+
+>>> GRIPPER to the push opening (0.23 rad = pads 63 mm apart, as in Unity)
+    done
+
+>>> RUN the Unity plan (wrist_down): approach, push the box, lift (8.9 s at slider 100 %)
+    done
+recorded 4481 joint states -> logs/ursim_L05_wrist_down
+robot stopped.

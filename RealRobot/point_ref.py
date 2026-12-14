@@ -6,7 +6,7 @@ import argparse, math, time
 import numpy as np, rclpy
 from tf2_ros import Buffer, TransformListener
 from scipy.spatial.transform import Rotation as R
-from pick_cube import Picker, dur
+from pick_cube import Picker, choose_pre, dur
 from pick_cube_dryrun import TABLE_Z, down_pose
 import unity_plan as U
 
@@ -45,9 +45,23 @@ def report(label):
 
 report("now")
 p, yaw = tip()
+if math.hypot(p[0] - x, p[1] - y) > 0.10 or p[2] - TABLE_Z > 0.25:
+    # far away (e.g. arm at home): one joint move to 30 mm above the point first (10 %), like the pick
+    _, q = choose_pre(n, x, y, TABLE_Z + a.height / 1000 + U.TIP_CLOSED, 0.030 - a.height / 1000)
+    t = None if q is None else n.plan_to(n.current(), q, 0.10)
+    if t is None:
+        raise SystemExit("cannot plan a joint move above the point. robot stopped.")
+    if not n.confirm(f"ARM to 30 mm above the point (joint move, 10 %, {dur(t):.1f} s)"):
+        raise SystemExit("stopped by operator. robot stopped.")
+    if not n.run(t):
+        raise SystemExit("EXECUTION FAILED. robot stopped (pendant program still playing?)")
+    report("after")
+    p, yaw = tip()
 tool_z = lambda h_mm: TABLE_Z + h_mm / 1000 + U.TIP_CLOSED
-steps = [("UP to 30 mm above the table (straight, 5 %)", down_pose(p[0], p[1], tool_z(30), yaw)),
-         (f"OVER reference point {a.point} ({x:+.3f},{y:+.3f}), 30 mm up (straight, 5 %)", down_pose(x, y, tool_z(30), yaw)),
+# travel height: never lower than now (no move goes DOWN next to a box before going sideways)
+h = max(30.0, 1000 * (p[2] - TABLE_Z), a.height)
+steps = [(f"UP to {h:.0f} mm above the table (straight, 5 %)", down_pose(p[0], p[1], tool_z(h), yaw)),
+         (f"OVER reference point {a.point} ({x:+.3f},{y:+.3f}), {h:.0f} mm up (straight, 5 %)", down_pose(x, y, tool_z(h), yaw)),
          (f"DOWN to {a.height:.0f} mm above the table (straight, 5 %)", down_pose(x, y, tool_z(a.height), yaw))]
 for text, pose in steps:
     t = n.line_to(n.current(), pose, 0.05)

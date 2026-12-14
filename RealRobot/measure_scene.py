@@ -35,7 +35,7 @@ def masks(hsv, s_min, v_min):
     return [cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, k), cv2.MORPH_CLOSE, k) for m in (red, green)]
 
 
-def blob_points(m, dep, intr, rs, T, min_area):
+def blob_points(m, dep, intr, rs, T, min_area, depth_scale=1.0):
     """3D points (base_link) of the biggest blob on the work table."""
     cnts, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     best = None
@@ -48,7 +48,7 @@ def blob_points(m, dep, intr, rs, T, min_area):
         if len(us) < 50:
             continue
         idx = np.linspace(0, len(us) - 1, min(len(us), 3000)).astype(int)
-        P = np.array([rs.rs2_deproject_pixel_to_point(intr, [float(us[i]), float(vs[i])], float(dep[vs[i], us[i]])) for i in idx])
+        P = np.array([rs.rs2_deproject_pixel_to_point(intr, [float(us[i]), float(vs[i])], float(dep[vs[i], us[i]])) for i in idx]) * depth_scale
         B = (T @ np.c_[P, np.ones(len(P))].T).T[:, :3]
         mid = np.median(B, axis=0)
         if -0.6 < mid[0] < 0.6 and -1.0 < mid[1] < -0.4 and -0.05 < mid[2] < 0.5:
@@ -111,6 +111,9 @@ def main():
     ap.add_argument("--calib", default=os.path.join(here, "ur5e_d455.calib"))
     ap.add_argument("--layout", required=True, help="layout_XX.json from make_templates.py (planned positions, seed)")
     ap.add_argument("--out", default="Episodes/_measured")
+    ap.add_argument("--depth-scale", type=float, default=1.0,
+                    help="multiply camera ranges (lab 12-15: D455 read 1.3%% short at ~1 m -> 1.0134; "
+                         "from one placement only, check with a known placement first)")
     ap.add_argument("--frames", type=int, default=30)
     ap.add_argument("--s-min", type=int, default=100)
     ap.add_argument("--v-min", type=int, default=50)
@@ -141,8 +144,8 @@ def main():
             col = np.asanyarray(fr.get_color_frame().get_data())
             dep = np.asanyarray(fr.get_depth_frame().get_data()).astype(np.float32) * scale
             red, green = masks(cv2.cvtColor(col, cv2.COLOR_BGR2HSV), a.s_min, a.v_min)
-            r = blob_points(red, dep, intr, rs, T, a.min_area)
-            g = blob_points(green, dep, intr, rs, T, a.min_area)
+            r = blob_points(red, dep, intr, rs, T, a.min_area, a.depth_scale)
+            g = blob_points(green, dep, intr, rs, T, a.min_area, a.depth_scale)
             if r:
                 pts_last = r[1]                  # kept: raw 3D points, so the centre can be recomputed later
                 c, yaw = cube_pose(r[1], cam)
