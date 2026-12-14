@@ -1,0 +1,96 @@
+=== layout 01  scene_0003/c000
+  branch wrist_down, 442 points, 8.8 s, max joint speed 46.3 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 01  scene_0003/c001
+  branch wrist_up, 442 points, 8.8 s, max joint speed 46.4 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 02  scene_0001/c002
+  branch wrist_down, 447 points, 8.9 s, max joint speed 50.5 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 02  scene_0001/c003
+  branch wrist_up, 447 points, 8.9 s, max joint speed 55.9 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 03  scene_0011/c000
+  branch wrist_down, 446 points, 8.9 s, max joint speed 62.2 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 03  scene_0011/c001
+  branch wrist_up, 446 points, 8.9 s, max joint speed 62.3 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 04  scene_0005/c000
+  branch wrist_down, 481 points, 9.6 s, max joint speed 50.1 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 04  scene_0005/c001
+  branch wrist_up, 481 points, 9.6 s, max joint speed 54.4 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 05  scene_0015/c000
+  branch wrist_down, 446 points, 8.9 s, max joint speed 85.4 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 05  scene_0015/c001
+  branch wrist_up, 446 points, 8.9 s, max joint speed 85.3 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 06  scene_0009/c002
+  branch wrist_down, 483 points, 9.6 s, max joint speed 51.6 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 06  scene_0009/c003
+  branch wrist_up, 483 points, 9.6 s, max joint speed 60.3 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 07  scene_0019/c000
+  branch wrist_down, 454 points, 9.1 s, max joint speed 50.4 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 07  scene_0019/c001
+  branch wrist_up, 454 points, 9.1 s, max joint speed 53.7 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 08  scene_0013/c000
+  branch wrist_down, 442 points, 8.8 s, max joint speed 47.9 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK
+=== layout 08  scene_0013/c001
+  branch wrist_up, 442 points, 8.8 s, max joint speed 47.1 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+checks: all OK

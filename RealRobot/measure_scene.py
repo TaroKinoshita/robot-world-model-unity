@@ -132,6 +132,7 @@ def main():
     align = rs.align(rs.stream.color)
     intr = prof.get_stream(rs.stream.color).as_video_stream_profile().get_intrinsics()
     cubes, cyls, yaws = [], [], []
+    pts_last = None
     try:
         for _ in range(15):
             pipe.wait_for_frames()                       # auto exposure settles
@@ -143,6 +144,7 @@ def main():
             r = blob_points(red, dep, intr, rs, T, a.min_area)
             g = blob_points(green, dep, intr, rs, T, a.min_area)
             if r:
+                pts_last = r[1]                  # kept: raw 3D points, so the centre can be recomputed later
                 c, yaw = cube_pose(r[1], cam)
                 cubes.append(c)
                 yaws.append(yaw)
@@ -187,9 +189,13 @@ def main():
             if new:
                 f.write("seed,mp,branch,x,y,yaw_rough,time\n")
             f.write(f"{L.get('seed')},{a.after[0]},{a.after[1]},{c[0]:.4f},{c[1]:.4f},{float(np.median(yaws)):.3f},{out['time']}\n")
+        np.savez(os.path.join(a.out, f"final_{L.get('seed')}_{a.after[0]}_{a.after[1]}_{time.strftime('%H%M%S')}_points.npz"),
+                 cube_points=pts_last, cam=cam)
         cv2.imwrite(os.path.join(a.out, f"final_{L.get('seed')}_{a.after[0]}_{a.after[1]}_{time.strftime('%H%M%S')}.png"), col)
         print(f"  -> appended to {p}")
         return
+    if cubes:
+        np.savez(os.path.join(a.out, f"seed_{L.get('seed')}_points.npz"), cube_points=pts_last, cam=cam)
     p = os.path.join(a.out, f"seed_{L.get('seed')}.json")
     json.dump(out, open(p, "w"), indent=1)
     print(f"  -> {p}  (camera image: {os.path.join(here, 'measure_last.png')})")

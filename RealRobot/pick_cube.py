@@ -123,7 +123,11 @@ class Picker(Planner):
             return True
         if self.confirm_mode == "cube":
             return True                  # already confirmed once for this cube
-        return input("    type y + Enter to do it, anything else to stop: ").strip().lower() == "y"
+        import unicodedata          # Japanese IME types a full-width 'ｙ'
+        ans = unicodedata.normalize("NFKC", input("    type y + Enter to do it, anything else to stop: ")).strip().lower()
+        if ans != "y":
+            print(f"    (got {ans!r}, not y)")
+        return ans == "y"
 
     def run(self, traj):
         if not self.exe.wait_for_server(timeout_sec=10):

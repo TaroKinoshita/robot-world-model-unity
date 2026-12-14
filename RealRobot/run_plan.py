@@ -227,6 +227,11 @@ def main():
     ap.add_argument("--time-scale", type=float, default=1.0, help=">1 = slower than Unity (the pendant slider scales again)")
     ap.add_argument("--stop-after", choices=["check", "start", "none"], default="none")
     ap.add_argument("--record", help="folder for executed.csv")
+    ap.add_argument("--gripper", choices=["socket", "ros"], default="socket",
+                    help="real: socket = Robotiq URCap socket 192.168.1.118:63352 (works, lab 12-14); ros = robotiq ROS driver")
+    ap.add_argument("--push-pos", type=int, default=66,
+                    help="socket gripper position for the push opening (0 open .. 255 closed); 66 = 63 mm measured (lab 12-14). "
+                         "Check with a ruler that the pads are 63 mm apart (gripper_push_test.py)")
     ap.add_argument("--allow-gripper-mismatch", action="store_true", help="mock only: run a 2F-140 plan anyway")
     ap.add_argument("--guide", help="x,y in base_link: freedrive placement helper (no motion)")
     ap.add_argument("--measure", action="store_true", help="backup: measure the real cube/cylinder with the fingertip (no motion)")
@@ -288,7 +293,14 @@ def main():
 
     if not n.confirm(f"GRIPPER to the push opening ({U.PUSH_RAD} rad = pads 63 mm apart, as in Unity)"):
         raise SystemExit("stopped by operator. robot stopped.")
-    if not n.gripper(U.PUSH_RAD):
+    if a.mode == "real" and a.gripper == "socket":
+        from pick_all_auto import Gripper
+        g = Gripper(print)
+        pos, obj = g.move(a.push_pos)
+        print(f"    gripper at {pos} (asked {a.push_pos}, OBJ {obj})")
+        if abs(pos - a.push_pos) > 5:
+            raise SystemExit("gripper did not reach the push opening. robot stopped.")
+    elif not n.gripper(U.PUSH_RAD):
         raise SystemExit("gripper did not reach the push opening. robot stopped.")
     print("    done")
 

@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Put the CLOSED fingertips exactly on a template reference point, by program (no freedrive).
+Straight lines at 5 %, y before each:  up to 30 mm -> over the point -> down to --height mm.
+    python3 point_ref.py 1            (point 1 = (-0.200,-0.600), point 2 = (0.000,-0.700))"""
+import argparse, math, time
+import numpy as np, rclpy
+from tf2_ros import Buffer, TransformListener
+from scipy.spatial.transform import Rotation as R
+from pick_cube import Picker, dur
+from pick_cube_dryrun import TABLE_Z, down_pose
+import unity_plan as U
+
+REFS = {1: (-0.200, -0.600), 2: (0.000, -0.700)}
+ap = argparse.ArgumentParser()
+ap.add_argument("point", help="1 or 2 (reference points), or c0..c3 / goal with --layout")
+ap.add_argument("--layout", help="01..08: lab template, to point at its cube corners c0..c3 or the goal")
+ap.add_argument("--height", type=float, default=5.0, help="final fingertip height above the table [mm]")
+a = ap.parse_args()
+if a.layout:
+    import json, os
+    L = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Docs", "real_robot",
+                                    "lab_templates_20261214", f"layout_{a.layout}.json")))
+    x, y = L["goal_center"] if a.point == "goal" else L["cube_corners"][int(a.point[1])]
+else:
+    x, y = REFS[int(a.point)]
+rclpy.init()
+n = Picker("real", "step")
+buf = Buffer(); TransformListener(buf, n)
+
+def tip():
+    t0 = time.time()
+    while time.time() - t0 < 2:
+        rclpy.spin_once(n, timeout_sec=0.05)
+    tr = buf.lookup_transform("base_link", "tool0", rclpy.time.Time()).transform
+    q = tr.rotation; rot = R.from_quat([q.x, q.y, q.z, q.w])
+    ax = rot.apply([0, 0, 1]); xa = rot.apply([1, 0, 0])
+    p = np.array([tr.translation.x, tr.translation.y, tr.translation.z]) + U.TIP_CLOSED * ax
+    return p, math.atan2(xa[1], xa[0])
+
+def report(label):
+    p, _ = tip()
+    print(f"  {label}: tip ({p[0]:+.4f},{p[1]:+.4f})  off x {1000*(p[0]-x):+.1f} mm  y {1000*(p[1]-y):+.1f} mm  "
+          f"height {1000*(p[2]-TABLE_Z):.1f} mm")
+
+report("now")
+p, yaw = tip()
+tool_z = lambda h_mm: TABLE_Z + h_mm / 1000 + U.TIP_CLOSED
+steps = [("UP to 30 mm above the table (straight, 5 %)", down_pose(p[0], p[1], tool_z(30), yaw)),
+         (f"OVER reference point {a.point} ({x:+.3f},{y:+.3f}), 30 mm up (straight, 5 %)", down_pose(x, y, tool_z(30), yaw)),
+         (f"DOWN to {a.height:.0f} mm above the table (straight, 5 %)", down_pose(x, y, tool_z(a.height), yaw))]
+for text, pose in steps:
+    t = n.line_to(n.current(), pose, 0.05)
+    if t is None:
+        raise SystemExit(f"cannot plan: {text}. robot stopped.")
+    if not n.confirm(f"{text}, {dur(t):.1f} s"):
+        raise SystemExit("stopped by operator. robot stopped.")
+    if not n.run(t):
+        raise SystemExit("EXECUTION FAILED. robot stopped (pendant program still playing?)")
+    report("after")
+print(f"mark the table right under the fingertips: point {a.point}.")
+rclpy.shutdown()
