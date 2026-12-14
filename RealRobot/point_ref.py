@@ -14,6 +14,7 @@ REFS = {1: (-0.200, -0.600), 2: (0.000, -0.700)}
 ap = argparse.ArgumentParser()
 ap.add_argument("point", help="1 or 2 (reference points), or c0..c3 / goal with --layout")
 ap.add_argument("--layout", help="01..08: lab template, to point at its cube corners c0..c3 or the goal")
+ap.add_argument("--yes", action="store_true", help="no y prompts (operator at the e-stop)")
 ap.add_argument("--height", type=float, default=5.0, help="final fingertip height above the table [mm]")
 a = ap.parse_args()
 if a.layout:
@@ -24,7 +25,7 @@ if a.layout:
 else:
     x, y = REFS[int(a.point)]
 rclpy.init()
-n = Picker("real", "step")
+n = Picker("real", "cube" if a.yes else "step")
 buf = Buffer(); TransformListener(buf, n)
 
 def tip():
