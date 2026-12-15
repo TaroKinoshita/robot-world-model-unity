@@ -4,7 +4,7 @@ error = distance between the real final box centre (mean of the runs) and the pr
 
 | layout | branch | runs | real x, y (m) | sim (mu 0.4) | eef_img | eef_num | full_img | full_num |
 |---|---|---|---|---|---|---|---|---|
-| 01 | wrist_down | 4 | +0.112, -0.683 | 20.4 | 9.7 | 13.9 | 14.9 | 18.5 |
+| 01 | wrist_down | 5 | +0.111, -0.683 | 20.1 | 9.3 | 13.6 | 14.5 | 18.1 |
 | 01 | wrist_up | 1 | +0.094, -0.689 | 19.1 | 14.3 | 19.3 | 9.3 | 26.3 |
 | 03 | wrist_down | 1 | +0.106, -0.593 | 8.3 | 13.8 | 5.7 | 2.7 | 13.6 |
 | 05 | wrist_down | 1 | -0.056, -0.687 | 12.7 | 16.1 | 10.2 | 16.3 | 8.0 |
@@ -14,6 +14,6 @@ error = distance between the real final box centre (mean of the runs) and the pr
 
 | | sim (mu 0.4) | eef_img | eef_num | full_img | full_num |
 |---|---|---|---|---|---|
-| mean error (mm) | 11.7 | 12.9 | 10.8 | 12.4 | 16.7 |
-| RMS (mm) | 13.2 | 13.2 | 11.8 | 13.6 | 17.5 |
+| mean error (mm) | 11.7 | 12.8 | 10.8 | 12.3 | 16.6 |
+| RMS (mm) | 13.1 | 13.2 | 11.7 | 13.5 | 17.4 |
 | pushes | 7 | 7 | 7 | 7 | 7 |
