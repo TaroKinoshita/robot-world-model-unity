@@ -65,12 +65,14 @@ def report(label):
 report("now")
 p, yaw = tip()
 if math.hypot(p[0] - x, p[1] - y) > 0.10 or p[2] - TABLE_Z > 0.25:
-    # far away (e.g. arm at home): one joint move to 30 mm above the point first (10 %), like the pick
-    _, q = choose_pre(n, x, y, TABLE_Z + a.height / 1000 + U.TIP_CLOSED, 0.030 - a.height / 1000)
+    # far away (e.g. arm at home): one joint move to above the point first (10 %), like the pick.
+    # never lower than now or than --height (12-16: park went down to 30 mm before going up to 300 mm)
+    pre_mm = max(30.0, 1000 * (p[2] - TABLE_Z), a.height)
+    _, q = choose_pre(n, x, y, TABLE_Z + a.height / 1000 + U.TIP_CLOSED, (pre_mm - a.height) / 1000)
     t = None if q is None else n.plan_to(n.current(), q, 0.10)
     if t is None:
         raise SystemExit("cannot plan a joint move above the point. robot stopped.")
-    if not n.confirm(f"ARM to 30 mm above the point (joint move, 10 %, {dur(t):.1f} s)"):
+    if not n.confirm(f"ARM to {pre_mm:.0f} mm above the point (joint move, 10 %, {dur(t):.1f} s)"):
         raise SystemExit("stopped by operator. robot stopped.")
     if not n.run(t):
         raise SystemExit("EXECUTION FAILED. robot stopped (pendant program still playing?)")
