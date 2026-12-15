@@ -10,9 +10,9 @@ from pick_cube import Picker, choose_pre, dur
 from pick_cube_dryrun import TABLE_Z, down_pose
 import unity_plan as U
 
-REFS = {1: (-0.200, -0.600), 2: (0.000, -0.700)}
+REFS = {1: (-0.200, -0.600), 2: (0.000, -0.700), "park": (0.000, -0.400)}   # park: clear of every lab cylinder (>= 21 cm)
 ap = argparse.ArgumentParser()
-ap.add_argument("point", help="1 or 2 (reference points), or c0..c3 / goal with --layout")
+ap.add_argument("point", help="1 or 2 (reference points), or with --layout: c0..c3 cube corners, y0..y3 cylinder edge, goal")
 ap.add_argument("--layout", help="01..08: lab template, to point at its cube corners c0..c3 or the goal")
 ap.add_argument("--yes", action="store_true", help="no y prompts (operator at the e-stop)")
 ap.add_argument("--height", type=float, default=5.0, help="final fingertip height above the table [mm]")
@@ -21,12 +21,26 @@ if a.layout:
     import json, os
     L = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Docs", "real_robot",
                                     "lab_templates_20261214", f"layout_{a.layout}.json")))
-    x, y = L["goal_center"] if a.point == "goal" else L["cube_corners"][int(a.point[1])]
+    if a.point == "goal":
+        x, y = L["goal_center"]
+    elif a.point.startswith("y"):        # cylinder edge: 4 points on the Ø96 mm circle (0/90/180/270 deg)
+        k = int(a.point[1]); cx, cy = L["cylinder_center"]
+        x, y = cx + 0.048 * math.cos(k * math.pi / 2), cy + 0.048 * math.sin(k * math.pi / 2)
+    else:
+        x, y = L["cube_corners"][int(a.point[1])]
 else:
-    x, y = REFS[int(a.point)]
+    x, y = REFS[a.point] if a.point == "park" else REFS[int(a.point)]
 rclpy.init()
 n = Picker("real", "cube" if a.yes else "step")
 buf = Buffer(); TransformListener(buf, n)
+# the lab box/cylinder obstacles from a previous run_plan.py are not on the table while marking: remove them
+from moveit_msgs.msg import CollisionObject, PlanningScene
+from moveit_msgs.srv import ApplyPlanningScene
+_rm = []
+for _id in ("lab_cylinder", "lab_box"):
+    _o = CollisionObject(); _o.header.frame_id, _o.id, _o.operation = "base_link", _id, CollisionObject.REMOVE
+    _rm.append(_o)
+n.call(n.scene, ApplyPlanningScene.Request(scene=PlanningScene(is_diff=True, world=__import__("moveit_msgs.msg", fromlist=["PlanningSceneWorld"]).PlanningSceneWorld(collision_objects=_rm))))
 
 def tip():
     t0 = time.time()

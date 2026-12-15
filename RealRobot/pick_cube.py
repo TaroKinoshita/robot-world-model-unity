@@ -134,12 +134,21 @@ class Picker(Planner):
             raise RuntimeError("/execute_trajectory not available")
         g = ExecuteTrajectory.Goal(trajectory=traj)
         f = self.exe.send_goal_async(g)
-        rclpy.spin_until_future_complete(self, f)
+        rclpy.spin_until_future_complete(self, f, timeout_sec=10)
         h = f.result()
-        if not h.accepted:
+        if h is None or not h.accepted:
             return False
+        # time limit: planned time x5 + 15 s (covers the pendant slider at 30 %). A stopped pendant
+        # program or a frozen connection would otherwise wait forever (URSim rehearsal 12-15)
+        p = traj.joint_trajectory.points[-1].time_from_start if traj.joint_trajectory.points else None
+        limit = 5 * (p.sec + p.nanosec * 1e-9 if p else 0) + 15
         rf = h.get_result_async()
-        rclpy.spin_until_future_complete(self, rf)
+        rclpy.spin_until_future_complete(self, rf, timeout_sec=limit)
+        if not rf.done():
+            h.cancel_goal_async()
+            rclpy.spin_once(self, timeout_sec=1)
+            print(f"    MOTION DID NOT FINISH within {limit:.0f} s -> cancelled. Pendant program playing?")
+            return False
         return rf.result().result.error_code.val == 1
 
     def gripper(self, pos):

@@ -117,3 +117,69 @@ The advantage of the full-body representation grows with how much the outcome de
 - absent for object position when the arm does not touch the object (Tasks 1 and 2);
 - small for unintended collisions (Tasks 1 and 2);
 - large when the arm is the tool (Task 3).
+
+
+## 4.5 Supplementary analysis: time sampling of the action (exploratory)
+
+*Source: `Docs/metrics_table/metrics_sampling.md` (protocol addendum 14). Test split, used once per setting; mean of 5 seeds. These results do not change the hypothesis judgments above.*
+
+All models of all tasks were retrained with the planned motion sampled at 1 snapshot per second, 25 evenly spaced snapshots (≈ 2–3 per second in Task 1, ≈ 7 per second in Tasks 2 and 3), and 10 per second.
+
+**Table 4.5 – Matched pairs (H5), balanced accuracy of the full-body models [95% CI where the judgment changes].**
+
+| Task | Format | 1 per second | 25 evenly spaced | 10 per second |
+|---|---|---|---|---|
+| 1 | Num | 0.777 | 0.842 | 0.826 |
+| 1 | Img | 0.723 | 0.719 | 0.750 |
+| 2 | Num | 0.915 | 0.900 | 0.900 |
+| 2 | Img | 0.577 [0.490, 0.629] | 0.623 [0.541, 0.707] | 0.600 [0.500, 0.643] |
+| 3 | Num | 1.000 | 1.000 | 1.000 |
+| 3 | Img | 1.000 | 1.000 | 0.992 |
+
+- H5 holds in every setting except the Task 2 image model at 1 and 10 per second, where the lower CI bound reaches 0.5.
+- For collision prediction, full-body models stay above end-effector models in Tasks 1 and 3 in every setting, and the four models stay close in Task 2 (Figure 4.5; `Docs/figures_simple/fig_sampling.pdf`).
+- In no setting and no task are the image models clearly better than the numeric models.
+
+## 4.6 Supplementary analysis: CNN architecture (exploratory)
+
+*Source: `Docs/encoder_fix/results_cnn_cmp/compare.md` (protocol addenda 15–16). Task 1 only. Evaluated on the separate H5 evaluation set (126 scene pairs) and the validation set, **not** on the test split; values therefore differ from Table 4.1 (test).*
+
+**Table 4.6 – H5 balanced accuracy for alternative architectures (mean of 5 seeds).**
+
+| Model | Change from the main model | H5 set | Difference [95% CI] | Validation |
+|---|---|---|---|---|
+| Full-Img, main | — (custom 5-layer CNN, late fusion) | 0.603 | — | 0.740 |
+| Full-Img | ResNet-18 encoder | 0.644 | +0.041 [+0.007, +0.074] | 0.799 |
+| Full-Img | early fusion (no goal map) | 0.719 | +0.116 [+0.080, +0.157] | 0.839 |
+| Full-Img | **mid fusion** | **0.845** | **+0.242 [+0.191, +0.300]** | **0.930** |
+| Full-Num, main | — | 0.747 | — | 0.836 |
+| Full-Num | ResNet-18 scene encoder | 0.602 | −0.145 [−0.190, −0.102] | 0.761 |
+| Full-Num | mid fusion (tiled vector) | 0.775 | +0.028 [+0.001, +0.054] | 0.788 |
+
+- Differences for the image models are relative to the main image model (Holm-corrected p ≤ 0.017 for all three); for the numeric models relative to the main numeric model.
+- Under the same (mid) fusion, the image model is better than the numeric model: difference 0.070 [0.033, 0.106] on the H5 set, 0.141 [0.076, 0.217] on validation.
+- The full-body advantage in collision AUPRC (validation) is kept under mid fusion: +0.050 with late fusion, +0.059 with mid fusion (descriptive).
+- The training-free depth rule (§3.9) reaches 0.887 on the test pairs and 0.895 on the H5 set, against 0.719 and 0.603 for the main image model.
+
+## 4.7 Real-robot check (Task 1, exploratory)
+
+*Draft, 2026-12-15. One layout so far; the results below describe a demonstration, not a statistical test.*
+
+**Calibration check.** The robot picked up and put back all four red cubes detected by the camera (one cube about 90 cm from the base was out of reach and was moved closer). A first set of failed grasps was caused by the fingers touching the table while closing: the 2F-85 fingertips move about 13 mm further from the flange when closing. This was not a calibration error; the calibrated and nominal kinematics agreed within 0.1 mm.
+
+**Repeatability.** Layout 01 (the wrist-down motion, which does not touch the cylinder in simulation) was pushed three times without the cylinder, because the cylinder had not yet arrived. The box stopped at the same place within 6 mm in all three runs.
+
+**Simulation vs. real.** With the depth correction, the real final position was 17 mm from the simulated one at μ = 0.40. Over μ = 0.25 / 0.40 / 0.55 the RMS distance was 11 / 19 / 24 mm, so μ ≈ 0.25 fits best. Without the depth correction all distances are about 10 mm larger and the same μ fits best.
+
+**Model predictions vs. real.**
+
+| Model | Frozen pre-lab predictions (141 pairs) | Models trained on 190 pairs |
+|---|---|---|
+| EEF-Img | 9.0 mm (seeds 4–20) | 10.8 mm |
+| EEF-Num | 12.3 mm | 13.2 mm |
+| Full-Img | 13.5 mm | 19.2 mm |
+| Full-Num | 19.3 mm | 20.1 mm |
+
+*Distance between the predicted and the real final box position, mean over 5 seeds.*
+
+All models were within 1–2 cm of the real outcome, about as close as the simulator itself (17 mm). With one layout and one motion, the differences between models are smaller than the spread over seeds and should not be interpreted. The wrist-up motions and the motions that hit the cylinder (the matched-pair test of H5 on a real robot) remain to be run [CHECK: update after the next lab session].

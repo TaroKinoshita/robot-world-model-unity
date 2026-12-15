@@ -96,6 +96,39 @@ class Runner(Picker):
         r = self.call(self.scene, ApplyPlanningScene.Request(scene=ps))
         return bool(r and r.success)
 
+    def add_obstacles(self, layout_file, with_box=True):
+        """cylinder (and box) of a lab layout as MoveIt obstacles, 2 cm bigger: only for the moves to
+        and from the start pose. The push itself is checked without them (it hits on purpose)."""
+        import json
+        from shape_msgs.msg import SolidPrimitive
+        Lj = json.load(open(layout_file))
+        objs = []
+        def obj(name, prim, dims, x, y, z):
+            o = CollisionObject()
+            o.header.frame_id, o.id, o.operation = "base_link", name, CollisionObject.ADD
+            sp = SolidPrimitive(type=prim, dimensions=dims)
+            p = Pose(); p.position.x, p.position.y, p.position.z = float(x), float(y), float(z); p.orientation.w = 1.0
+            o.primitives.append(sp); o.primitive_poses.append(p)
+            objs.append(o)
+        from pick_cube_dryrun import TABLE_Z
+        if "cylinder_center" in Lj:
+            obj("lab_cylinder", SolidPrimitive.CYLINDER, [0.42, 0.068], *Lj["cylinder_center"], TABLE_Z + 0.21)
+        if with_box:
+            obj("lab_box", SolidPrimitive.BOX, [0.12, 0.12, 0.10], *Lj["cube_center"], TABLE_Z + 0.05)
+        ps = PlanningScene(is_diff=True)
+        ps.world.collision_objects = objs
+        r = self.call(self.scene, ApplyPlanningScene.Request(scene=ps))
+        return bool(r and r.success)
+
+    def remove_obstacles(self):
+        objs = []
+        for i in ("lab_cylinder", "lab_box"):
+            o = CollisionObject(); o.header.frame_id, o.id, o.operation = "base_link", i, CollisionObject.REMOVE
+            objs.append(o)
+        ps = PlanningScene(is_diff=True)
+        ps.world.collision_objects = objs
+        self.call(self.scene, ApplyPlanningScene.Request(scene=ps))
+
     def valid(self, q):
         req = GetStateValidity.Request()
         req.robot_state, req.group_name = self.state(q), "ur_manipulator"
@@ -232,6 +265,7 @@ def main():
     ap.add_argument("--push-pos", type=int, default=66,
                     help="socket gripper position for the push opening (0 open .. 255 closed); 66 = 63 mm measured (lab 12-14). "
                          "Check with a ruler that the pads are 63 mm apart (gripper_push_test.py)")
+    ap.add_argument("--return-start", action="store_true", help="after the push, back to the start pose (avoiding the cylinder)")
     ap.add_argument("--yes", action="store_true", help="real: no y prompts (operator at the e-stop)")
     ap.add_argument("--allow-gripper-mismatch", action="store_true", help="mock only: run a 2F-140 plan anyway")
     ap.add_argument("--guide", help="x,y in base_link: freedrive placement helper (no motion)")
@@ -260,6 +294,7 @@ def main():
     if a.mode == "real" and n.is_mock():
         raise SystemExit("--mode real but only the mock driver is running.")
     print("mode:", a.mode, "| planning scene:", "OK" if n.setup_scene() else "FAILED")
+    n.remove_obstacles()          # left from a previous run: the push itself is checked without them
     n.valid_cli.wait_for_service(timeout_sec=30)
 
     plan = U.load(a.cand)
@@ -274,12 +309,14 @@ def main():
     if bad:
         print("REFUSED (nothing moved):\n  - " + "\n  - ".join(bad))
         rclpy.shutdown()
-        return
+        raise SystemExit(2)
     print("checks: all OK")
     if a.stop_after == "check":
         rclpy.shutdown()
         return
 
+    if a.layout and not a.measure:
+        print("obstacles for the start move:", "OK" if n.add_obstacles(a.layout) else "FAILED")
     t0 = n.plan_to(n.current(), list(q[0]), 0.10)
     if t0 is None:
         raise SystemExit("cannot plan to the start pose")
@@ -289,6 +326,7 @@ def main():
     if not n.run(t0):
         raise SystemExit("EXECUTION FAILED (start). robot stopped.")
     print("    done")
+    n.remove_obstacles()          # the push touches them on purpose: not in the scene while it runs
     if a.stop_after == "start":
         print("stopped after 'start'. robot stopped.")
         rclpy.shutdown()
@@ -323,6 +361,14 @@ def main():
         with open(os.path.join(a.record, "run.txt"), "w") as f:
             f.write(f"cand {a.cand}\nbranch {ep.get('spec', {}).get('branch')}\nmode {a.mode}\ntime_scale {a.time_scale}\nok {ok}\n")
         print(f"recorded {len(rec)} joint states -> {a.record}")
+    if a.return_start and ok:
+        if a.layout:
+            n.add_obstacles(a.layout, with_box=False)      # the box has moved; keep only the cylinder
+        tr = n.plan_to(n.current(), list(q[0]), 0.10)
+        if tr is None:
+            print("RETURN: no collision-free path back to the start pose. arm stays here.")
+        elif n.confirm("ARM back to the start pose, around the cylinder (joint move, 10 %)"):
+            print("    done" if n.run(tr) else "    RETURN FAILED. robot stopped.")
     print("robot stopped.")
     rclpy.shutdown()
 
