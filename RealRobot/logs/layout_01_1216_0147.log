@@ -1,0 +1,54 @@
+== layout 01  scene_0003  mp0  wrist_down c000  wrist_up c001   log logs/layout_01_1216_0147.log
+
+>>>>> Put the BOX on the 4 box marks (c) and the CYLINDER on the 4 edge marks (y).
+>>>>> then press Enter here (or Claude creates logs/GO_place_wrist_down after Taro says so)
+   (GO_place_wrist_down from Claude)
+-- camera check of the placement (planned vs measured):
+  cube     (+0.0936, -0.6518)  planned (+0.0939, -0.6470)  diff -0.2, -4.8 mm  (spread 1.4 mm, 30 frames)
+  cylinder (-0.1571, -0.6800)  planned (-0.1467, -0.6875)  diff -10.4, +7.5 mm  (spread 1.1 mm)
+   (box should be within ~5 mm; if not, fix it and press Ctrl-C, then run again)
+
+>>>>> OK to push wrist_down? (stand at the e-stop, start the video)
+>>>>> then press Enter here (or Claude creates logs/GO_push_wrist_down after Taro says so)
+   (GO_push_wrist_down from Claude)
+  ARM MOVES (wrist_down push) in 10 s
+  ARM MOVES (wrist_down push) in 9 s
+  ARM MOVES (wrist_down push) in 8 s
+  ARM MOVES (wrist_down push) in 7 s
+  ARM MOVES (wrist_down push) in 6 s
+  ARM MOVES (wrist_down push) in 5 s
+  ARM MOVES (wrist_down push) in 4 s
+  ARM MOVES (wrist_down push) in 3 s
+  ARM MOVES (wrist_down push) in 2 s
+  ARM MOVES (wrist_down push) in 1 s
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0003/candidates/c000
+  branch wrist_down, 442 points, 8.8 s, max joint speed 46.3 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 89/89 points free (cylinder not included)
+checks: all OK
+obstacles for the start move: OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 11.7 s)
+    done
+
+>>> GRIPPER to the push opening (0.23 rad = pads 63 mm apart, as in Unity)
+    gripper at 66 (asked 66, OBJ 3)
+    done
+
+>>> RUN the Unity plan (wrist_down): approach, push the box, lift (8.8 s at slider 100 %)
+    done
+recorded 14706 joint states -> logs/run_L01_wrist_down_1216_0147
+
+>>> ARM back to the start pose, around the cylinder (joint move, 10 %)
+    done
+robot stopped.
+-- camera record of the final box position:
+  cube     (+0.1096, -0.6826)  planned (+0.0939, -0.6470)  diff +15.8, -35.6 mm  (spread 5.1 mm, 30 frames)
+  cylinder (-0.1577, -0.6800)  planned (-0.1467, -0.6875)  diff -11.0, +7.5 mm  (spread 4.5 mm)
+  -> appended to Episodes/_measured\real_final.csv
+   write on the sheet: did the arm hit the cylinder? did the box tip?
+== layout 01 DONE.  log logs/layout_01_1216_0147.log

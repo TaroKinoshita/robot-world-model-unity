@@ -1,0 +1,25 @@
+{
+ "time": "2026-12-16 01:47:17",
+ "layout": "Docs\\real_robot\\lab_templates_20261214\\layout_01.json",
+ "seed": 9001,
+ "scene": "scene_0003",
+ "source": "camera (measure_scene.py)",
+ "frames": 30,
+ "cube_center": [
+  0.09361585893808468,
+  -0.6518372866800723
+ ],
+ "cube_yaw_base_rad_mod90_rough": 0.5966026124010687,
+ "cube_center_unity_xz": [
+  -0.09361585893808468,
+  0.6518372866800723
+ ],
+ "cylinder_center": [
+  -0.15711461541604244,
+  -0.6799856445118956
+ ],
+ "cylinder_center_unity_xz": [
+  0.15711461541604244,
+  0.6799856445118956
+ ]
+}
