@@ -366,7 +366,27 @@ def main():
             n.add_obstacles(a.layout, with_box=False)      # the box has moved; keep only the cylinder
         tr = n.plan_to(n.current(), list(q[0]), 0.10)
         if tr is None:
-            print("RETURN: no collision-free path back to the start pose. arm stays here.")
+            # after a push that hits the cylinder the arm ends inside its 2 cm zone: no plan can start
+            # there. Lift straight up first (nothing is above the table), then plan around the cylinder.
+            req = GetPositionFK.Request(); req.header.frame_id = "base_link"; req.fk_link_names = ["tool0"]
+            req.robot_state = n.state(n.current())
+            pose = n.call(n.fk_cli, req).pose_stamped[0].pose
+            n.remove_obstacles()
+            z0 = pose.position.z
+            for lift in (0.40, 0.30, 0.20, 0.10):
+                pose.position.z = z0 + lift
+                tl = n.line_to(n.current(), pose, 0.05)
+                if tl is not None:
+                    break
+            if tl is not None and n.confirm(f"ARM straight UP {100*lift:.0f} cm (away from the cylinder, 5 %)"):
+                if not n.run(tl):
+                    raise SystemExit("LIFT FAILED. robot stopped.")
+                if a.layout:
+                    n.add_obstacles(a.layout, with_box=False)
+                tr = n.plan_to(n.current(), list(q[0]), 0.10)
+        if tr is None:
+            print("RETURN: no collision-free path back to the start pose (expected after a push that hits the cylinder).\n"
+                  "        arm stays here. Take the cylinder away by hand; the next step starts from here.")
         elif n.confirm("ARM back to the start pose, around the cylinder (joint move, 10 %)"):
             print("    done" if n.run(tr) else "    RETURN FAILED. robot stopped.")
     print("robot stopped.")

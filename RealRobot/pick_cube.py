@@ -56,7 +56,7 @@ class Picker(Planner):
 
     def current(self):
         self.js = None
-        for _ in range(100):
+        for _ in range(300):
             rclpy.spin_once(self, timeout_sec=0.1)
             if self.js:
                 return list(self.js)

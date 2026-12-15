@@ -46,6 +46,11 @@ def tip():
     t0 = time.time()
     while time.time() - t0 < 2:
         rclpy.spin_once(n, timeout_sec=0.05)
+    # the transform can be missing for a moment right after start (seen in the URSim rehearsal): wait up to 8 s
+    while not buf.can_transform("base_link", "tool0", rclpy.time.Time()):
+        if time.time() - t0 > 10:
+            raise SystemExit("no arm position (tf base_link->tool0) for 8 s. nothing moved. Driver running?")
+        rclpy.spin_once(n, timeout_sec=0.1)
     tr = buf.lookup_transform("base_link", "tool0", rclpy.time.Time()).transform
     q = tr.rotation; rot = R.from_quat([q.x, q.y, q.z, q.w])
     ax = rot.apply([0, 0, 1]); xa = rot.apply([1, 0, 0])
@@ -79,6 +84,12 @@ steps = [(f"UP to {h:.0f} mm above the table (straight, 5 %)", down_pose(p[0], p
          (f"DOWN to {a.height:.0f} mm above the table (straight, 5 %)", down_pose(x, y, tool_z(a.height), yaw))]
 for text, pose in steps:
     t = n.line_to(n.current(), pose, 0.05)
+    if t is None and text.startswith("OVER"):
+        # straight sideways line not solvable (wrist limit on the way): joint move to the same spot,
+        # h mm above the point. The table is empty while marking; MoveIt checks the table.
+        _, q = choose_pre(n, x, y, tool_z(a.height), (h - a.height) / 1000)
+        t = None if q is None else n.plan_to(n.current(), q, 0.10)
+        text = f"OVER reference point {a.point} ({x:+.3f},{y:+.3f}), {h:.0f} mm up (joint move, 10 %)"
     if t is None:
         raise SystemExit(f"cannot plan: {text}. robot stopped.")
     if not n.confirm(f"{text}, {dur(t):.1f} s"):
