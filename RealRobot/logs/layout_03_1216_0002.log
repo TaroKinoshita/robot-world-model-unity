@@ -1,0 +1,51 @@
+== layout 03  scene_0011  mp0  wrist_down c000  wrist_up c001   log logs/layout_03_1216_0002.log
+
+>>>>> Table EMPTY (no box, no cylinder)? Old tape marks removed?
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+  ARM MOVES (marking) in 10 s
+  ARM MOVES (marking) in 9 s
+  ARM MOVES (marking) in 8 s
+  ARM MOVES (marking) in 7 s
+  ARM MOVES (marking) in 6 s
+  ARM MOVES (marking) in 5 s
+  ARM MOVES (marking) in 4 s
+  ARM MOVES (marking) in 3 s
+  ARM MOVES (marking) in 2 s
+  ARM MOVES (marking) in 1 s
+===== mark c0  (BOX corner)
+  now: tip (+0.3481,-0.6749)  off x +262.6 mm  y -73.3 mm  height 5.0 mm
+
+>>> ARM to 30 mm above the point (joint move, 10 %, 2.3 s)
+  after: tip (+0.0856,-0.6015)  off x +0.1 mm  y +0.0 mm  height 30.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.0 s
+  after: tip (+0.0856,-0.6015)  off x +0.1 mm  y +0.0 mm  height 30.0 mm
+
+>>> OVER reference point c0 (+0.085,-0.602), 30 mm up (straight, 5 %), 0.0 s
+  after: tip (+0.0856,-0.6015)  off x +0.2 mm  y +0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.0854,-0.6016)  off x +0.0 mm  y +0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c0.
+  TAPE under the fingertips now: c0 (20 s)
+  TAPE under the fingertips now: c0 (19 s)
+  TAPE under the fingertips now: c0 (18 s)
+  TAPE under the fingertips now: c0 (17 s)
+  TAPE under the fingertips now: c0 (16 s)
+  TAPE under the fingertips now: c0 (15 s)
+  TAPE under the fingertips now: c0 (14 s)
+  TAPE under the fingertips now: c0 (13 s)
+  TAPE under the fingertips now: c0 (12 s)
+  TAPE under the fingertips now: c0 (11 s)
+  TAPE under the fingertips now: c0 (10 s)
+  TAPE under the fingertips now: c0 (9 s)
+  TAPE under the fingertips now: c0 (8 s)
+  TAPE under the fingertips now: c0 (7 s)
+  TAPE under the fingertips now: c0 (6 s)
+  TAPE under the fingertips now: c0 (5 s)
+  TAPE under the fingertips now: c0 (4 s)
+  TAPE under the fingertips now: c0 (3 s)
+  TAPE under the fingertips now: c0 (2 s)
+  TAPE under the fingertips now: c0 (1 s)
+===== mark c1  (BOX corner)

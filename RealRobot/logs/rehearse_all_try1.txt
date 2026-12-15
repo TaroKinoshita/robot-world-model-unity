@@ -1,0 +1,2 @@
+layout 01: NOT-DONE  moves-done 0  STOPPED while marking y2   (logs/layout_01_1215_0951.log)
+layout 02: NOT-DONE  moves-done 0  STOPPED while marking c3   (logs/layout_02_1215_0953.log)

@@ -1,0 +1,8 @@
+layout 01: NOT-DONE  moves-done 0  EXECUTION FAILED. robot stopped (pendant program still playing?) STOPPED while marking c0   (logs/layout_01_1215_0957.log)
+layout 02: DONE  moves-done 9    (logs/layout_02_1215_0958.log)
+layout 03: DONE  moves-done 9    (logs/layout_03_1215_1004.log)
+layout 04: DONE  moves-done 8  RETURN: no collision-free path back to the start pose. arm stays here.   (logs/layout_04_1215_1011.log)
+layout 05: DONE  moves-done 8  RETURN: no collision-free path back to the start pose. arm stays here.   (logs/layout_05_1215_1017.log)
+layout 06: NOT-DONE  moves-done 0  STOPPED while marking c3   (logs/layout_06_1215_1023.log)
+layout 07: DONE  moves-done 8  RETURN: no collision-free path back to the start pose (expected after a push that hits the cylinder).   (logs/layout_07_1215_1024.log)
+layout 08: NOT-DONE  moves-done 4  RETURN: no collision-free path back to the start pose (expected after a push that hits the cylinder). STOPPED during wrist_up   (logs/layout_08_1215_1030.log)

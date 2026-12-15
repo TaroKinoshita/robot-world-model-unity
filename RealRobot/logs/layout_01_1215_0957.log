@@ -1,0 +1,29 @@
+== layout 01  scene_0003  mp0  wrist_down c000  wrist_up c001   log logs/layout_01_1215_0957.log
+
+>>>>> Table EMPTY (no box, no cylinder)? Old tape marks removed?
+   (AUTO rehearsal: no wait)
+  ARM MOVES (marking) in 10 s
+  ARM MOVES (marking) in 9 s
+  ARM MOVES (marking) in 8 s
+  ARM MOVES (marking) in 7 s
+  ARM MOVES (marking) in 6 s
+  ARM MOVES (marking) in 5 s
+  ARM MOVES (marking) in 4 s
+  ARM MOVES (marking) in 3 s
+  ARM MOVES (marking) in 2 s
+  ARM MOVES (marking) in 1 s
+===== mark c0  (BOX corner)
+  now: tip (-0.1664,-0.5136)  off x -204.2 mm  y +126.2 mm  height 30.0 mm
+
+>>> ARM to 30 mm above the point (joint move, 10 %, 2.2 s)
+  after: tip (+0.0375,-0.6404)  off x -0.3 mm  y -0.6 mm  height 30.3 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.2 s
+  after: tip (+0.0375,-0.6404)  off x -0.3 mm  y -0.6 mm  height 30.3 mm
+
+>>> OVER reference point c0 (+0.038,-0.640), 30 mm up (straight, 5 %), 0.2 s
+  after: tip (+0.0378,-0.6398)  off x +0.0 mm  y +0.0 mm  height 30.3 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+EXECUTION FAILED. robot stopped (pendant program still playing?)
+STOPPED while marking c0

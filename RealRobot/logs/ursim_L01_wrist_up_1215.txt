@@ -1,0 +1,23 @@
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0003/candidates/c001
+  branch wrist_up, 442 points, 8.8 s, max joint speed 46.4 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 89/89 points free (cylinder not included)
+checks: all OK
+obstacles for the start move: OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 0.1 s)
+    done
+
+>>> GRIPPER to the push opening (0.23 rad = pads 63 mm apart, as in Unity)
+    done
+
+>>> RUN the Unity plan (wrist_up): approach, push the box, lift (8.8 s at slider 100 %)
+    done
+recorded 4429 joint states -> logs/ursim_L01_wrist_up_1215
+RETURN: no collision-free path back to the start pose (expected after a push that hits the cylinder).
+        arm stays here. Take the cylinder away by hand; the next step starts from here.
+robot stopped.

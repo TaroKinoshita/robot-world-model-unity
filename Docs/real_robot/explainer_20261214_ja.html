@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>実機実験の全体像：キャリブレーションから本番の「箱と円柱」まで</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif; font-size: 10.2pt; line-height: 1.62; color: #1d2430; }
+  h1 { font-size: 19pt; margin: 0 0 4px; color: #12305a; }
+  .sub { color: #5a6475; margin-bottom: 14px; }
+  h2 { font-size: 13.5pt; color: #12305a; border-bottom: 2px solid #12305a; padding-bottom: 2px; margin: 20px 0 8px; break-after: avoid; }
+  h3 { font-size: 11pt; color: #1f4f8f; margin: 4px 0 4px; break-after: avoid; }
+  p { margin: 4px 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.4pt; break-inside: avoid; }
+  th, td { border: 1px solid #c5ccd8; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #eaf0f8; }
+  .box { border: 1px solid #c5ccd8; border-radius: 6px; padding: 8px 11px; margin: 8px 0; background: #f7f9fc; break-inside: avoid; }
+  .key { border-left: 5px solid #1f4f8f; background: #eef3fa; }
+  .warn { border-left: 5px solid #c0392b; background: #fdf1ef; }
+  .ok { border-left: 5px solid #2e7d32; background: #eff7ef; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 8px; margin: 10px 0; }
+  .num { background: #12305a; color: #fff; border-radius: 50%; width: 30px; height: 30px; text-align: center; line-height: 30px; font-weight: bold; flex-shrink: 0; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+  .flow span.n { background: #12305a; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 9pt; }
+  .flow span.a { color: #12305a; font-weight: bold; }
+  .small { font-size: 8.8pt; color: #5a6475; }
+  .pb { break-before: page; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #eef1f5; padding: 0 3px; border-radius: 3px; }
+  .lbl { font-weight: bold; color: #1f4f8f; }
+</style>
+</head>
+<body>
+
+<h1>実機実験の全体像</h1>
+<div class="sub">カメラ合わせ（キャリブレーション）と ROS 2 ＋ MoveIt から、本番の「赤い箱と円柱」の実験まで ── 何を・なぜ・どうやるか<br>
+2026-12-14 版（Taro Kinoshita の卒業研究）。専門知識がなくても読めるように書いています。</div>
+
+<div class="box key">
+<b>この実験を一言でいうと</b><br>
+コンピューターの中（Unity というシミュレーター）で学習した AI が、「ロボットの腕が障害物の円柱に当たるか」「押した箱がどこで止まるか」を<b>前もって予言</b>します。
+その予言を、<b>本物のロボット（UR5e）</b>で実際に動かした結果と<b>答え合わせ</b>します。<br>
+とくに確かめたいのは、<b>「手先の動きは全く同じで、ひじ・手首の向きだけが違う」2 本の動き</b>を、AI が見分けられるかです。
+手先だけを見る AI には見分けられず、腕全体を見る AI なら見分けられるはず、というのが研究の仮説です。
+</div>
+
+<h2>1. 研究の背景（ここまでのシミュレーションの研究）</h2>
+<p>ロボットが物を押す前に、「押したらどうなるか」を予想できると、安全で賢い動きが選べます。この研究では、その予想をする AI（<b>世界モデル</b>と呼ぶ）に、ロボットの動きをどう伝えるのがよいかを調べてきました。</p>
+<table>
+<tr><th>AI の種類（4 つ）</th><th>見る情報</th></tr>
+<tr><td>eef_num / eef_img</td><td><b>手先（グリッパーの先）だけ</b>の動き。数値で渡すか、画像で渡すか</td></tr>
+<tr><td>full_num / full_img</td><td><b>腕全体</b>の動き。数値で渡すか、画像で渡すか</td></tr>
+</table>
+<p><span class="lbl">matched pair（マッチドペア）</span>：手先の通る道は全く同じで、腕の形だけが違う 2 本の動き。手首を上にする形（wrist_up）と下にする形（wrist_down）がある。
+手先しか見ない AI にはこの 2 本が同じに見えるので、「どちらの腕が円柱に当たるか」は原理的に当てられない。腕全体を見る AI なら当てられるはず ── これを本物のロボットで示すのが今回の実験です。</p>
+
+<h2>2. 全体の流れ</h2>
+<div class="flow">
+<span class="n">① 接続</span><span class="a">→</span>
+<span class="n">② カメラ合わせ</span><span class="a">→</span>
+<span class="n">③ 動かす仕組み（ROS 2＋MoveIt）</span><span class="a">→</span>
+<span class="n">④ 安全な練習（仮想ロボット・URSim）</span><span class="a">→</span>
+<span class="n">⑤ 赤いキューブをつかむ準備</span><span class="a">→</span>
+<span class="n">⑥ Unity を実機に合わせる</span><span class="a">→</span>
+<span class="n">⑦ データを作り直して AI を学習</span><span class="a">→</span>
+<span class="n">⑧ 配置を選んで型紙を作る</span><span class="a">→</span>
+<span class="n">⑨ 予言を先に固定</span><span class="a">→</span>
+<span class="n">⑩ 本番：押して答え合わせ</span><span class="a">→</span>
+<span class="n">⑪ あとで摩擦を推定</span>
+</div>
+<p class="small">① 〜 ⑤ は「ロボットをカメラとプログラムで扱えるようにする」準備、⑥ 〜 ⑨ は「シミュレーションを本物の机に合わせる」準備、⑩ ⑪ が本番です。</p>
+
+<div class="box warn"><b>全体を通した安全ルール</b>（指導教員 Rekha さんの指示と Taro の決まり）
+<ul style="margin:4px 0 0 18px; padding:0">
+<li>動かす前に、必ず<b>シミュレーションで同じ動きを確かめる</b>。指先と机の距離を数字で確認する。</li>
+<li>何がどこへどの速さで動くかを伝え、<b>Taro が「動かして」と言うまで実機には命令を送らない</b>。</li>
+<li>ここまでの作業では、ロボットは<b>手で動かした（フリードライブ）だけ</b>。PC から動きの命令は一度も送っていない。</li>
+<li>本番は速度 30%、非常停止ボタンのそばに人が立つ。</li>
+</ul></div>
+
+<h2>3. 機材</h2>
+<table>
+<tr><th>もの</th><th>中身</th><th>ひとこと</th></tr>
+<tr><td>ロボット</td><td>UR5e（Universal Robots 社の 6 関節アーム）</td><td>シミュレーションと同じ機種。計画した関節の角度をそのまま使える</td></tr>
+<tr><td>グリッパー</td><td>Robotiq 2F-85（2 本指）</td><td>シミュレーションは 2F-140 だった → ⑥ で合わせた</td></tr>
+<tr><td>カメラ</td><td>Intel RealSense D455（カラー＋距離）</td><td>机の正面、ロボットの台座から約 1.7 m 先に固定</td></tr>
+<tr><td>PC</td><td>研究室に持ち込むノート PC（Windows ＋ WSL2 の Ubuntu）</td><td>Unity・AI・ロボットの制御がこの 1 台で完結</td></tr>
+<tr><td>押す箱</td><td>赤い立方体、一辺 80 mm</td><td>シミュレーションの箱も赤</td></tr>
+<tr><td>障害物</td><td>3D プリントの円柱、直径 96 mm × 高さ 400 mm</td><td>Unity の中では青で描く（AI は青で学習したため）</td></tr>
+</table>
+
+
+<h2>4. 一つずつの説明</h2>
+
+<div class="step"><div class="num">1</div><div>
+<h3>ロボットと PC をつなぐ</h3>
+<p><span class="lbl">何をする</span>：LAN ケーブルで PC（192.168.1.10）とロボット（192.168.1.118）をつなぎ、ロボットの関節の角度を PC で読めるようにする。</p>
+<p><span class="lbl">なぜ</span>：ロボットが今どんな姿勢かが分からないと、カメラ合わせも安全確認もできない。</p>
+<p><span class="lbl">ポイント</span>：ロボットごとの寸法の個体差（工場で測った補正値）を読み出して使う。読み出すだけなのでロボットは動かない。</p>
+</div></div>
+
+<div class="step"><div class="num">2</div><div>
+<h3>カメラ合わせ（ハンドアイ・キャリブレーション）</h3>
+<p><span class="lbl">何をする</span>：カメラがロボットから見て<b>どこにあり、どちらを向いているか</b>を正確に求める。</p>
+<p><span class="lbl">なぜ</span>：カメラは「画面の中のこの点は、カメラから 1 m 先」としか分からない。ロボットに「その箱へ行け」と言うには、カメラの座標をロボットの座標に直す必要がある。<b>地図の縮尺と向きを合わせる作業</b>に当たる。</p>
+<p><span class="lbl">やり方</span>：グリッパーに白黒の目印（ArUco マーカー、一辺 100 mm）を貼り、ロボットを手で 25 通りの姿勢に動かす。
+各姿勢で「ロボットが知っている手先の位置」と「カメラが見たマーカーの位置」を記録し、両方が矛盾しないカメラの位置を計算する（easy_handeye2 というツール）。</p>
+<table>
+<tr><th>選んだこと</th><th>ほかの選択肢</th><th>理由</th></tr>
+<tr><td>カメラは固定、マーカーは手先（eye-on-base）</td><td>カメラを手先に付ける（eye-in-hand）</td><td>本番ではカメラを机の正面に固定して使うから。マーカーの貼り位置は計算で同時に求まるので、測らなくてよい</td></tr>
+<tr><td>マーカーを Windows 側で見つけて WSL に数値だけ送る</td><td>カメラを USB ごと WSL（Linux）に渡す</td><td>USB を渡す方法は接続が切れ、画像も届かなかった</td></tr>
+<tr><td>マーカーを 61 mm → <b>100 mm</b> に大きくした</td><td>小さいまま</td><td>1 回目は奥行きが 5% 長く出た（8 cm のずれ）。小さい目印は、角の位置の小さな誤差がそのまま距離の誤差になるため</td></tr>
+</table>
+<div class="box ok"><b>結果（12/10）</b>：カメラはロボットの台座から前に 169.4 cm、高さ 35.1 cm、9.2° 下向き。巻尺で測った値（169.5 cm、約 33 cm）と合った。
+腕の姿勢を変えても「手先から見たマーカーの位置」のばらつきは平均約 3 mm（目標 20 mm 以下）。<br>
+<b>注意</b>：カメラかロボットの台座が動いたら、やり直し。</div>
+</div></div>
+
+<div class="step"><div class="num">3</div><div>
+<h3>ロボットを動かす仕組み：ROS 2 ＋ MoveIt 2</h3>
+<p><span class="lbl">ROS 2</span>：ロボット用の共通のソフトの土台。メーカー公式の UR 用ドライバがあり、PC からロボットへ命令を送ったり、状態を読んだりできる。<br>
+<span class="lbl">MoveIt 2</span>：ROS 2 の上で動く「動きの計画係」。行き先を言うと、関節をどう回せばよいかを計算し、<b>机などにぶつからないか</b>、<b>速すぎないか</b>を確かめてから動きを作る。</p>
+<table>
+<tr><th>選択肢</th><th>判定</th><th>理由</th></tr>
+<tr><td>Unity から直接ロボットを動かす</td><td>✕</td><td>ぶつからないかの確認や速度制限を全部自分で作ることになり、そのミスがそのまま本物のロボットに出る</td></tr>
+<tr><td>市販のロボットソフト（RoboDK など）</td><td>✕</td><td>有料。カメラで見つけた位置へその場で動く使い方が苦手</td></tr>
+<tr><td><b>ROS 2 ＋ MoveIt 2</b></td><td>◎</td><td>安全チェックが最初からある。<b>仮想のロボットと本物を同じプログラムで切り替えられる</b>ので、本物の前に何度でも試せる。カメラ合わせもすでにこの構成で動いていた</td></tr>
+</table>
+<p class="small">Unity は「シミュレーションとデータ作り」の役、ROS 2＋MoveIt は「本物を安全に動かす」役、と分担しています。</p>
+</div></div>
+
+<div class="step"><div class="num">4</div><div>
+<h3>安全な練習：仮想ロボットと URSim</h3>
+<p><span class="lbl">仮想ロボット（mock）</span>：ROS 2 の中だけにいる、命令どおりに動いたことにするロボット。動きの計画やプログラムの間違いを、本物に触れずに見つけられる。<br>
+<span class="lbl">URSim</span>：UR 社公式のシミュレーター。本物と同じ操作画面（ティーチペンダント）と同じ通信を持つので、「本物のドライバで、本物と同じ手順」を試せる。</p>
+<p><span class="lbl">見つかって直したこと（どれも本物だと危なかった）</span>：グリッパーがぶつかりチェックから消えていた／本物か仮想かの判定がときどき逆になった／手首が遠回りして前腕に当たる計算になることがあった、など 6 件。
+停止ボタンを押したら次の動作に進まずに止まること、通信がおかしいときは動かずに止まること（安全側に失敗する）も確かめた。</p>
+</div></div>
+
+<div class="step"><div class="num">5</div><div>
+<h3>練習課題：赤いキューブを見つけてつかむ</h3>
+<p><span class="lbl">何をする</span>：カメラで小さな赤いキューブを見つけ（色で探して、距離の値で 3D の位置を出す）、ロボットでつかんで、持ち上げて、元に戻す。</p>
+<p><span class="lbl">なぜ</span>：本番の前に、「カメラで見る → ロボットの座標に直す → 安全に動かす」という一連の流れが正しくつながっているかを確かめる練習。</p>
+<p><span class="lbl">赤を選んだ理由</span>：ロボットの関節カバーが水色なので、青い物だと腕と見間違える。赤い物は机の外にしかない。シミュレーションの対象も赤。</p>
+<p class="small">結果：位置のぶれ ±3 mm。仮想ロボットでランダムな 30 配置・138 個を計画して、安全上の問題 0 件。本物ではまだ動かしていない。</p>
+</div></div>
+
+
+<div class="step"><div class="num">6</div><div>
+<h3>Unity（シミュレーション）を本物の机に合わせる</h3>
+<p><span class="lbl">分かった問題</span>：シミュレーションでは物を台座から 22〜45 cm の所に置いていたが、研究室の作業台は台座から 45 cm 以上離れた別の机。手先を真下に向けて届くのは 60〜79 cm。</p>
+<p><span class="lbl">計算で確かめたこと</span>：台座から<b>約 60〜70 cm の帯</b>なら、手首の上下だけが違う 2 本の動き（matched pair）が作れる。これより遠いと腕が伸びきって片方しか作れない。</p>
+<p><span class="lbl">合わせたもの</span>：机の高さと位置、物を置く範囲（60〜70 cm の帯）、グリッパーを 2F-85 に交換、円柱を本物と同じ「両端が平らな 40 cm の円柱」に、当たる腕が円柱に食い込む量を 2〜3 cm に（置く誤差より大きくするため）。
+Unity の机は手前方向、研究室の机は横方向にあるので、<b>台座の関節だけ 90° 回して</b>本物に渡す（変換の誤差 0.7〜0.9 mm）。</p>
+<div class="box warn"><b>箱が転がる問題</b>：2F-85 に替えたら、押した回数の約半分で箱が転がった。
+2F-85 は指の付け根の部品が指先より少し前に出ていて、箱の<b>上半分</b>を押してしまう。上半分を押すと、箱と机の間の滑りにくさ（<b>摩擦</b>）が大きいほど転がりやすい。<br>
+<b>対策</b>：押す高さを 1 cm 上げ、箱の摩擦を 0.4（3D プリント樹脂と机のふつうの値）にした → 転がりは 64 回中 0 回。</div>
+</div></div>
+
+<div class="step"><div class="num">7</div><div>
+<h3>データを作り直して AI を学習し直す</h3>
+<p><span class="lbl">なぜ</span>：前に学習した AI に新しい配置（60〜70 cm の帯）を予言させたら、<b>シミュレーションの中ですら外れた</b>（何も考えない基準より悪い）。学習したことのない場所だったから。シミュレーションで外れる AI を本物で試しても意味がない。</p>
+<table>
+<tr><th>案</th><th>中身</th><th>決定</th></tr>
+<tr><td>A. 作り直す</td><td>新しい配置で学習データを作り（1 ペア約 3 分）、同じ 4 種類の AI を同じ手順で学習</td><td><b>◎ 採用</b>（研究の手順を変えずに済む）</td></tr>
+<tr><td>B. 少し追加学習</td><td>今の AI を少しのデータで調整</td><td>✕ 論文の手順の外になる</td></tr>
+<tr><td>C. AI なしで比べる</td><td>シミュレーションの答えと本物だけを比べる</td><td>✕ AI の主張が試せない</td></tr>
+</table>
+<p class="small">データ作り：Unity が 1 ペアずつ自動で生成。2026-12-14 昼の時点で 520 ペア中 192 ペア（一旦停止中。再開手順は <code>RESUME_20261214_ja.md</code>）。</p>
+</div></div>
+
+<div class="step"><div class="num">8</div><div>
+<h3>本番の配置を選び、原寸大の「型紙」を作る</h3>
+<p><span class="lbl">配置の条件</span>：当たる側の腕は円柱に 2〜3 cm 食い込み、当たらない側は 3 cm 以上離れる。少しずれても結果が変わらないもの。</p>
+<p><span class="lbl">摩擦は研究室で測れない</span>ので、同じ配置を<b>摩擦 0.25・0.4・0.55 の 3 通り</b>でシミュレーションし、3 つとも「どちらの腕が当たるか・ゴールに入るか・転がらないか」が同じで、箱の止まる位置の差が 15 mm 以内のものだけを選んだ。
+こうすれば、本物の摩擦がこの範囲のどこでも、比べる答えは変わらない。</p>
+<table>
+<tr><th>選んだ 8 配置</th><th>シミュレーションの答え</th></tr>
+<tr><td>01, 03, 05, 07</td><td><b>手首を上にした腕（wrist_up）だけが円柱に当たる</b> ← 本命</td></tr>
+<tr><td>02, 04, 06, 08</td><td>両方の腕が当たる（比べるための「対照」）</td></tr>
+</table>
+<p class="small">「手首を下にした腕だけが当たる」配置は、6 回試してもすべて上の腕も当たったので作れなかった。</p>
+<p><span class="lbl">型紙</span>：配置ごとに原寸大で印刷する紙（A4 を貼り合わせる）。机に打った基準点 2 つに紙の十字を合わせ、箱（80 mm の正方形）と円柱（直径 96 mm の円）の縁にテープで印をつけ、<b>紙をはがして</b>から実物を置く（紙の上だと滑り方が変わるため）。置く誤差は合計 2〜3 mm の見込み。</p>
+<table>
+<tr><th>置き方の選択肢</th><th>判定</th><th>理由</th></tr>
+<tr><td>Unity で配置を決めて、実物を型紙で合わせる</td><td>本番</td><td>「片方だけ当たる」配置を先に確かめておける</td></tr>
+<tr><td>実物を置いてから写真で位置を測り、Unity を作り直す</td><td>予備</td><td>置き間違えたときの保険。研究室の PC だけでできるように準備済み</td></tr>
+</table>
+</div></div>
+
+<div class="step"><div class="num">9</div><div>
+<h3>予言を実験の前に固定する</h3>
+<p><span class="lbl">なぜ</span>：実験の結果を見たあとで AI をいじると、「後出しで合わせた」と疑われる。そこで<b>実験の前に予言を出して記録し、あとから答え合わせ</b>する（事前登録という考え方）。</p>
+<p><span class="lbl">やったこと</span>：12/14 朝 7:00（オランダ時間）にできていた 141 ペアで 20 個の AI（4 種類 × 5 回）を学習し、8 配置の予言を出した。
+すべてのファイルの指紋（sha256）と時刻を <code>FROZEN.txt</code> に書き、git に記録（コミット 016254d、9:38 に固定）。このあと学習も予言も変えない。</p>
+<div class="box ok"><b>固定した予言の中身（シミュレーションの中での成績）</b>：どちらの腕が当たるかの見分け（h5_acc）は、<b>腕全体を見る AI が 1.0（全問正解）、手先だけの AI が 0.5（当てずっぽうと同じ）</b>。仮説どおり。
+箱の止まる位置の誤差は 8〜17 mm（何も考えない基準は 64 mm）。これが本物でも成り立つかを ⑩ で確かめる。</div>
+</div></div>
+
+
+<div class="step"><div class="num">10</div><div>
+<h3>本番：赤い箱を押して、答え合わせ</h3>
+<table>
+<tr><th>#</th><th>やること</th><th>だれ</th></tr>
+<tr><td>1</td><td>LAN をつなぎ、ロボットの電源を入れる。ペンダントの External Control（PC から動かすための設定）の IP が 192.168.1.10 か確認</td><td>Taro</td></tr>
+<tr><td>2</td><td>手で指先を動かし、画面の「あと何 mm」が 0 になった所に基準点を 2 つ打つ（最初に 1 回だけ）</td><td>Taro（画面は PC）</td></tr>
+<tr><td>3</td><td>型紙で印をつけ、紙をはがして赤い箱と円柱を置く。カメラで箱の位置を確かめ、5 mm 以上ずれていたら置き直す</td><td>Taro ＋ PC</td></tr>
+<tr><td>4</td><td>PC が「何がどこへどの速さで動くか」を表示し、シミュレーションと同じかを確かめる（指先は机の 21 mm 上）</td><td>PC</td></tr>
+<tr><td>5</td><td>速度 30%、非常停止のそばに立って<b>「動かして」</b>。手首を上にした腕で 1 本押す。スマホで動画</td><td>Taro</td></tr>
+<tr><td>6</td><td>円柱に当たったかを目で見る。箱の止まった位置をカメラで記録</td><td>Taro ＋ PC</td></tr>
+<tr><td>7</td><td>元に戻して、手首を下にした腕でもう 1 本</td><td>Taro</td></tr>
+</table>
+<p><span class="lbl">比べるもの</span>：① 実際にどちらの腕が当たったか ↔ 各 AI の予言、② 箱が実際に止まった位置 ↔ 予言した位置。<br>
+<span class="lbl">期待</span>：腕全体を見る AI は当たる腕を当て、手先だけの AI は当てられない。</p>
+<p class="small">時間の見込み：1 配置 2 本 × 2〜3 回で約 30 分、3〜5 配置で 2〜3 時間。</p>
+</div></div>
+
+<div class="step"><div class="num">11</div><div>
+<h3>実験のあと：摩擦を推定する</h3>
+<p>カメラで記録した「箱が実際に止まった位置」を、摩擦 0.25・0.4・0.55 のシミュレーションと比べ、いちばん近い摩擦の値を計算で求める（研究室での追加の作業はない）。
+論文には「摩擦は測らず、0.25〜0.55 のどこでも結果が変わらない配置を選んだ。あとから推定すると約 ○○」と書く。</p>
+</div></div>
+
+<h2>5. 言葉の説明</h2>
+<table>
+<tr><th>言葉</th><th>意味</th></tr>
+<tr><td>フリードライブ</td><td>ロボットの力を抜いて、人が手で腕を動かせる状態。PC から命令を送らずに姿勢を変えられる</td></tr>
+<tr><td>ティーチペンダント</td><td>ロボットにつながったタブレットのような操作盤。電源・速度・非常停止など</td></tr>
+<tr><td>TCP</td><td>ロボットが「手先の位置」として使う点。ここでは 2 本の指の間の中心</td></tr>
+<tr><td>base_link</td><td>ロボットの台座を原点にした座標。カメラで見た位置もここに直して使う</td></tr>
+<tr><td>WSL2</td><td>Windows の中で Linux を動かす仕組み。ROS 2 はこちらで動かす</td></tr>
+<tr><td>matched pair</td><td>手先の道は同じで、腕の形（手首の上下）だけが違う 2 本の動き</td></tr>
+<tr><td>摩擦係数 μ</td><td>滑りにくさの数字。大きいほど滑りにくい。押された箱が滑るか転がるかが変わる</td></tr>
+<tr><td>sha256</td><td>ファイルの「指紋」。1 文字でも変わると全く違う値になるので、あとで書き換えていないことを示せる</td></tr>
+</table>
+
+<h2>6. まだ決まっていないこと・気をつけること</h2>
+<ul>
+<li><b>円柱の色</b>：Unity では青で描く（AI が青で学習したため。AI には Unity の絵を見せるので、実物の色は予言に関係しない）。
+ただし予備の「写真で位置を測る」プログラムは<b>円柱を緑の色で探す</b>作りになっている。実物が青なら、予備を使うときに色の設定を変える必要がある（本番の型紙のやり方には影響しない）。</li>
+<li><b>腕をわざと円柱に当てる</b>ことについて、Rekha さんの OK が必要。</li>
+<li>本物のグリッパーが Unity と同じ向きに開くか、当日に確かめる。</li>
+<li>確かめないこと（論文の限界）：本物のカメラの写真から予言できるか。配置の数が少ないので、正解率の統計ではなく「デモに近い確認」になる。</li>
+</ul>
+
+<p class="small" style="margin-top:14px">出典：<code>Docs/real_robot/</code> の calibration_20261210_ja.md、pick_prep_20261211_ja.md、sim_vs_real_20261209_ja.md、reach_check_20261209_ja.md、experiment_plan_20261214_ja.md、<code>Docs/encoder_fix/results_reallab_pre/</code>。</p>
+</body>
+</html>

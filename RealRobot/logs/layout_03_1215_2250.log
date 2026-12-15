@@ -1,0 +1,144 @@
+== layout 03  scene_0011  mp0  wrist_down c000  wrist_up c001   log logs/layout_03_1215_2250.log
+
+>>>>> Table EMPTY (no box, no cylinder)? Old tape marks removed?
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+  ARM MOVES (marking) in 10 s
+  ARM MOVES (marking) in 9 s
+  ARM MOVES (marking) in 8 s
+  ARM MOVES (marking) in 7 s
+  ARM MOVES (marking) in 6 s
+  ARM MOVES (marking) in 5 s
+  ARM MOVES (marking) in 4 s
+  ARM MOVES (marking) in 3 s
+  ARM MOVES (marking) in 2 s
+  ARM MOVES (marking) in 1 s
+===== mark c0  (BOX corner)
+  now: tip (+0.0902,-0.6303)  off x +4.8 mm  y -28.7 mm  height 172.4 mm
+
+>>> UP to 172 mm above the table (straight, 5 %), 0.5 s
+  after: tip (+0.0902,-0.6303)  off x +4.8 mm  y -28.7 mm  height 172.4 mm
+
+>>> OVER reference point c0 (+0.085,-0.602), 172 mm up (straight, 5 %), 1.2 s
+  after: tip (+0.0854,-0.6016)  off x +0.0 mm  y -0.0 mm  height 172.4 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 3.2 s
+  after: tip (+0.0854,-0.6015)  off x -0.0 mm  y +0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c0.
+  TAPE under the fingertips now: c0 (20 s)
+  TAPE under the fingertips now: c0 (19 s)
+  TAPE under the fingertips now: c0 (18 s)
+  TAPE under the fingertips now: c0 (17 s)
+  TAPE under the fingertips now: c0 (16 s)
+  TAPE under the fingertips now: c0 (15 s)
+  TAPE under the fingertips now: c0 (14 s)
+  TAPE under the fingertips now: c0 (13 s)
+  TAPE under the fingertips now: c0 (12 s)
+  TAPE under the fingertips now: c0 (11 s)
+  TAPE under the fingertips now: c0 (10 s)
+  TAPE under the fingertips now: c0 (9 s)
+  TAPE under the fingertips now: c0 (8 s)
+  TAPE under the fingertips now: c0 (7 s)
+  TAPE under the fingertips now: c0 (6 s)
+  TAPE under the fingertips now: c0 (5 s)
+  TAPE under the fingertips now: c0 (4 s)
+  TAPE under the fingertips now: c0 (3 s)
+  TAPE under the fingertips now: c0 (2 s)
+  TAPE under the fingertips now: c0 (1 s)
+===== mark c1  (BOX corner)
+  now: tip (+0.0854,-0.6016)  off x -20.6 mm  y -77.3 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.0855,-0.6016)  off x -20.6 mm  y -77.3 mm  height 30.0 mm
+
+>>> OVER reference point c1 (+0.106,-0.524), 30 mm up (straight, 5 %), 2.0 s
+  after: tip (+0.1061,-0.5242)  off x -0.0 mm  y +0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1061,-0.5243)  off x -0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c1.
+  TAPE under the fingertips now: c1 (20 s)
+  TAPE under the fingertips now: c1 (19 s)
+  TAPE under the fingertips now: c1 (18 s)
+  TAPE under the fingertips now: c1 (17 s)
+  TAPE under the fingertips now: c1 (16 s)
+  TAPE under the fingertips now: c1 (15 s)
+  TAPE under the fingertips now: c1 (14 s)
+  TAPE under the fingertips now: c1 (13 s)
+  TAPE under the fingertips now: c1 (12 s)
+  TAPE under the fingertips now: c1 (11 s)
+  TAPE under the fingertips now: c1 (10 s)
+  TAPE under the fingertips now: c1 (9 s)
+  TAPE under the fingertips now: c1 (8 s)
+  TAPE under the fingertips now: c1 (7 s)
+  TAPE under the fingertips now: c1 (6 s)
+  TAPE under the fingertips now: c1 (5 s)
+  TAPE under the fingertips now: c1 (4 s)
+  TAPE under the fingertips now: c1 (3 s)
+  TAPE under the fingertips now: c1 (2 s)
+  TAPE under the fingertips now: c1 (1 s)
+===== mark c2  (BOX corner)
+  now: tip (+0.1061,-0.5243)  off x -77.3 mm  y +20.6 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1061,-0.5242)  off x -77.3 mm  y +20.7 mm  height 30.0 mm
+
+>>> OVER reference point c2 (+0.183,-0.545), 30 mm up (straight, 5 %), 1.5 s
+  after: tip (+0.1833,-0.5449)  off x -0.0 mm  y +0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1833,-0.5449)  off x -0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c2.
+  TAPE under the fingertips now: c2 (20 s)
+  TAPE under the fingertips now: c2 (19 s)
+  TAPE under the fingertips now: c2 (18 s)
+  TAPE under the fingertips now: c2 (17 s)
+  TAPE under the fingertips now: c2 (16 s)
+  TAPE under the fingertips now: c2 (15 s)
+  TAPE under the fingertips now: c2 (14 s)
+  TAPE under the fingertips now: c2 (13 s)
+  TAPE under the fingertips now: c2 (12 s)
+  TAPE under the fingertips now: c2 (11 s)
+  TAPE under the fingertips now: c2 (10 s)
+  TAPE under the fingertips now: c2 (9 s)
+  TAPE under the fingertips now: c2 (8 s)
+  TAPE under the fingertips now: c2 (7 s)
+  TAPE under the fingertips now: c2 (6 s)
+  TAPE under the fingertips now: c2 (5 s)
+  TAPE under the fingertips now: c2 (4 s)
+  TAPE under the fingertips now: c2 (3 s)
+  TAPE under the fingertips now: c2 (2 s)
+  TAPE under the fingertips now: c2 (1 s)
+===== mark c3  (BOX corner)
+  now: tip (+0.1834,-0.5449)  off x +20.7 mm  y +77.3 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1833,-0.5449)  off x +20.6 mm  y +77.3 mm  height 30.0 mm
+
+>>> OVER reference point c3 (+0.163,-0.622), 30 mm up (straight, 5 %), 2.0 s
+  after: tip (+0.1627,-0.6222)  off x -0.0 mm  y -0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.1627,-0.6222)  off x -0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c3.
+  TAPE under the fingertips now: c3 (20 s)
+  TAPE under the fingertips now: c3 (19 s)
+  TAPE under the fingertips now: c3 (18 s)
+  TAPE under the fingertips now: c3 (17 s)
+  TAPE under the fingertips now: c3 (16 s)
+  TAPE under the fingertips now: c3 (15 s)
+  TAPE under the fingertips now: c3 (14 s)
+  TAPE under the fingertips now: c3 (13 s)
+  TAPE under the fingertips now: c3 (12 s)
+  TAPE under the fingertips now: c3 (11 s)
+  TAPE under the fingertips now: c3 (10 s)
+  TAPE under the fingertips now: c3 (9 s)
+  TAPE under the fingertips now: c3 (8 s)
+  TAPE under the fingertips now: c3 (7 s)
+  TAPE under the fingertips now: c3 (6 s)
+  TAPE under the fingertips now: c3 (5 s)
+  TAPE under the fingertips now: c3 (4 s)
+  TAPE under the fingertips now: c3 (3 s)
+  TAPE under the fingertips now: c3 (2 s)
+  TAPE under the fingertips now: c3 (1 s)
+===== mark y0  (CYLINDER edge)

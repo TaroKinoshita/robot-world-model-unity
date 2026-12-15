@@ -1,0 +1,5 @@
+cand ../Episodes/_reallab_lab_mu040/scene_0009/candidates/c003
+branch wrist_up
+mode real
+time_scale 1.0
+ok True

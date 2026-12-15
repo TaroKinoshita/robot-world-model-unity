@@ -1,0 +1,442 @@
+== layout 02  scene_0001  mp1  wrist_down c002  wrist_up c003   log logs/layout_02_1215_0958.log
+
+>>>>> Table EMPTY (no box, no cylinder)? Old tape marks removed?
+   (AUTO rehearsal: no wait)
+  ARM MOVES (marking) in 10 s
+  ARM MOVES (marking) in 9 s
+  ARM MOVES (marking) in 8 s
+  ARM MOVES (marking) in 7 s
+  ARM MOVES (marking) in 6 s
+  ARM MOVES (marking) in 5 s
+  ARM MOVES (marking) in 4 s
+  ARM MOVES (marking) in 3 s
+  ARM MOVES (marking) in 2 s
+  ARM MOVES (marking) in 1 s
+===== mark c0  (BOX corner)
+  now: tip (+0.0378,-0.6398)  off x +18.3 mm  y +20.0 mm  height 30.3 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.0 s
+  after: tip (+0.0378,-0.6398)  off x +18.3 mm  y +20.0 mm  height 30.3 mm
+
+>>> OVER reference point c0 (+0.019,-0.660), 30 mm up (straight, 5 %), 1.4 s
+  after: tip (+0.0194,-0.6598)  off x +0.0 mm  y -0.0 mm  height 30.3 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.0194,-0.6598)  off x +0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c0.
+  TAPE under the fingertips now: c0 (2 s)
+  TAPE under the fingertips now: c0 (1 s)
+===== mark c1  (BOX corner)
+  now: tip (+0.0194,-0.6598)  off x -66.5 mm  y -44.5 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.0194,-0.6598)  off x -66.5 mm  y -44.5 mm  height 30.0 mm
+
+>>> OVER reference point c1 (+0.086,-0.615), 30 mm up (straight, 5 %), 2.1 s
+  after: tip (+0.0859,-0.6153)  off x +0.0 mm  y -0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.0859,-0.6153)  off x +0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c1.
+  TAPE under the fingertips now: c1 (2 s)
+  TAPE under the fingertips now: c1 (1 s)
+===== mark c2  (BOX corner)
+[WARN] [1797296337.079476223] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_finger_tip_link at time 1797296337.078332 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.079560517] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_inner_knuckle_link at time 1797296337.078332 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.079576244] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_knuckle_link at time 1797296337.078332 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.079587419] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_finger_tip_link at time 1797296337.078332 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.079599029] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_inner_knuckle_link at time 1797296337.078332 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.079610446] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_knuckle_link at time 1797296337.078332 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.080805017] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296337.080037 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.081388343] []: TF_OLD_DATA ignoring data from the past for frame forearm_link at time 1797296337.079703 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.081416959] []: TF_OLD_DATA ignoring data from the past for frame upper_arm_link at time 1797296337.079703 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.081431176] []: TF_OLD_DATA ignoring data from the past for frame shoulder_link at time 1797296337.079703 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.081443421] []: TF_OLD_DATA ignoring data from the past for frame wrist_1_link at time 1797296337.079703 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.081453355] []: TF_OLD_DATA ignoring data from the past for frame wrist_2_link at time 1797296337.079703 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.081460987] []: TF_OLD_DATA ignoring data from the past for frame wrist_3_link at time 1797296337.079703 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.082499331] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296337.081818 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.085195673] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296337.083708 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.086883576] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296337.085660 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.089166834] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296337.087775 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.090754400] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296337.089684 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.092618044] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296337.091637 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.094872339] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296337.093634 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296337.096774089] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296337.095665 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+  now: tip (+0.0859,-0.6153)  off x -44.5 mm  y +66.5 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.0859,-0.6153)  off x -44.5 mm  y +66.5 mm  height 30.0 mm
+
+>>> OVER reference point c2 (+0.130,-0.682), 30 mm up (straight, 5 %), 3.9 s
+  after: tip (+0.1304,-0.6817)  off x +0.0 mm  y +0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1304,-0.6817)  off x +0.0 mm  y +0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c2.
+  TAPE under the fingertips now: c2 (2 s)
+  TAPE under the fingertips now: c2 (1 s)
+===== mark c3  (BOX corner)
+[WARN] [1797296369.810089668] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.809205 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.810834186] []: TF_OLD_DATA ignoring data from the past for frame forearm_link at time 1797296369.809012 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.810873732] []: TF_OLD_DATA ignoring data from the past for frame upper_arm_link at time 1797296369.809012 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.810889843] []: TF_OLD_DATA ignoring data from the past for frame shoulder_link at time 1797296369.809012 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.810899571] []: TF_OLD_DATA ignoring data from the past for frame wrist_1_link at time 1797296369.809012 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.810908544] []: TF_OLD_DATA ignoring data from the past for frame wrist_2_link at time 1797296369.809012 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.810917686] []: TF_OLD_DATA ignoring data from the past for frame wrist_3_link at time 1797296369.809012 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.811510610] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_finger_tip_link at time 1797296369.809834 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.811539553] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_inner_knuckle_link at time 1797296369.809834 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.811551671] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_knuckle_link at time 1797296369.809834 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.811560243] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_finger_tip_link at time 1797296369.809834 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.811568599] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_inner_knuckle_link at time 1797296369.809834 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.811576561] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_knuckle_link at time 1797296369.809834 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.812062660] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.811116 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.814462860] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.813106 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.816407352] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.815249 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.817974738] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.817034 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.819743453] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.819021 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.821799247] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.821072 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.824300737] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.823210 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.825790196] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.825002 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.827869942] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.827026 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296369.830125469] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296369.829229 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+  now: tip (+0.1304,-0.6817)  off x +66.5 mm  y +44.5 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1304,-0.6817)  off x +66.5 mm  y +44.5 mm  height 30.0 mm
+
+>>> OVER reference point c3 (+0.064,-0.726), 30 mm up (joint move, 10 %), 10.6 s
+  after: tip (+0.0631,-0.7263)  off x -0.9 mm  y -0.1 mm  height 30.7 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.0639,-0.7263)  off x -0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c3.
+  TAPE under the fingertips now: c3 (2 s)
+  TAPE under the fingertips now: c3 (1 s)
+===== mark y0  (CYLINDER edge)
+  now: tip (+0.0639,-0.7263)  off x +213.2 mm  y -169.5 mm  height 5.0 mm
+
+>>> ARM to 30 mm above the point (joint move, 10 %, 2.2 s)
+  after: tip (-0.1496,-0.5567)  off x -0.3 mm  y +0.1 mm  height 30.2 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.0 s
+  after: tip (-0.1496,-0.5567)  off x -0.3 mm  y +0.1 mm  height 30.2 mm
+
+>>> OVER reference point y0 (-0.149,-0.557), 30 mm up (straight, 5 %), 0.0 s
+  after: tip (-0.1496,-0.5567)  off x -0.3 mm  y +0.1 mm  height 30.2 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (-0.1493,-0.5568)  off x -0.0 mm  y +0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point y0.
+  TAPE under the fingertips now: y0 (2 s)
+  TAPE under the fingertips now: y0 (1 s)
+===== mark y1  (CYLINDER edge)
+[WARN] [1797296402.540044543] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296402.538646 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.540738589] []: TF_OLD_DATA ignoring data from the past for frame forearm_link at time 1797296402.538547 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.540768149] []: TF_OLD_DATA ignoring data from the past for frame upper_arm_link at time 1797296402.538547 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.540778628] []: TF_OLD_DATA ignoring data from the past for frame shoulder_link at time 1797296402.538547 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.540788692] []: TF_OLD_DATA ignoring data from the past for frame wrist_1_link at time 1797296402.538547 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.540798115] []: TF_OLD_DATA ignoring data from the past for frame wrist_2_link at time 1797296402.538547 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.540807610] []: TF_OLD_DATA ignoring data from the past for frame wrist_3_link at time 1797296402.538547 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.541556877] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_finger_tip_link at time 1797296402.539360 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.541583787] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_inner_knuckle_link at time 1797296402.539360 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.541595935] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_knuckle_link at time 1797296402.539360 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.541606075] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_finger_tip_link at time 1797296402.539360 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.541615433] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_inner_knuckle_link at time 1797296402.539360 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.541625079] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_knuckle_link at time 1797296402.539360 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.542014437] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296402.540657 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.543273709] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296402.542589 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.545437192] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296402.544588 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.547562922] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296402.546776 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.549162686] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296402.548615 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.551687179] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296402.550622 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296402.553454039] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296402.552708 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296425.781016874] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296402.554590 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+  now: tip (-0.1493,-0.5568)  off x +48.0 mm  y -48.0 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (-0.1493,-0.5568)  off x +48.0 mm  y -48.0 mm  height 30.0 mm
+
+>>> OVER reference point y1 (-0.197,-0.509), 30 mm up (straight, 5 %), 1.4 s
+  after: tip (-0.1973,-0.5088)  off x +0.0 mm  y -0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (-0.1973,-0.5088)  off x +0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point y1.
+  TAPE under the fingertips now: y1 (2 s)
+  TAPE under the fingertips now: y1 (1 s)
+===== mark y2  (CYLINDER edge)
+[WARN] [1797296435.270212415] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_finger_tip_link at time 1797296435.268764 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.270328112] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_inner_knuckle_link at time 1797296435.268764 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.270360034] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_left_knuckle_link at time 1797296435.268764 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.270374001] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_finger_tip_link at time 1797296435.268764 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.270384517] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_inner_knuckle_link at time 1797296435.268764 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.270394834] []: TF_OLD_DATA ignoring data from the past for frame robotiq_85_right_knuckle_link at time 1797296435.268764 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.271347779] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296435.269996 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.271847244] []: TF_OLD_DATA ignoring data from the past for frame forearm_link at time 1797296435.269907 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.271872605] []: TF_OLD_DATA ignoring data from the past for frame upper_arm_link at time 1797296435.269907 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.271884849] []: TF_OLD_DATA ignoring data from the past for frame shoulder_link at time 1797296435.269907 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.271895012] []: TF_OLD_DATA ignoring data from the past for frame wrist_1_link at time 1797296435.269907 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.271904436] []: TF_OLD_DATA ignoring data from the past for frame wrist_2_link at time 1797296435.269907 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.271914323] []: TF_OLD_DATA ignoring data from the past for frame wrist_3_link at time 1797296435.269907 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.272595776] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296435.271992 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.274918220] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296435.274102 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.276986586] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296435.275925 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.278767124] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296435.277944 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.280748933] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296435.280218 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296435.282907691] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296435.281971 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+  now: tip (-0.1973,-0.5088)  off x +48.0 mm  y +48.0 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (-0.1973,-0.5088)  off x +48.0 mm  y +48.0 mm  height 30.0 mm
+
+>>> OVER reference point y2 (-0.245,-0.557), 30 mm up (straight, 5 %), 1.8 s
+  after: tip (-0.2453,-0.5568)  off x -0.0 mm  y -0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (-0.2453,-0.5568)  off x -0.0 mm  y +0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point y2.
+  TAPE under the fingertips now: y2 (2 s)
+  TAPE under the fingertips now: y2 (1 s)
+===== mark y3  (CYLINDER edge)
+  now: tip (-0.2453,-0.5568)  off x -48.0 mm  y +48.0 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (-0.2453,-0.5568)  off x -48.0 mm  y +48.0 mm  height 30.0 mm
+
+>>> OVER reference point y3 (-0.197,-0.605), 30 mm up (straight, 5 %), 1.3 s
+  after: tip (-0.1973,-0.6048)  off x +0.0 mm  y +0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (-0.1973,-0.6048)  off x +0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point y3.
+  TAPE under the fingertips now: y3 (2 s)
+  TAPE under the fingertips now: y3 (1 s)
+===== arm up and away (park, 30 cm above the table)
+[WARN] [1797296467.999925564] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296467.999163 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.000921719] []: TF_OLD_DATA ignoring data from the past for frame forearm_link at time 1797296467.999045 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.000963517] []: TF_OLD_DATA ignoring data from the past for frame upper_arm_link at time 1797296467.999045 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.000982443] []: TF_OLD_DATA ignoring data from the past for frame shoulder_link at time 1797296467.999045 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.000999556] []: TF_OLD_DATA ignoring data from the past for frame wrist_1_link at time 1797296467.999045 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.001016452] []: TF_OLD_DATA ignoring data from the past for frame wrist_2_link at time 1797296467.999045 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.001032829] []: TF_OLD_DATA ignoring data from the past for frame wrist_3_link at time 1797296467.999045 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.002408044] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296468.001405 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.004142465] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296468.003190 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.006404691] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296468.005217 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.007865582] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296468.007156 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.010313383] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296468.009198 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[WARN] [1797296468.012145175] []: TF_OLD_DATA ignoring data from the past for frame tool0_controller at time 1797296468.011132 according to authority default_authority
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+  now: tip (-0.1973,-0.6048)  off x -197.3 mm  y -204.8 mm  height 5.0 mm
+
+>>> ARM to 30 mm above the point (joint move, 10 %, 2.7 s)
+  after: tip (-0.0003,-0.4004)  off x -0.3 mm  y -0.4 mm  height 30.1 mm
+
+>>> UP to 300 mm above the table (straight, 5 %), 5.7 s
+  after: tip (-0.0003,-0.4004)  off x -0.3 mm  y -0.4 mm  height 300.0 mm
+
+>>> OVER reference point park (+0.000,-0.400), 300 mm up (straight, 5 %), 0.0 s
+  after: tip (-0.0003,-0.4004)  off x -0.3 mm  y -0.4 mm  height 300.0 mm
+
+>>> DOWN to 300 mm above the table (straight, 5 %), 0.0 s
+  after: tip (-0.0003,-0.4004)  off x -0.3 mm  y -0.4 mm  height 300.0 mm
+mark the table right under the fingertips: point park.
+===== arm to the start pose (table still empty)
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0001/candidates/c002
+  branch wrist_down, 447 points, 8.9 s, max joint speed 50.5 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 90/90 points free (cylinder not included)
+checks: all OK
+obstacles for the start move: OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 19.2 s)
+    done
+stopped after 'start'. robot stopped.
+
+>>>>> Put the BOX on the 4 box marks (c) and the CYLINDER on the 4 edge marks (y).
+   (AUTO rehearsal: no wait)
+-- camera check of the placement (planned vs measured):
+   (box should be within ~5 mm; if not, fix it and press Ctrl-C, then run again)
+
+>>>>> OK to push wrist_down? (stand at the e-stop, start the video)
+   (AUTO rehearsal: no wait)
+  ARM MOVES (wrist_down push) in 10 s
+  ARM MOVES (wrist_down push) in 9 s
+  ARM MOVES (wrist_down push) in 8 s
+  ARM MOVES (wrist_down push) in 7 s
+  ARM MOVES (wrist_down push) in 6 s
+  ARM MOVES (wrist_down push) in 5 s
+  ARM MOVES (wrist_down push) in 4 s
+  ARM MOVES (wrist_down push) in 3 s
+  ARM MOVES (wrist_down push) in 2 s
+  ARM MOVES (wrist_down push) in 1 s
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0001/candidates/c002
+  branch wrist_down, 447 points, 8.9 s, max joint speed 50.5 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 90/90 points free (cylinder not included)
+checks: all OK
+obstacles for the start move: OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 0.1 s)
+    done
+
+>>> GRIPPER to the push opening (0.23 rad = pads 63 mm apart, as in Unity)
+    done
+
+>>> RUN the Unity plan (wrist_down): approach, push the box, lift (8.9 s at slider 100 %)
+    done
+recorded 4481 joint states -> logs/run_L02_wrist_down_1215_0958
+
+>>> ARM back to the start pose, around the cylinder (joint move, 10 %)
+    done
+robot stopped.
+-- camera record of the final box position:
+   write on the sheet: did the arm hit the cylinder? did the box tip?
+
+>>>>> Put the BOX and the CYLINDER back on their marks (stand the cylinder up if it fell).
+   (AUTO rehearsal: no wait)
+-- camera check of the placement (planned vs measured):
+   (box should be within ~5 mm; if not, fix it and press Ctrl-C, then run again)
+
+>>>>> OK to push wrist_up? (stand at the e-stop, start the video)
+   (AUTO rehearsal: no wait)
+  ARM MOVES (wrist_up push) in 10 s
+  ARM MOVES (wrist_up push) in 9 s
+  ARM MOVES (wrist_up push) in 8 s
+  ARM MOVES (wrist_up push) in 7 s
+  ARM MOVES (wrist_up push) in 6 s
+  ARM MOVES (wrist_up push) in 5 s
+  ARM MOVES (wrist_up push) in 4 s
+  ARM MOVES (wrist_up push) in 3 s
+  ARM MOVES (wrist_up push) in 2 s
+  ARM MOVES (wrist_up push) in 1 s
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0001/candidates/c003
+  branch wrist_up, 447 points, 8.9 s, max joint speed 55.9 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 90/90 points free (cylinder not included)
+checks: all OK
+obstacles for the start move: OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 10.6 s)
+    done
+
+>>> GRIPPER to the push opening (0.23 rad = pads 63 mm apart, as in Unity)
+    done
+
+>>> RUN the Unity plan (wrist_up): approach, push the box, lift (8.9 s at slider 100 %)
+    done
+recorded 4479 joint states -> logs/run_L02_wrist_up_1215_0958
+
+>>> ARM back to the start pose, around the cylinder (joint move, 10 %)
+    done
+robot stopped.
+-- camera record of the final box position:
+   write on the sheet: did the arm hit the cylinder? did the box tip?
+== layout 02 DONE.  log logs/layout_02_1215_0958.log

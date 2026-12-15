@@ -1,0 +1,2 @@
+2026-12-16 00:26:29   # layout 03 wrist_up: protective stop when the arm hit the cylinder; box did not move
+2026-12-16 00:37:50   # layout 03 wrist_up at slider 10 %: protective stop again; box did not move

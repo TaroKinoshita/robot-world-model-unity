@@ -1,0 +1,4 @@
+layout 08: DONE  moves-done 8  RETURN: no collision-free path back to the start pose (expected after a push that hits the cylinder).   (logs/layout_08_1215_1037.log)
+layout 06: NOT-DONE  moves-done 0  STOPPED while parking   (logs/layout_06_1215_1043.log)
+layout 01: NOT-DONE  moves-done 6  STOPPED during wrist_up   (logs/layout_01_1215_1046.log)
+layout 04: DONE  moves-done 8  RETURN: no collision-free path back to the start pose (expected after a push that hits the cylinder).   (logs/layout_04_1215_1051.log)

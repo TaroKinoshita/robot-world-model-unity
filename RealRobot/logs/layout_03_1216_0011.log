@@ -1,0 +1,405 @@
+== layout 03  scene_0011  mp0  wrist_down c000  wrist_up c001   log logs/layout_03_1216_0011.log
+
+>>>>> Table EMPTY (no box, no cylinder)? Old tape marks removed?
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+  ARM MOVES (marking) in 10 s
+  ARM MOVES (marking) in 9 s
+  ARM MOVES (marking) in 8 s
+  ARM MOVES (marking) in 7 s
+  ARM MOVES (marking) in 6 s
+  ARM MOVES (marking) in 5 s
+  ARM MOVES (marking) in 4 s
+  ARM MOVES (marking) in 3 s
+  ARM MOVES (marking) in 2 s
+  ARM MOVES (marking) in 1 s
+===== fingers CLOSE (the closed fingertips point at each mark; only the fingers move)
+===== mark c0  (BOX corner)
+  now: tip (+0.0855,-0.6016)  off x +0.0 mm  y -0.0 mm  height 30.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.0 s
+  after: tip (+0.0855,-0.6015)  off x +0.1 mm  y +0.0 mm  height 30.0 mm
+
+>>> OVER reference point c0 (+0.085,-0.602), 30 mm up (straight, 5 %), 0.0 s
+  after: tip (+0.0855,-0.6016)  off x +0.1 mm  y -0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.0854,-0.6016)  off x +0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c0.
+  TAPE under the fingertips now: c0 (20 s)
+  TAPE under the fingertips now: c0 (19 s)
+  TAPE under the fingertips now: c0 (18 s)
+  TAPE under the fingertips now: c0 (17 s)
+  TAPE under the fingertips now: c0 (16 s)
+  TAPE under the fingertips now: c0 (15 s)
+  TAPE under the fingertips now: c0 (14 s)
+  TAPE under the fingertips now: c0 (13 s)
+  TAPE under the fingertips now: c0 (12 s)
+  TAPE under the fingertips now: c0 (11 s)
+  TAPE under the fingertips now: c0 (10 s)
+  TAPE under the fingertips now: c0 (9 s)
+  TAPE under the fingertips now: c0 (8 s)
+  TAPE under the fingertips now: c0 (7 s)
+  TAPE under the fingertips now: c0 (6 s)
+  TAPE under the fingertips now: c0 (5 s)
+  TAPE under the fingertips now: c0 (4 s)
+  TAPE under the fingertips now: c0 (3 s)
+  TAPE under the fingertips now: c0 (2 s)
+  TAPE under the fingertips now: c0 (1 s)
+===== mark c1  (BOX corner)
+  now: tip (+0.0855,-0.6016)  off x -20.6 mm  y -77.3 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.0855,-0.6015)  off x -20.6 mm  y -77.3 mm  height 30.0 mm
+
+>>> OVER reference point c1 (+0.106,-0.524), 30 mm up (straight, 5 %), 2.0 s
+  after: tip (+0.1061,-0.5243)  off x +0.0 mm  y +0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1061,-0.5243)  off x -0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c1.
+  TAPE under the fingertips now: c1 (20 s)
+  TAPE under the fingertips now: c1 (19 s)
+  TAPE under the fingertips now: c1 (18 s)
+  TAPE under the fingertips now: c1 (17 s)
+  TAPE under the fingertips now: c1 (16 s)
+  TAPE under the fingertips now: c1 (15 s)
+  TAPE under the fingertips now: c1 (14 s)
+  TAPE under the fingertips now: c1 (13 s)
+  TAPE under the fingertips now: c1 (12 s)
+  TAPE under the fingertips now: c1 (11 s)
+  TAPE under the fingertips now: c1 (10 s)
+  TAPE under the fingertips now: c1 (9 s)
+  TAPE under the fingertips now: c1 (8 s)
+  TAPE under the fingertips now: c1 (7 s)
+  TAPE under the fingertips now: c1 (6 s)
+  TAPE under the fingertips now: c1 (5 s)
+  TAPE under the fingertips now: c1 (4 s)
+  TAPE under the fingertips now: c1 (3 s)
+  TAPE under the fingertips now: c1 (2 s)
+  TAPE under the fingertips now: c1 (1 s)
+===== mark c2  (BOX corner)
+  now: tip (+0.1061,-0.5243)  off x -77.3 mm  y +20.6 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1061,-0.5243)  off x -77.3 mm  y +20.7 mm  height 30.0 mm
+
+>>> OVER reference point c2 (+0.183,-0.545), 30 mm up (straight, 5 %), 1.5 s
+  after: tip (+0.1834,-0.5449)  off x -0.0 mm  y -0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1834,-0.5449)  off x -0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c2.
+  TAPE under the fingertips now: c2 (20 s)
+  TAPE under the fingertips now: c2 (19 s)
+  TAPE under the fingertips now: c2 (18 s)
+  TAPE under the fingertips now: c2 (17 s)
+  TAPE under the fingertips now: c2 (16 s)
+  TAPE under the fingertips now: c2 (15 s)
+  TAPE under the fingertips now: c2 (14 s)
+  TAPE under the fingertips now: c2 (13 s)
+  TAPE under the fingertips now: c2 (12 s)
+  TAPE under the fingertips now: c2 (11 s)
+  TAPE under the fingertips now: c2 (10 s)
+  TAPE under the fingertips now: c2 (9 s)
+  TAPE under the fingertips now: c2 (8 s)
+  TAPE under the fingertips now: c2 (7 s)
+  TAPE under the fingertips now: c2 (6 s)
+  TAPE under the fingertips now: c2 (5 s)
+  TAPE under the fingertips now: c2 (4 s)
+  TAPE under the fingertips now: c2 (3 s)
+  TAPE under the fingertips now: c2 (2 s)
+  TAPE under the fingertips now: c2 (1 s)
+===== mark c3  (BOX corner)
+  now: tip (+0.1834,-0.5449)  off x +20.7 mm  y +77.3 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 1.0 s
+  after: tip (+0.1834,-0.5449)  off x +20.7 mm  y +77.3 mm  height 30.0 mm
+
+>>> OVER reference point c3 (+0.163,-0.622), 30 mm up (straight, 5 %), 2.0 s
+  after: tip (+0.1627,-0.6222)  off x +0.0 mm  y +0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.1627,-0.6222)  off x -0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point c3.
+  TAPE under the fingertips now: c3 (20 s)
+  TAPE under the fingertips now: c3 (19 s)
+  TAPE under the fingertips now: c3 (18 s)
+  TAPE under the fingertips now: c3 (17 s)
+  TAPE under the fingertips now: c3 (16 s)
+  TAPE under the fingertips now: c3 (15 s)
+  TAPE under the fingertips now: c3 (14 s)
+  TAPE under the fingertips now: c3 (13 s)
+  TAPE under the fingertips now: c3 (12 s)
+  TAPE under the fingertips now: c3 (11 s)
+  TAPE under the fingertips now: c3 (10 s)
+  TAPE under the fingertips now: c3 (9 s)
+  TAPE under the fingertips now: c3 (8 s)
+  TAPE under the fingertips now: c3 (7 s)
+  TAPE under the fingertips now: c3 (6 s)
+  TAPE under the fingertips now: c3 (5 s)
+  TAPE under the fingertips now: c3 (4 s)
+  TAPE under the fingertips now: c3 (3 s)
+  TAPE under the fingertips now: c3 (2 s)
+  TAPE under the fingertips now: c3 (1 s)
+===== mark y0  (CYLINDER edge)
+  now: tip (+0.1627,-0.6222)  off x -185.3 mm  y +52.6 mm  height 5.0 mm
+
+>>> ARM to 30 mm above the point (joint move, 10 %, 2.0 s)
+  after: tip (+0.3477,-0.6750)  off x -0.4 mm  y -0.1 mm  height 30.2 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.0 s
+  after: tip (+0.3476,-0.6750)  off x -0.4 mm  y -0.2 mm  height 30.2 mm
+
+>>> OVER reference point y0 (+0.348,-0.675), 30 mm up (straight, 5 %), 0.1 s
+  after: tip (+0.3481,-0.6749)  off x +0.0 mm  y +0.0 mm  height 30.1 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.3481,-0.6749)  off x +0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point y0.
+  TAPE under the fingertips now: y0 (20 s)
+  TAPE under the fingertips now: y0 (19 s)
+  TAPE under the fingertips now: y0 (18 s)
+  TAPE under the fingertips now: y0 (17 s)
+  TAPE under the fingertips now: y0 (16 s)
+  TAPE under the fingertips now: y0 (15 s)
+  TAPE under the fingertips now: y0 (14 s)
+  TAPE under the fingertips now: y0 (13 s)
+  TAPE under the fingertips now: y0 (12 s)
+  TAPE under the fingertips now: y0 (11 s)
+  TAPE under the fingertips now: y0 (10 s)
+  TAPE under the fingertips now: y0 (9 s)
+  TAPE under the fingertips now: y0 (8 s)
+  TAPE under the fingertips now: y0 (7 s)
+  TAPE under the fingertips now: y0 (6 s)
+  TAPE under the fingertips now: y0 (5 s)
+  TAPE under the fingertips now: y0 (4 s)
+  TAPE under the fingertips now: y0 (3 s)
+  TAPE under the fingertips now: y0 (2 s)
+  TAPE under the fingertips now: y0 (1 s)
+===== mark y1  (CYLINDER edge)
+  now: tip (+0.3480,-0.6749)  off x +48.0 mm  y -48.0 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.3481,-0.6748)  off x +48.0 mm  y -48.0 mm  height 30.0 mm
+
+>>> OVER reference point y1 (+0.300,-0.627), 30 mm up (straight, 5 %), 2.2 s
+  after: tip (+0.3001,-0.6269)  off x +0.0 mm  y +0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.3001,-0.6269)  off x +0.0 mm  y -0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point y1.
+  TAPE under the fingertips now: y1 (20 s)
+  TAPE under the fingertips now: y1 (19 s)
+  TAPE under the fingertips now: y1 (18 s)
+  TAPE under the fingertips now: y1 (17 s)
+  TAPE under the fingertips now: y1 (16 s)
+  TAPE under the fingertips now: y1 (15 s)
+  TAPE under the fingertips now: y1 (14 s)
+  TAPE under the fingertips now: y1 (13 s)
+  TAPE under the fingertips now: y1 (12 s)
+  TAPE under the fingertips now: y1 (11 s)
+  TAPE under the fingertips now: y1 (10 s)
+  TAPE under the fingertips now: y1 (9 s)
+  TAPE under the fingertips now: y1 (8 s)
+  TAPE under the fingertips now: y1 (7 s)
+  TAPE under the fingertips now: y1 (6 s)
+  TAPE under the fingertips now: y1 (5 s)
+  TAPE under the fingertips now: y1 (4 s)
+  TAPE under the fingertips now: y1 (3 s)
+  TAPE under the fingertips now: y1 (2 s)
+  TAPE under the fingertips now: y1 (1 s)
+===== mark y2  (CYLINDER edge)
+  now: tip (+0.3001,-0.6269)  off x +48.0 mm  y +48.0 mm  height 5.1 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.3000,-0.6269)  off x +48.0 mm  y +48.0 mm  height 30.0 mm
+
+>>> OVER reference point y2 (+0.252,-0.675), 30 mm up (straight, 5 %), 1.2 s
+  after: tip (+0.2521,-0.6749)  off x -0.0 mm  y -0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.2521,-0.6749)  off x +0.0 mm  y +0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point y2.
+  TAPE under the fingertips now: y2 (20 s)
+  TAPE under the fingertips now: y2 (19 s)
+  TAPE under the fingertips now: y2 (18 s)
+  TAPE under the fingertips now: y2 (17 s)
+  TAPE under the fingertips now: y2 (16 s)
+  TAPE under the fingertips now: y2 (15 s)
+  TAPE under the fingertips now: y2 (14 s)
+  TAPE under the fingertips now: y2 (13 s)
+  TAPE under the fingertips now: y2 (12 s)
+  TAPE under the fingertips now: y2 (11 s)
+  TAPE under the fingertips now: y2 (10 s)
+  TAPE under the fingertips now: y2 (9 s)
+  TAPE under the fingertips now: y2 (8 s)
+  TAPE under the fingertips now: y2 (7 s)
+  TAPE under the fingertips now: y2 (6 s)
+  TAPE under the fingertips now: y2 (5 s)
+  TAPE under the fingertips now: y2 (4 s)
+  TAPE under the fingertips now: y2 (3 s)
+  TAPE under the fingertips now: y2 (2 s)
+  TAPE under the fingertips now: y2 (1 s)
+===== mark y3  (CYLINDER edge)
+  now: tip (+0.2521,-0.6749)  off x -48.0 mm  y +48.0 mm  height 5.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.2521,-0.6749)  off x -48.0 mm  y +48.0 mm  height 30.0 mm
+
+>>> OVER reference point y3 (+0.300,-0.723), 30 mm up (straight, 5 %), 2.3 s
+  after: tip (+0.3001,-0.7228)  off x -0.0 mm  y +0.0 mm  height 30.0 mm
+
+>>> DOWN to 5 mm above the table (straight, 5 %), 0.9 s
+  after: tip (+0.3000,-0.7229)  off x -0.0 mm  y +0.0 mm  height 5.0 mm
+mark the table right under the fingertips: point y3.
+  TAPE under the fingertips now: y3 (20 s)
+  TAPE under the fingertips now: y3 (19 s)
+  TAPE under the fingertips now: y3 (18 s)
+  TAPE under the fingertips now: y3 (17 s)
+  TAPE under the fingertips now: y3 (16 s)
+  TAPE under the fingertips now: y3 (15 s)
+  TAPE under the fingertips now: y3 (14 s)
+  TAPE under the fingertips now: y3 (13 s)
+  TAPE under the fingertips now: y3 (12 s)
+  TAPE under the fingertips now: y3 (11 s)
+  TAPE under the fingertips now: y3 (10 s)
+  TAPE under the fingertips now: y3 (9 s)
+  TAPE under the fingertips now: y3 (8 s)
+  TAPE under the fingertips now: y3 (7 s)
+  TAPE under the fingertips now: y3 (6 s)
+  TAPE under the fingertips now: y3 (5 s)
+  TAPE under the fingertips now: y3 (4 s)
+  TAPE under the fingertips now: y3 (3 s)
+  TAPE under the fingertips now: y3 (2 s)
+  TAPE under the fingertips now: y3 (1 s)
+===== arm up and away (park, 30 cm above the table)
+  now: tip (+0.3001,-0.7229)  off x +300.1 mm  y -322.9 mm  height 5.0 mm
+
+>>> ARM to 30 mm above the point (joint move, 10 %, 4.4 s)
+  after: tip (-0.0002,-0.4000)  off x -0.2 mm  y +0.0 mm  height 30.1 mm
+
+>>> UP to 300 mm above the table (straight, 5 %), 5.7 s
+  after: tip (-0.0002,-0.4000)  off x -0.2 mm  y -0.0 mm  height 300.0 mm
+
+>>> OVER reference point park (+0.000,-0.400), 300 mm up (straight, 5 %), 0.0 s
+  after: tip (-0.0002,-0.4000)  off x -0.2 mm  y -0.0 mm  height 300.0 mm
+
+>>> DOWN to 300 mm above the table (straight, 5 %), 0.0 s
+  after: tip (-0.0002,-0.4000)  off x -0.2 mm  y +0.0 mm  height 300.0 mm
+mark the table right under the fingertips: point park.
+===== arm to the start pose (table still empty)
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0011/candidates/c000
+  branch wrist_down, 446 points, 8.9 s, max joint speed 62.2 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 90/90 points free (cylinder not included)
+checks: all OK
+obstacles for the start move: OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 8.2 s)
+    done
+stopped after 'start'. robot stopped.
+
+>>>>> Put the BOX on the 4 box marks (c) and the CYLINDER on the 4 edge marks (y).
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+-- camera check of the placement (planned vs measured):
+   (box should be within ~5 mm; if not, fix it and press Ctrl-C, then run again)
+
+>>>>> OK to push wrist_down? (stand at the e-stop, start the video)
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+  ARM MOVES (wrist_down push) in 10 s
+  ARM MOVES (wrist_down push) in 9 s
+  ARM MOVES (wrist_down push) in 8 s
+  ARM MOVES (wrist_down push) in 7 s
+  ARM MOVES (wrist_down push) in 6 s
+  ARM MOVES (wrist_down push) in 5 s
+  ARM MOVES (wrist_down push) in 4 s
+  ARM MOVES (wrist_down push) in 3 s
+  ARM MOVES (wrist_down push) in 2 s
+  ARM MOVES (wrist_down push) in 1 s
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0011/candidates/c000
+  branch wrist_down, 446 points, 8.9 s, max joint speed 62.2 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.73 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 90/90 points free (cylinder not included)
+checks: all OK
+obstacles for the start move: OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 0.1 s)
+    done
+
+>>> GRIPPER to the push opening (0.23 rad = pads 63 mm apart, as in Unity)
+    gripper at 66 (asked 66, OBJ 3)
+    done
+
+>>> RUN the Unity plan (wrist_down): approach, push the box, lift (8.9 s at slider 100 %)
+    done
+recorded 14860 joint states -> logs/run_L03_wrist_down_1216_0011
+
+>>> ARM back to the start pose, around the cylinder (joint move, 10 %)
+    done
+robot stopped.
+-- camera record of the final box position:
+  cube     (+0.1061, -0.5926)  planned (+0.1344, -0.5732)  diff -28.3, -19.4 mm  (spread 7.8 mm, 30 frames)
+  cylinder (+0.3067, -0.6750)  planned (+0.3001, -0.6749)  diff +6.7, -0.1 mm  (spread 4.1 mm)
+  -> appended to Episodes/_measured\real_final.csv
+   write on the sheet: did the arm hit the cylinder? did the box tip?
+
+>>>>> Put the BOX and the CYLINDER back on their marks (stand the cylinder up if it fell).
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+-- camera check of the placement (planned vs measured):
+  cube     (+0.1331, -0.5816)  planned (+0.1344, -0.5732)  diff -1.3, -8.4 mm  (spread 10.2 mm, 30 frames)
+  cylinder (+0.3063, -0.6752)  planned (+0.3001, -0.6749)  diff +6.3, -0.4 mm  (spread 4.3 mm)
+   (box should be within ~5 mm; if not, fix it and press Ctrl-C, then run again)
+
+>>>>> OK to push wrist_up? (stand at the e-stop, start the video)
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+  ARM MOVES (wrist_up push) in 10 s
+  ARM MOVES (wrist_up push) in 9 s
+  ARM MOVES (wrist_up push) in 8 s
+  ARM MOVES (wrist_up push) in 7 s
+  ARM MOVES (wrist_up push) in 6 s
+  ARM MOVES (wrist_up push) in 5 s
+  ARM MOVES (wrist_up push) in 4 s
+  ARM MOVES (wrist_up push) in 3 s
+  ARM MOVES (wrist_up push) in 2 s
+  ARM MOVES (wrist_up push) in 1 s
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0011/candidates/c001
+  branch wrist_up, 446 points, 8.9 s, max joint speed 62.3 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 90/90 points free (cylinder not included)
+checks: all OK
+obstacles for the start move: OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 10.6 s)
+    done
+
+>>> GRIPPER to the push opening (0.23 rad = pads 63 mm apart, as in Unity)
+    gripper at 66 (asked 66, OBJ 3)
+    done
+
+>>> RUN the Unity plan (wrist_up): approach, push the box, lift (8.9 s at slider 100 %)
+    MOTION DID NOT FINISH within 59 s -> cancelled. Pendant program playing?
+    EXECUTION FAILED / ABORTED (e.g. stop on the pendant, or contact)
+recorded 29752 joint states -> logs/run_L03_wrist_up_1216_0011
+robot stopped.
+-- camera record of the final box position:
+  cube     (+0.1335, -0.5812)  planned (+0.1344, -0.5732)  diff -0.9, -8.0 mm  (spread 2.3 mm, 30 frames)
+  cylinder (+0.3067, -0.6747)  planned (+0.3001, -0.6749)  diff +6.6, +0.2 mm  (spread 1.2 mm)
+  -> appended to Episodes/_measured\real_final.csv
+   write on the sheet: did the arm hit the cylinder? did the box tip?

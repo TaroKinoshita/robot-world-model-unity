@@ -1,0 +1,12 @@
+== layout 05  scene_0015  mp0  wrist_down c000  wrist_up c001   log logs/layout_05_1216_0119.log
+
+>>>>> Put the BOX and the CYLINDER back on their marks (stand the cylinder up if it fell).
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+-- camera check of the placement (planned vs measured):
+  cube     (-0.0401, -0.6404)  planned (-0.0416, -0.6329)  diff +1.5, -7.5 mm  (spread 4.7 mm, 30 frames)
+  cylinder (-0.2624, -0.6198)  planned (-0.2556, -0.6327)  diff -6.8, +12.9 mm  (spread 5.0 mm)
+   (box should be within ~5 mm; if not, fix it and press Ctrl-C, then run again)
+
+>>>>> OK to push wrist_up? (stand at the e-stop, start the video)
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)

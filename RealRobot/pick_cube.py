@@ -138,10 +138,10 @@ class Picker(Planner):
         h = f.result()
         if h is None or not h.accepted:
             return False
-        # time limit: planned time x5 + 15 s (covers the pendant slider at 30 %). A stopped pendant
+        # time limit: planned time x12 + 15 s (covers the pendant slider down to 10 %). A stopped pendant
         # program or a frozen connection would otherwise wait forever (URSim rehearsal 12-15)
         p = traj.joint_trajectory.points[-1].time_from_start if traj.joint_trajectory.points else None
-        limit = 5 * (p.sec + p.nanosec * 1e-9 if p else 0) + 15
+        limit = 12 * (p.sec + p.nanosec * 1e-9 if p else 0) + 15   # slider down to 10 % (x10) still fits
         rf = h.get_result_async()
         rclpy.spin_until_future_complete(self, rf, timeout_sec=limit)
         if not rf.done():

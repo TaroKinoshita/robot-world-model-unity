@@ -1,0 +1,2 @@
+layout 06: DONE  moves-done 9    (logs/layout_06_1215_1058.log)
+layout 01: NOT-DONE  moves-done 6  STOPPED during wrist_up   (logs/layout_01_1215_1104.log)

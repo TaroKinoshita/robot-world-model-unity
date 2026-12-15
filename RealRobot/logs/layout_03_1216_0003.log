@@ -1,0 +1,23 @@
+== layout 03  scene_0011  mp0  wrist_down c000  wrist_up c001   log logs/layout_03_1216_0003.log
+
+>>>>> Table EMPTY (no box, no cylinder)? Old tape marks removed?
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+  ARM MOVES (marking) in 10 s
+  ARM MOVES (marking) in 9 s
+  ARM MOVES (marking) in 8 s
+  ARM MOVES (marking) in 7 s
+  ARM MOVES (marking) in 6 s
+  ARM MOVES (marking) in 5 s
+  ARM MOVES (marking) in 4 s
+  ARM MOVES (marking) in 3 s
+  ARM MOVES (marking) in 2 s
+  ARM MOVES (marking) in 1 s
+===== fingers CLOSE (the closed fingertips point at each mark; only the fingers move)
+gripper at 228 (asked 255). Measure the pad gap: target 63 mm.
+===== mark c0  (BOX corner)
+  now: tip (+0.0855,-0.6016)  off x +0.0 mm  y -0.0 mm  height 30.0 mm
+
+>>> UP to 30 mm above the table (straight, 5 %), 0.0 s
+EXECUTION FAILED. robot stopped (pendant program still playing?)
+STOPPED while marking c0

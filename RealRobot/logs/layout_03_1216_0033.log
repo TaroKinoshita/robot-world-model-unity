@@ -1,0 +1,51 @@
+== layout 03  scene_0011  mp0  wrist_down c000  wrist_up c001   log logs/layout_03_1216_0033.log
+
+>>>>> Put the BOX and the CYLINDER back on their marks (stand the cylinder up if it fell).
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+-- camera check of the placement (planned vs measured):
+  cube     (+0.1334, -0.5815)  planned (+0.1344, -0.5732)  diff -1.0, -8.3 mm  (spread 2.6 mm, 30 frames)
+  cylinder (+0.3059, -0.6757)  planned (+0.3001, -0.6749)  diff +5.8, -0.9 mm  (spread 1.8 mm)
+   (box should be within ~5 mm; if not, fix it and press Ctrl-C, then run again)
+
+>>>>> OK to push wrist_up? (stand at the e-stop, start the video)
+>>>>> then press Enter here (or Claude creates logs/GO after Taro says so)
+   (GO from Claude)
+  ARM MOVES (wrist_up push) in 10 s
+  ARM MOVES (wrist_up push) in 9 s
+  ARM MOVES (wrist_up push) in 8 s
+  ARM MOVES (wrist_up push) in 7 s
+  ARM MOVES (wrist_up push) in 6 s
+  ARM MOVES (wrist_up push) in 5 s
+  ARM MOVES (wrist_up push) in 4 s
+  ARM MOVES (wrist_up push) in 3 s
+  ARM MOVES (wrist_up push) in 2 s
+  ARM MOVES (wrist_up push) in 1 s
+arm hardware: ['ur_robot_driver/URPositionHardwareInterface']
+mode: real | planning scene: OK
+plan: ../Episodes/_reallab_lab_mu040/scene_0011/candidates/c001
+  branch wrist_up, 446 points, 8.9 s, max joint speed 62.3 deg/s (before the pendant slider)
+conversion: FK vs Unity TCP max error 0.86 mm (base turn -90 deg)
+gripper: plan TCP is 14.7 cm from tool0 (2F-85 pad centre at the push opening 14.7 cm)
+fingertips: lowest 21 mm above the work table (nominal kinematics)
+MoveIt collision check: 90/90 points free (cylinder not included)
+checks: all OK
+obstacles for the start move: OK
+
+>>> ARM to the plan's START pose (joint move, 10 %, 5.1 s)
+    done
+
+>>> GRIPPER to the push opening (0.23 rad = pads 63 mm apart, as in Unity)
+    gripper at 66 (asked 66, OBJ 3)
+    done
+
+>>> RUN the Unity plan (wrist_up): approach, push the box, lift (8.9 s at slider 100 %)
+    EXECUTION FAILED / ABORTED (e.g. stop on the pendant, or contact)
+recorded 30084 joint states -> logs/run_L03_wrist_up_1216_0033
+robot stopped.
+-- camera record of the final box position:
+  cube     (+0.1335, -0.5811)  planned (+0.1344, -0.5732)  diff -0.9, -7.9 mm  (spread 1.9 mm, 30 frames)
+  cylinder (+0.3051, -0.6753)  planned (+0.3001, -0.6749)  diff +5.1, -0.4 mm  (spread 2.8 mm)
+  -> appended to Episodes/_measured\real_final.csv
+   write on the sheet: did the arm hit the cylinder? did the box tip?
+== layout 03 DONE.  log logs/layout_03_1216_0033.log
