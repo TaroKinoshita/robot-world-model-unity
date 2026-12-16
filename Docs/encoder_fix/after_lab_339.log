@@ -1,0 +1,259 @@
+== 2026-12-15 23:37:49 UTC  data Episodes/_reallab_v1  out Docs/encoder_fix/results_reallab_v1_339
+0 pairs excluded: []
+cache exists: Episodes/_reallab_v1/_cache/wm_128x25.h5 (delete it to rebuild)
+===== P15 sweep main_ss5 2026-12-16 08:38:13  device cuda  torch 2.5.1+cu121  runs 20
+cache C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1\_cache\wm_128x25.h5  pairs train 237 / val 51 / test 51  excluded 0
+--- [1/20] eef_img__base__raster__lr0.0003__s0__es40__ss__main
+--- [2/20] full_img__base__raster__lr0.0003__s0__es40__ss__main
+--- [3/20] eef_num__base__raster__lr0.001__s0__es40__ss__main
+--- [4/20] full_num__base__raster__lr0.001__s0__es40__ss__main
+--- [5/20] eef_img__base__raster__lr0.0003__s1__es40__ss__main
+--- [6/20] full_img__base__raster__lr0.0003__s1__es40__ss__main
+--- [7/20] eef_num__base__raster__lr0.001__s1__es40__ss__main
+--- [8/20] full_num__base__raster__lr0.001__s1__es40__ss__main
+--- [9/20] eef_img__base__raster__lr0.0003__s2__es40__ss__main
+--- [10/20] full_img__base__raster__lr0.0003__s2__es40__ss__main
+--- [11/20] eef_num__base__raster__lr0.001__s2__es40__ss__main
+--- [12/20] full_num__base__raster__lr0.001__s2__es40__ss__main
+--- [13/20] eef_img__base__raster__lr0.0003__s3__es40__ss__main
+--- [14/20] full_img__base__raster__lr0.0003__s3__es40__ss__main
+--- [15/20] eef_num__base__raster__lr0.001__s3__es40__ss__main
+--- [16/20] full_num__base__raster__lr0.001__s3__es40__ss__main
+--- [17/20] eef_img__base__raster__lr0.0003__s4__es40__ss__main
+--- [18/20] full_img__base__raster__lr0.0003__s4__es40__ss__main
+--- [19/20] eef_num__base__raster__lr0.001__s4__es40__ss__main
+--- [20/20] full_num__base__raster__lr0.001__s4__es40__ss__main
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch   1  train 1.4155  val 1.1843
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  10  train 0.7174  val 0.7625
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  20  train 0.4798  val 0.6768
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  30  train 0.2548  val 0.6616
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch 32: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] early stopping: best epoch 24（val 0.6036）
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_encoder_study.py:395: RuntimeWarning: overflow encountered in exp
+  p = np.clip(1 / (1 + np.exp(-(GOAL_RADIUS - d) / tau)), 1e-6, 1 - 1e-6)
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] done 660s params 1,718,666  TRAIN A pos 9.8 goal 0.980 | B pos 10.0 goal 0.981 coll 0.981 | val 0.6036
+===== P15 sweep main_ss5 finished 2026-12-16 08:49:38
+== 2026-12-15 23:49:38 UTC  training done
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_eval.py:264: RuntimeWarning: Mean of empty slice
+  bt[k][b] = np.nanmean([m[k] for m in ms])
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_predict.py:101: RuntimeWarning: Mean of empty slice
+  return {k: float(np.nanmean(v)) for k, v in r.items()}
+C:\Users\kinos\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\lib\nanfunctions.py:1384: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+予測するデータ: C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_lab_mu040\_cache\wm_128x25.h5（除外以外の全ペア、12 ペア）、device cuda
+eef_num: seed 5 個を予測
+full_num: seed 5 個を予測
+eef_img: seed 5 個を予測
+full_img: seed 5 個を予測
+# lab_layouts での評価（results_reallab_v1_339、tag main）
+
+- 評価したペア 12、bootstrap 2000 回（シーン単位、全モデル・両 Task で同じ抽出）
+
+## Task A
+
+| 指標 | eef_num | full_num | eef_img | full_img | base_kind | base_kind_branch |
+|---|---|---|---|---|---|---|
+| pos_err_mm | 8.4 [7.3, 9.6] | 11.3 [10.5, 12.2] | 12.5 [11.5, 13.3] | 14.0 [13.1, 15.0] | 63.3 [57.4, 69.0] | 63.3 [57.4, 69.0] |
+| goal_auprc | 0.935 [0.895, 0.978] | 0.924 [0.881, 0.965] | 0.894 [0.846, 0.943] | 0.888 [0.843, 0.931] | 0.722 [0.606, 0.837] | 0.722 [0.606, 0.837] |
+| mask_iou | 0.836 [0.823, 0.848] | 0.817 [0.808, 0.825] | 0.805 [0.792, 0.817] | 0.785 [0.771, 0.799] | — | — |
+| contact_err_mm | 31.7 [28.6, 35.6] | 34.1 [31.7, 36.9] | 35.9 [33.8, 37.8] | 35.6 [34.6, 36.6] | — | — |
+| success_rate | 1.000 [1.000, 1.000] | 0.967 [0.900, 1.000] | 0.950 [0.900, 1.000] | 0.933 [0.850, 1.000] | 0.833 [0.583, 1.000] | 0.833 [0.583, 1.000] |
+| regret | 0.000 [0.000, 0.000] | 0.033 [0.000, 0.100] | 0.050 [0.000, 0.100] | 0.067 [0.000, 0.150] | 0.167 [0.000, 0.417] | 0.167 [0.000, 0.417] |
+| dist_regret_mm | 0.8 [0.2, 1.5] | 2.4 [1.3, 3.8] | 3.7 [2.0, 5.6] | 4.9 [2.9, 7.1] | 7.2 [3.1, 11.8] | 7.2 [3.1, 11.8] |
+| random_success | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] | 0.286 [0.234, 0.344] |
+| oracle_success | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| ranking_acc | 0.977 [0.961, 0.992] | 0.971 [0.952, 0.987] | 0.963 [0.941, 0.982] | 0.964 [0.939, 0.983] | 0.908 [0.862, 0.951] | 0.908 [0.862, 0.951] |
+
+## Task B
+
+| 指標 | eef_num | full_num | eef_img | full_img | base_kind | base_kind_branch |
+|---|---|---|---|---|---|---|
+| pos_err_mm | 9.0 [7.7, 10.3] | 11.9 [11.0, 12.8] | 12.6 [11.7, 13.5] | 14.2 [13.3, 15.1] | 63.1 [57.3, 68.8] | 63.1 [57.3, 68.8] |
+| goal_auprc | 0.933 [0.889, 0.981] | 0.915 [0.862, 0.964] | 0.895 [0.846, 0.944] | 0.890 [0.843, 0.932] | 0.722 [0.606, 0.837] | 0.722 [0.606, 0.837] |
+| coll_auprc | 0.847 [0.760, 0.924] | 0.789 [0.696, 0.897] | 0.830 [0.766, 0.883] | 0.792 [0.703, 0.875] | 0.695 [0.586, 0.787] | 0.659 [0.535, 0.784] |
+| mask_iou | 0.826 [0.814, 0.839] | 0.808 [0.799, 0.817] | 0.802 [0.789, 0.815] | 0.780 [0.764, 0.796] | — | — |
+| contact_err_mm | 32.4 [29.1, 36.7] | 34.5 [31.9, 37.5] | 36.0 [33.8, 37.8] | 35.9 [34.9, 36.9] | — | — |
+| success_rate | 0.967 [0.900, 1.000] | 0.817 [0.633, 0.950] | 0.883 [0.733, 1.000] | 0.900 [0.783, 0.983] | 0.667 [0.417, 0.917] | 0.667 [0.417, 0.917] |
+| regret | 0.033 [0.000, 0.100] | 0.183 [0.050, 0.367] | 0.117 [0.000, 0.267] | 0.100 [0.017, 0.217] | 0.333 [0.083, 0.583] | 0.333 [0.083, 0.583] |
+| dist_regret_mm | 4.4 [1.2, 8.8] | 6.8 [3.4, 10.5] | 3.5 [1.8, 5.2] | 6.9 [3.8, 10.0] | 6.5 [2.8, 10.7] | 6.5 [2.8, 10.7] |
+| random_success | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] | 0.250 [0.203, 0.307] |
+| oracle_success | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| coll_rate | 0.000 [0.000, 0.000] | 0.067 [0.000, 0.167] | 0.100 [0.000, 0.250] | 0.017 [0.000, 0.050] | 0.167 [0.000, 0.417] | 0.167 [0.000, 0.417] |
+| ranking_acc | 0.968 [0.951, 0.984] | 0.949 [0.920, 0.974] | 0.941 [0.907, 0.968] | 0.947 [0.920, 0.968] | 0.885 [0.825, 0.939] | 0.886 [0.826, 0.938] |
+| h5_acc | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] |
+
+## 基準との比較（モデル − 基準、95% CI）
+
+- base_kind = 候補の種類だけ（train の割合）、base_kind_branch = 種類 + matched pair の枝。H5 は 0.5 ではなく base_kind_branch と比べる
+
+| Task A | eef_num | full_num | eef_img | full_img |
+|---|---|---|---|---|
+| goal_auprc − base_kind | +0.212 [+0.108, +0.323] | +0.201 [+0.104, +0.298] | +0.172 [+0.069, +0.276] | +0.166 [+0.067, +0.273] |
+| ranking_acc − base_kind | +0.069 [+0.033, +0.110] | +0.063 [+0.030, +0.098] | +0.055 [+0.018, +0.095] | +0.055 [+0.022, +0.093] |
+
+| Task B | eef_num | full_num | eef_img | full_img |
+|---|---|---|---|---|
+| goal_auprc − base_kind | +0.211 [+0.100, +0.328] | +0.192 [+0.092, +0.291] | +0.173 [+0.071, +0.276] | +0.168 [+0.067, +0.274] |
+| coll_auprc − base_kind | +0.152 [+0.095, +0.237] | +0.094 [+0.014, +0.193] | +0.135 [+0.082, +0.197] | +0.097 [+0.040, +0.172] |
+| ranking_acc − base_kind | +0.084 [+0.042, +0.132] | +0.065 [+0.030, +0.102] | +0.056 [+0.021, +0.095] | +0.062 [+0.022, +0.107] |
+| h5_acc − base_kind_branch | -0.500 [-0.500, -0.500] | +0.000 [+0.000, +0.000] | -0.500 [-0.500, -0.500] | +0.000 [+0.000, +0.000] |
+
+## 候補の種類ごと（AUPRC の点推定。種類の中でラベルが全部同じなら —）
+
+| Task A | eef_num goal | full_num goal | eef_img goal | full_img goal |
+|---|---|---|---|---|
+| matched pair | 0.967 | 0.952 | 0.967 | 0.875 |
+| ゴール方向 | 0.981 | 0.966 | 0.961 | 0.961 |
+| ゴールの縁 | 0.809 | 0.841 | 0.772 | 0.755 |
+| ランダム | 0.887 | 0.836 | 0.763 | 0.721 |
+| 円柱の方向 | — | — | — | — |
+
+| Task B | eef_num goal | eef_num coll | full_num goal | full_num coll | eef_img goal | eef_img coll | full_img goal | full_img coll |
+|---|---|---|---|---|---|---|---|---|
+| matched pair | 1.000 | 0.750 | 0.937 | 0.775 | 0.967 | 0.665 | 0.904 | 0.752 |
+| ゴール方向 | 0.980 | 0.575 | 0.958 | 0.449 | 0.961 | 0.325 | 0.962 | 0.313 |
+| ゴールの縁 | 0.819 | 0.274 | 0.845 | 0.324 | 0.773 | 0.933 | 0.755 | 1.000 |
+| ランダム | 0.870 | 0.854 | 0.803 | 0.799 | 0.763 | 0.729 | 0.691 | 0.710 |
+| 円柱の方向 | — | 0.939 | — | 0.929 | — | 0.990 | — | 0.974 |
+
+
+## H5（当たった側の枝ごとの h5_acc と、その平均。手首の向きだけの基準は balanced = 0.5）
+
+| モデル | wrist_down 側が当たった組 | wrist_up 側が当たった組 | **balanced（2 つの平均）** | 組の数（down / up） |
+|---|---|---|---|---|
+| eef_num | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 11 |
+| full_num | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 11 |
+| eef_img | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 11 |
+| full_img | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 11 |
+| base_kind | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 11 |
+| base_kind_branch | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 11 |
+
+## H3（mask IoU 画像 − 数値の CI 下限 > 0、かつ位置誤差 数値 − 画像の CI 上限 ≤ 3 mm）
+
+- H3（A/eef）：**not supported** — IoU 改善 -0.031 [-0.039, -0.023]、数値の位置誤差の超過 -4.0 mm [-4.5, -3.6]
+- H3（A/full）：**not supported** — IoU 改善 -0.031 [-0.040, -0.023]、数値の位置誤差の超過 -2.8 mm [-3.2, -2.3]
+- H3（B/eef）：**not supported** — IoU 改善 -0.025 [-0.035, -0.014]、数値の位置誤差の超過 -3.7 mm [-4.2, -3.1]
+- H3（B/full）：**not supported** — IoU 改善 -0.028 [-0.038, -0.019]、数値の位置誤差の超過 -2.3 mm [-2.8, -1.6]
+
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_predict.py:101: RuntimeWarning: Mean of empty slice
+  return {k: float(np.nanmean(v)) for k, v in r.items()}
+C:\Users\kinos\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\lib\nanfunctions.py:1384: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+予測するデータ: C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1\_cache\wm_128x25.h5（val、51 ペア）、device cuda
+eef_num: seed 5 個を予測
+full_num: seed 5 個を予測
+eef_img: seed 5 個を予測
+full_img: seed 5 個を予測
+# val での評価（results_reallab_v1_339、tag main）
+
+- 評価したペア 51、bootstrap 2000 回（シーン単位、全モデル・両 Task で同じ抽出）
+
+## Task A
+
+| 指標 | eef_num | full_num | eef_img | full_img | base_kind | base_kind_branch |
+|---|---|---|---|---|---|---|
+| pos_err_mm | 8.0 [7.7, 8.4] | 10.9 [10.5, 11.5] | 12.0 [11.7, 12.4] | 13.8 [13.2, 14.4] | 66.0 [62.9, 69.3] | 66.0 [62.9, 69.3] |
+| goal_auprc | 0.941 [0.917, 0.963] | 0.901 [0.874, 0.927] | 0.889 [0.858, 0.919] | 0.853 [0.819, 0.888] | 0.793 [0.753, 0.836] | 0.793 [0.753, 0.836] |
+| mask_iou | 0.840 [0.835, 0.844] | 0.817 [0.811, 0.822] | 0.801 [0.796, 0.807] | 0.779 [0.773, 0.785] | — | — |
+| contact_err_mm | 29.5 [28.4, 30.6] | 32.4 [31.4, 33.4] | 34.4 [33.6, 35.1] | 34.8 [33.9, 35.7] | — | — |
+| success_rate | 0.980 [0.941, 1.000] | 0.957 [0.918, 0.988] | 0.965 [0.925, 0.992] | 0.933 [0.886, 0.973] | 0.882 [0.784, 0.961] | 0.882 [0.784, 0.961] |
+| regret | 0.020 [0.000, 0.059] | 0.043 [0.012, 0.082] | 0.035 [0.008, 0.075] | 0.067 [0.027, 0.114] | 0.118 [0.039, 0.216] | 0.118 [0.039, 0.216] |
+| dist_regret_mm | 1.4 [0.8, 2.0] | 2.7 [2.1, 3.5] | 3.2 [2.5, 4.0] | 4.0 [3.1, 5.1] | 6.3 [4.4, 8.4] | 6.3 [4.4, 8.4] |
+| random_success | 0.266 [0.244, 0.289] | 0.266 [0.244, 0.289] | 0.266 [0.244, 0.289] | 0.266 [0.244, 0.289] | 0.266 [0.244, 0.289] | 0.266 [0.244, 0.289] |
+| oracle_success | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| ranking_acc | 0.985 [0.977, 0.991] | 0.977 [0.969, 0.984] | 0.971 [0.961, 0.979] | 0.963 [0.953, 0.972] | 0.947 [0.931, 0.962] | 0.947 [0.931, 0.962] |
+
+## Task B
+
+| 指標 | eef_num | full_num | eef_img | full_img | base_kind | base_kind_branch |
+|---|---|---|---|---|---|---|
+| pos_err_mm | 8.2 [7.8, 8.5] | 11.2 [10.7, 11.7] | 12.0 [11.6, 12.4] | 13.8 [13.3, 14.4] | 66.0 [62.9, 69.2] | 66.0 [62.9, 69.2] |
+| goal_auprc | 0.940 [0.915, 0.962] | 0.899 [0.872, 0.925] | 0.889 [0.859, 0.920] | 0.853 [0.818, 0.889] | 0.793 [0.750, 0.840] | 0.793 [0.750, 0.840] |
+| coll_auprc | 0.809 [0.750, 0.857] | 0.917 [0.885, 0.946] | 0.781 [0.733, 0.822] | 0.908 [0.872, 0.937] | 0.732 [0.683, 0.777] | 0.836 [0.790, 0.879] |
+| mask_iou | 0.833 [0.827, 0.838] | 0.812 [0.806, 0.817] | 0.798 [0.792, 0.803] | 0.774 [0.767, 0.780] | — | — |
+| contact_err_mm | 29.6 [28.5, 30.7] | 32.6 [31.6, 33.5] | 34.4 [33.7, 35.1] | 35.1 [34.3, 36.0] | — | — |
+| success_rate | 0.961 [0.902, 1.000] | 0.949 [0.910, 0.980] | 0.925 [0.867, 0.973] | 0.894 [0.831, 0.949] | 0.824 [0.706, 0.922] | 0.824 [0.706, 0.922] |
+| regret | 0.039 [0.000, 0.098] | 0.051 [0.020, 0.090] | 0.075 [0.027, 0.133] | 0.106 [0.051, 0.169] | 0.176 [0.078, 0.294] | 0.176 [0.078, 0.294] |
+| dist_regret_mm | 1.9 [1.2, 2.6] | 3.0 [2.1, 4.0] | 3.4 [2.6, 4.4] | 4.5 [3.5, 5.5] | 6.2 [4.3, 8.2] | 6.2 [4.3, 8.2] |
+| random_success | 0.250 [0.229, 0.272] | 0.250 [0.229, 0.272] | 0.250 [0.229, 0.272] | 0.250 [0.229, 0.272] | 0.250 [0.229, 0.272] | 0.250 [0.229, 0.272] |
+| oracle_success | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| coll_rate | 0.000 [0.000, 0.000] | 0.004 [0.000, 0.012] | 0.016 [0.000, 0.035] | 0.047 [0.008, 0.098] | 0.039 [0.000, 0.098] | 0.039 [0.000, 0.098] |
+| ranking_acc | 0.983 [0.974, 0.990] | 0.973 [0.963, 0.981] | 0.963 [0.952, 0.974] | 0.955 [0.939, 0.968] | 0.958 [0.946, 0.969] | 0.952 [0.937, 0.965] |
+| h5_acc | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] | 0.500 [0.500, 0.500] | 1.000 [1.000, 1.000] |
+
+## 基準との比較（モデル − 基準、95% CI）
+
+- base_kind = 候補の種類だけ（train の割合）、base_kind_branch = 種類 + matched pair の枝。H5 は 0.5 ではなく base_kind_branch と比べる
+
+| Task A | eef_num | full_num | eef_img | full_img |
+|---|---|---|---|---|
+| goal_auprc − base_kind | +0.147 [+0.104, +0.190] | +0.107 [+0.062, +0.154] | +0.095 [+0.049, +0.140] | +0.059 [+0.005, +0.112] |
+| ranking_acc − base_kind | +0.038 [+0.023, +0.054] | +0.030 [+0.014, +0.046] | +0.024 [+0.008, +0.041] | +0.016 [-0.001, +0.034] |
+
+| Task B | eef_num | full_num | eef_img | full_img |
+|---|---|---|---|---|
+| goal_auprc − base_kind | +0.147 [+0.103, +0.189] | +0.105 [+0.058, +0.152] | +0.096 [+0.048, +0.142] | +0.060 [+0.004, +0.114] |
+| coll_auprc − base_kind | +0.077 [+0.038, +0.113] | +0.185 [+0.145, +0.224] | +0.049 [+0.020, +0.073] | +0.176 [+0.142, +0.209] |
+| ranking_acc − base_kind | +0.025 [+0.013, +0.037] | +0.014 [+0.002, +0.027] | +0.005 [-0.009, +0.019] | -0.004 [-0.020, +0.010] |
+| h5_acc − base_kind_branch | -0.500 [-0.500, -0.500] | +0.000 [+0.000, +0.000] | -0.500 [-0.500, -0.500] | +0.000 [+0.000, +0.000] |
+
+## 候補の種類ごと（AUPRC の点推定。種類の中でラベルが全部同じなら —）
+
+| Task A | eef_num goal | full_num goal | eef_img goal | full_img goal |
+|---|---|---|---|---|
+| matched pair | 0.081 | 0.500 | 0.294 | 0.343 |
+| ゴール方向 | 0.985 | 0.977 | 0.971 | 0.967 |
+| ゴールの縁 | 0.847 | 0.748 | 0.745 | 0.709 |
+| ランダム | 0.886 | 0.912 | 0.840 | 0.823 |
+| 円柱の方向 | — | — | — | — |
+
+| Task B | eef_num goal | eef_num coll | full_num goal | full_num coll | eef_img goal | eef_img coll | full_img goal | full_img coll |
+|---|---|---|---|---|---|---|---|---|
+| matched pair | 0.188 | 0.508 | 0.408 | 0.963 | 0.294 | 0.484 | 0.337 | 0.962 |
+| ゴール方向 | 0.983 | 0.349 | 0.974 | 0.339 | 0.970 | 0.077 | 0.968 | 0.089 |
+| ゴールの縁 | 0.851 | 0.458 | 0.758 | 0.499 | 0.752 | 0.179 | 0.711 | 0.225 |
+| ランダム | 0.906 | 0.486 | 0.918 | 0.474 | 0.841 | 0.354 | 0.831 | 0.405 |
+| 円柱の方向 | — | 0.943 | — | 0.955 | — | 0.982 | — | 0.982 |
+
+
+## H5（当たった側の枝ごとの h5_acc と、その平均。手首の向きだけの基準は balanced = 0.5）
+
+| モデル | wrist_down 側が当たった組 | wrist_up 側が当たった組 | **balanced（2 つの平均）** | 組の数（down / up） |
+|---|---|---|---|---|
+| eef_num | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 90 |
+| full_num | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 90 |
+| eef_img | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 90 |
+| full_img | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 90 |
+| base_kind | nan [nan, nan] | 0.500 [0.500, 0.500] | nan [nan, nan] | 0 / 90 |
+| base_kind_branch | nan [nan, nan] | 1.000 [1.000, 1.000] | nan [nan, nan] | 0 / 90 |
+
+## H3（mask IoU 画像 − 数値の CI 下限 > 0、かつ位置誤差 数値 − 画像の CI 上限 ≤ 3 mm）
+
+- H3（A/eef）：**not supported** — IoU 改善 -0.039 [-0.043, -0.034]、数値の位置誤差の超過 -4.0 mm [-4.3, -3.7]
+- H3（A/full）：**not supported** — IoU 改善 -0.037 [-0.042, -0.033]、数値の位置誤差の超過 -2.8 mm [-3.2, -2.5]
+- H3（B/eef）：**not supported** — IoU 改善 -0.036 [-0.040, -0.031]、数値の位置誤差の超過 -3.9 mm [-4.2, -3.5]
+- H3（B/full）：**not supported** — IoU 改善 -0.038 [-0.044, -0.033]、数値の位置誤差の超過 -2.6 mm [-3.1, -2.2]
+
+== predictions: Docs/encoder_fix/results_reallab_v1_339/preds_lab_layouts, Docs/encoder_fix/results_reallab_v1_339/eval_lab_layouts.md, Docs/encoder_fix/results_reallab_v1_339/eval_val.md
+# Real vs prediction (Docs/encoder_fix/results_reallab_v1_339)
+
+error = distance between the real final box centre (mean of the runs) and the prediction (mean of 5 seeds), mm
+
+| layout | branch | runs | real x, y (m) | sim (mu 0.4) | eef_img | eef_num | full_img | full_num |
+|---|---|---|---|---|---|---|---|---|
+| 01 | wrist_down | 5 | +0.111, -0.683 | 20.1 | 17.8 | 9.6 | 12.6 | 13.3 |
+| 01 | wrist_up | 1 | +0.094, -0.689 | 19.1 | 19.6 | 20.0 | 10.4 | 20.8 |
+| 03 | wrist_down | 1 | +0.106, -0.593 | 8.3 | 3.8 | 12.1 | 2.0 | 1.3 |
+| 05 | wrist_down | 1 | -0.056, -0.687 | 12.7 | 21.0 | 12.5 | 19.7 | 9.4 |
+| 05 | wrist_up | 1 | -0.057, -0.688 | 12.6 | 21.5 | 13.0 | 19.4 | 18.3 |
+| 07 | wrist_down | 1 | -0.073, -0.636 | 6.7 | 20.2 | 8.5 | 28.7 | 15.5 |
+| 07 | wrist_up | 1 | -0.078, -0.630 | 2.3 | 13.5 | 0.4 | 8.7 | 4.1 |
+
+| | sim (mu 0.4) | eef_img | eef_num | full_img | full_num |
+|---|---|---|---|---|---|
+| mean error (mm) | 11.7 | 16.8 | 10.9 | 14.5 | 11.8 |
+| RMS (mm) | 13.1 | 17.8 | 12.2 | 16.6 | 13.6 |
+| pushes | 7 | 7 | 7 | 7 | 7 |
+
+-> Docs/encoder_fix/results_reallab_v1_339/real_vs_pred.md
+== done: Docs/encoder_fix/results_reallab_v1_339/real_vs_pred.md  (also results_reallab_pre = frozen pre-lab models, the main result; results_reallab_v1 = 190 pairs)

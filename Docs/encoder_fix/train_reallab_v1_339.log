@@ -1,0 +1,627 @@
+== 2026-12-15 11:39:25 UTC  data Episodes/_reallab_v1  out Docs/encoder_fix/results_reallab_v1_339
+0 pairs excluded: []
+[cache] C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1: ペア 339
+[cache] pair_0000: 候補 16(合計 action 16、episode 32)
+[cache] pair_0001: 候補 16(合計 action 32、episode 64)
+[cache] pair_0002: 候補 16(合計 action 48、episode 96)
+[cache] pair_0003: 候補 16(合計 action 64、episode 128)
+[cache] pair_0004: 候補 16(合計 action 80、episode 160)
+[cache] pair_0005: 候補 16(合計 action 96、episode 192)
+[cache] pair_0006: 候補 16(合計 action 112、episode 224)
+[cache] pair_0007: 候補 16(合計 action 128、episode 256)
+[cache] pair_0008: 候補 16(合計 action 144、episode 288)
+[cache] pair_0009: 候補 16(合計 action 160、episode 320)
+[cache] pair_0010: 候補 16(合計 action 176、episode 352)
+[cache] pair_0011: 候補 16(合計 action 192、episode 384)
+[cache] pair_0012: 候補 16(合計 action 208、episode 416)
+[cache] pair_0013: 候補 16(合計 action 224、episode 448)
+[cache] pair_0014: 候補 16(合計 action 240、episode 480)
+[cache] pair_0015: 候補 16(合計 action 256、episode 512)
+[cache] pair_0016: 候補 16(合計 action 272、episode 544)
+[cache] pair_0017: 候補 16(合計 action 288、episode 576)
+[cache] pair_0018: 候補 16(合計 action 304、episode 608)
+[cache] pair_0019: 候補 16(合計 action 320、episode 640)
+[cache] pair_0020: 候補 16(合計 action 336、episode 672)
+[cache] pair_0021: 候補 16(合計 action 352、episode 704)
+[cache] pair_0022: 候補 16(合計 action 368、episode 736)
+[cache] pair_0023: 候補 16(合計 action 384、episode 768)
+[cache] pair_0024: 候補 16(合計 action 400、episode 800)
+[cache] pair_0025: 候補 16(合計 action 416、episode 832)
+[cache] pair_0026: 候補 16(合計 action 432、episode 864)
+[cache] pair_0027: 候補 16(合計 action 448、episode 896)
+[cache] pair_0028: 候補 16(合計 action 464、episode 928)
+[cache] pair_0029: 候補 16(合計 action 480、episode 960)
+[cache] pair_0030: 候補 16(合計 action 496、episode 992)
+[cache] pair_0031: 候補 16(合計 action 512、episode 1024)
+[cache] pair_0032: 候補 16(合計 action 528、episode 1056)
+[cache] pair_0033: 候補 16(合計 action 544、episode 1088)
+[cache] pair_0034: 候補 16(合計 action 560、episode 1120)
+[cache] pair_0035: 候補 16(合計 action 576、episode 1152)
+[cache] pair_0036: 候補 16(合計 action 592、episode 1184)
+[cache] pair_0037: 候補 16(合計 action 608、episode 1216)
+[cache] pair_0038: 候補 16(合計 action 624、episode 1248)
+[cache] pair_0039: 候補 16(合計 action 640、episode 1280)
+[cache] pair_0040: 候補 16(合計 action 656、episode 1312)
+[cache] pair_0041: 候補 16(合計 action 672、episode 1344)
+[cache] pair_0042: 候補 16(合計 action 688、episode 1376)
+[cache] pair_0043: 候補 16(合計 action 704、episode 1408)
+[cache] pair_0044: 候補 16(合計 action 720、episode 1440)
+[cache] pair_0045: 候補 16(合計 action 736、episode 1472)
+[cache] pair_0046: 候補 16(合計 action 752、episode 1504)
+[cache] pair_0047: 候補 16(合計 action 768、episode 1536)
+[cache] pair_0048: 候補 16(合計 action 784、episode 1568)
+[cache] pair_0049: 候補 16(合計 action 800、episode 1600)
+[cache] pair_0050: 候補 16(合計 action 816、episode 1632)
+[cache] pair_0051: 候補 16(合計 action 832、episode 1664)
+[cache] pair_0052: 候補 16(合計 action 848、episode 1696)
+[cache] pair_0053: 候補 16(合計 action 864、episode 1728)
+[cache] pair_0054: 候補 16(合計 action 880、episode 1760)
+[cache] pair_0055: 候補 16(合計 action 896、episode 1792)
+[cache] pair_0056: 候補 16(合計 action 912、episode 1824)
+[cache] pair_0057: 候補 16(合計 action 928、episode 1856)
+[cache] pair_0058: 候補 16(合計 action 944、episode 1888)
+[cache] pair_0059: 候補 16(合計 action 960、episode 1920)
+[cache] pair_0060: 候補 16(合計 action 976、episode 1952)
+[cache] pair_0061: 候補 16(合計 action 992、episode 1984)
+[cache] pair_0062: 候補 16(合計 action 1008、episode 2016)
+[cache] pair_0063: 候補 16(合計 action 1024、episode 2048)
+[cache] pair_0064: 候補 16(合計 action 1040、episode 2080)
+[cache] pair_0065: 候補 16(合計 action 1056、episode 2112)
+[cache] pair_0066: 候補 16(合計 action 1072、episode 2144)
+[cache] pair_0067: 候補 16(合計 action 1088、episode 2176)
+[cache] pair_0068: 候補 16(合計 action 1104、episode 2208)
+[cache] pair_0069: 候補 16(合計 action 1120、episode 2240)
+[cache] pair_0070: 候補 16(合計 action 1136、episode 2272)
+[cache] pair_0071: 候補 16(合計 action 1152、episode 2304)
+[cache] pair_0072: 候補 16(合計 action 1168、episode 2336)
+[cache] pair_0073: 候補 16(合計 action 1184、episode 2368)
+[cache] pair_0074: 候補 16(合計 action 1200、episode 2400)
+[cache] pair_0075: 候補 16(合計 action 1216、episode 2432)
+[cache] pair_0076: 候補 16(合計 action 1232、episode 2464)
+[cache] pair_0077: 候補 16(合計 action 1248、episode 2496)
+[cache] pair_0078: 候補 16(合計 action 1264、episode 2528)
+[cache] pair_0079: 候補 16(合計 action 1280、episode 2560)
+[cache] pair_0080: 候補 16(合計 action 1296、episode 2592)
+[cache] pair_0081: 候補 16(合計 action 1312、episode 2624)
+[cache] pair_0082: 候補 16(合計 action 1328、episode 2656)
+[cache] pair_0083: 候補 16(合計 action 1344、episode 2688)
+[cache] pair_0084: 候補 16(合計 action 1360、episode 2720)
+[cache] pair_0085: 候補 16(合計 action 1376、episode 2752)
+[cache] pair_0086: 候補 16(合計 action 1392、episode 2784)
+[cache] pair_0087: 候補 16(合計 action 1408、episode 2816)
+[cache] pair_0088: 候補 16(合計 action 1424、episode 2848)
+[cache] pair_0089: 候補 16(合計 action 1440、episode 2880)
+[cache] pair_0090: 候補 16(合計 action 1456、episode 2912)
+[cache] pair_0091: 候補 16(合計 action 1472、episode 2944)
+[cache] pair_0092: 候補 16(合計 action 1488、episode 2976)
+[cache] pair_0093: 候補 16(合計 action 1504、episode 3008)
+[cache] pair_0094: 候補 16(合計 action 1520、episode 3040)
+[cache] pair_0095: 候補 16(合計 action 1536、episode 3072)
+[cache] pair_0096: 候補 16(合計 action 1552、episode 3104)
+[cache] pair_0097: 候補 16(合計 action 1568、episode 3136)
+[cache] pair_0098: 候補 16(合計 action 1584、episode 3168)
+[cache] pair_0099: 候補 16(合計 action 1600、episode 3200)
+[cache] pair_0100: 候補 16(合計 action 1616、episode 3232)
+[cache] pair_0101: 候補 16(合計 action 1632、episode 3264)
+[cache] pair_0102: 候補 16(合計 action 1648、episode 3296)
+[cache] pair_0103: 候補 16(合計 action 1664、episode 3328)
+[cache] pair_0104: 候補 16(合計 action 1680、episode 3360)
+[cache] pair_0105: 候補 16(合計 action 1696、episode 3392)
+[cache] pair_0106: 候補 16(合計 action 1712、episode 3424)
+[cache] pair_0107: 候補 16(合計 action 1728、episode 3456)
+[cache] pair_0108: 候補 16(合計 action 1744、episode 3488)
+[cache] pair_0109: 候補 16(合計 action 1760、episode 3520)
+[cache] pair_0110: 候補 16(合計 action 1776、episode 3552)
+[cache] pair_0111: 候補 16(合計 action 1792、episode 3584)
+[cache] pair_0112: 候補 16(合計 action 1808、episode 3616)
+[cache] pair_0113: 候補 16(合計 action 1824、episode 3648)
+[cache] pair_0114: 候補 16(合計 action 1840、episode 3680)
+[cache] pair_0115: 候補 16(合計 action 1856、episode 3712)
+[cache] pair_0116: 候補 16(合計 action 1872、episode 3744)
+[cache] pair_0117: 候補 16(合計 action 1888、episode 3776)
+[cache] pair_0118: 候補 16(合計 action 1904、episode 3808)
+[cache] pair_0119: 候補 16(合計 action 1920、episode 3840)
+[cache] pair_0120: 候補 16(合計 action 1936、episode 3872)
+[cache] pair_0121: 候補 16(合計 action 1952、episode 3904)
+[cache] pair_0122: 候補 16(合計 action 1968、episode 3936)
+[cache] pair_0123: 候補 16(合計 action 1984、episode 3968)
+[cache] pair_0124: 候補 16(合計 action 2000、episode 4000)
+[cache] pair_0125: 候補 16(合計 action 2016、episode 4032)
+[cache] pair_0126: 候補 16(合計 action 2032、episode 4064)
+[cache] pair_0127: 候補 16(合計 action 2048、episode 4096)
+[cache] pair_0128: 候補 16(合計 action 2064、episode 4128)
+[cache] pair_0129: 候補 16(合計 action 2080、episode 4160)
+[cache] pair_0130: 候補 16(合計 action 2096、episode 4192)
+[cache] pair_0131: 候補 16(合計 action 2112、episode 4224)
+[cache] pair_0132: 候補 16(合計 action 2128、episode 4256)
+[cache] pair_0133: 候補 16(合計 action 2144、episode 4288)
+[cache] pair_0134: 候補 16(合計 action 2160、episode 4320)
+[cache] pair_0135: 候補 16(合計 action 2176、episode 4352)
+[cache] pair_0136: 候補 16(合計 action 2192、episode 4384)== 2026-12-15 13:22:57 UTC  data Episodes/_reallab_v1  out Docs/encoder_fix/results_reallab_v1_339
+0 pairs excluded: []
+[cache] C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1: ペア 339
+[cache] pair_0000: 候補 16(合計 action 16、episode 32)
+[cache] pair_0001: 候補 16(合計 action 32、episode 64)
+[cache] pair_0002: 候補 16(合計 action 48、episode 96)
+[cache] pair_0003: 候補 16(合計 action 64、episode 128)
+[cache] pair_0004: 候補 16(合計 action 80、episode 160)
+[cache] pair_0005: 候補 16(合計 action 96、episode 192)
+[cache] pair_0006: 候補 16(合計 action 112、episode 224)
+[cache] pair_0007: 候補 16(合計 action 128、episode 256)
+[cache] pair_0008: 候補 16(合計 action 144、episode 288)
+[cache] pair_0009: 候補 16(合計 action 160、episode 320)
+[cache] pair_0010: 候補 16(合計 action 176、episode 352)
+[cache] pair_0011: 候補 16(合計 action 192、episode 384)
+[cache] pair_0012: 候補 16(合計 action 208、episode 416)
+[cache] pair_0013: 候補 16(合計 action 224、episode 448)
+[cache] pair_0014: 候補 16(合計 action 240、episode 480)
+[cache] pair_0015: 候補 16(合計 action 256、episode 512)
+[cache] pair_0016: 候補 16(合計 action 272、episode 544)
+[cache] pair_0017: 候補 16(合計 action 288、episode 576)
+[cache] pair_0018: 候補 16(合計 action 304、episode 608)
+[cache] pair_0019: 候補 16(合計 action 320、episode 640)
+[cache] pair_0020: 候補 16(合計 action 336、episode 672)
+[cache] pair_0021: 候補 16(合計 action 352、episode 704)
+[cache] pair_0022: 候補 16(合計 action 368、episode 736)
+[cache] pair_0023: 候補 16(合計 action 384、episode 768)
+[cache] pair_0024: 候補 16(合計 action 400、episode 800)
+[cache] pair_0025: 候補 16(合計 action 416、episode 832)
+[cache] pair_0026: 候補 16(合計 action 432、episode 864)
+[cache] pair_0027: 候補 16(合計 action 448、episode 896)
+[cache] pair_0028: 候補 16(合計 action 464、episode 928)
+[cache] pair_0029: 候補 16(合計 action 480、episode 960)
+[cache] pair_0030: 候補 16(合計 action 496、episode 992)
+[cache] pair_0031: 候補 16(合計 action 512、episode 1024)
+[cache] pair_0032: 候補 16(合計 action 528、episode 1056)
+[cache] pair_0033: 候補 16(合計 action 544、episode 1088)
+[cache] pair_0034: 候補 16(合計 action 560、episode 1120)
+[cache] pair_0035: 候補 16(合計 action 576、episode 1152)
+[cache] pair_0036: 候補 16(合計 action 592、episode 1184)
+[cache] pair_0037: 候補 16(合計 action 608、episode 1216)
+[cache] pair_0038: 候補 16(合計 action 624、episode 1248)
+[cache] pair_0039: 候補 16(合計 action 640、episode 1280)
+[cache] pair_0040: 候補 16(合計 action 656、episode 1312)
+[cache] pair_0041: 候補 16(合計 action 672、episode 1344)
+[cache] pair_0042: 候補 16(合計 action 688、episode 1376)
+[cache] pair_0043: 候補 16(合計 action 704、episode 1408)
+[cache] pair_0044: 候補 16(合計 action 720、episode 1440)
+[cache] pair_0045: 候補 16(合計 action 736、episode 1472)
+[cache] pair_0046: 候補 16(合計 action 752、episode 1504)
+[cache] pair_0047: 候補 16(合計 action 768、episode 1536)
+[cache] pair_0048: 候補 16(合計 action 784、episode 1568)
+[cache] pair_0049: 候補 16(合計 action 800、episode 1600)
+[cache] pair_0050: 候補 16(合計 action 816、episode 1632)
+[cache] pair_0051: 候補 16(合計 action 832、episode 1664)
+[cache] pair_0052: 候補 16(合計 action 848、episode 1696)
+[cache] pair_0053: 候補 16(合計 action 864、episode 1728)
+[cache] pair_0054: 候補 16(合計 action 880、episode 1760)
+[cache] pair_0055: 候補 16(合計 action 896、episode 1792)
+[cache] pair_0056: 候補 16(合計 action 912、episode 1824)
+[cache] pair_0057: 候補 16(合計 action 928、episode 1856)
+[cache] pair_0058: 候補 16(合計 action 944、episode 1888)
+[cache] pair_0059: 候補 16(合計 action 960、episode 1920)
+[cache] pair_0060: 候補 16(合計 action 976、episode 1952)
+[cache] pair_0061: 候補 16(合計 action 992、episode 1984)
+[cache] pair_0062: 候補 16(合計 action 1008、episode 2016)
+[cache] pair_0063: 候補 16(合計 action 1024、episode 2048)
+[cache] pair_0064: 候補 16(合計 action 1040、episode 2080)
+[cache] pair_0065: 候補 16(合計 action 1056、episode 2112)
+[cache] pair_0066: 候補 16(合計 action 1072、episode 2144)
+[cache] pair_0067: 候補 16(合計 action 1088、episode 2176)
+[cache] pair_0068: 候補 16(合計 action 1104、episode 2208)
+[cache] pair_0069: 候補 16(合計 action 1120、episode 2240)
+[cache] pair_0070: 候補 16(合計 action 1136、episode 2272)
+[cache] pair_0071: 候補 16(合計 action 1152、episode 2304)
+[cache] pair_0072: 候補 16(合計 action 1168、episode 2336)
+[cache] pair_0073: 候補 16(合計 action 1184、episode 2368)
+[cache] pair_0074: 候補 16(合計 action 1200、episode 2400)
+[cache] pair_0075: 候補 16(合計 action 1216、episode 2432)
+[cache] pair_0076: 候補 16(合計 action 1232、episode 2464)
+[cache] pair_0077: 候補 16(合計 action 1248、episode 2496)
+[cache] pair_0078: 候補 16(合計 action 1264、episode 2528)
+[cache] pair_0079: 候補 16(合計 action 1280、episode 2560)
+[cache] pair_0080: 候補 16(合計 action 1296、episode 2592)
+[cache] pair_0081: 候補 16(合計 action 1312、episode 2624)
+[cache] pair_0082: 候補 16(合計 action 1328、episode 2656)
+[cache] pair_0083: 候補 16(合計 action 1344、episode 2688)
+[cache] pair_0084: 候補 16(合計 action 1360、episode 2720)
+[cache] pair_0085: 候補 16(合計 action 1376、episode 2752)
+[cache] pair_0086: 候補 16(合計 action 1392、episode 2784)
+[cache] pair_0087: 候補 16(合計 action 1408、episode 2816)
+[cache] pair_0088: 候補 16(合計 action 1424、episode 2848)
+[cache] pair_0089: 候補 16(合計 action 1440、episode 2880)
+[cache] pair_0090: 候補 16(合計 action 1456、episode 2912)
+[cache] pair_0091: 候補 16(合計 action 1472、episode 2944)
+[cache] pair_0092: 候補 16(合計 action 1488、episode 2976)
+[cache] pair_0093: 候補 16(合計 action 1504、episode 3008)
+[cache] pair_0094: 候補 16(合計 action 1520、episode 3040)
+[cache] pair_0095: 候補 16(合計 action 1536、episode 3072)
+[cache] pair_0096: 候補 16(合計 action 1552、episode 3104)
+[cache] pair_0097: 候補 16(合計 action 1568、episode 3136)
+[cache] pair_0098: 候補 16(合計 action 1584、episode 3168)
+[cache] pair_0099: 候補 16(合計 action 1600、episode 3200)
+[cache] pair_0100: 候補 16(合計 action 1616、episode 3232)
+[cache] pair_0101: 候補 16(合計 action 1632、episode 3264)
+[cache] pair_0102: 候補 16(合計 action 1648、episode 3296)
+[cache] pair_0103: 候補 16(合計 action 1664、episode 3328)
+[cache] pair_0104: 候補 16(合計 action 1680、episode 3360)
+[cache] pair_0105: 候補 16(合計 action 1696、episode 3392)
+[cache] pair_0106: 候補 16(合計 action 1712、episode 3424)
+[cache] pair_0107: 候補 16(合計 action 1728、episode 3456)
+[cache] pair_0108: 候補 16(合計 action 1744、episode 3488)
+[cache] pair_0109: 候補 16(合計 action 1760、episode 3520)
+[cache] pair_0110: 候補 16(合計 action 1776、episode 3552)
+[cache] pair_0111: 候補 16(合計 action 1792、episode 3584)
+[cache] pair_0112: 候補 16(合計 action 1808、episode 3616)
+[cache] pair_0113: 候補 16(合計 action 1824、episode 3648)
+[cache] pair_0114: 候補 16(合計 action 1840、episode 3680)
+[cache] pair_0115: 候補 16(合計 action 1856、episode 3712)
+[cache] pair_0116: 候補 16(合計 action 1872、episode 3744)
+[cache] pair_0117: 候補 16(合計 action 1888、episode 3776)
+[cache] pair_0118: 候補 16(合計 action 1904、episode 3808)
+[cache] pair_0119: 候補 16(合計 action 1920、episode 3840)
+[cache] pair_0120: 候補 16(合計 action 1936、episode 3872)
+[cache] pair_0121: 候補 16(合計 action 1952、episode 3904)
+[cache] pair_0122: 候補 16(合計 action 1968、episode 3936)
+[cache] pair_0123: 候補 16(合計 action 1984、episode 3968)
+[cache] pair_0124: 候補 16(合計 action 2000、episode 4000)
+[cache] pair_0125: 候補 16(合計 action 2016、episode 4032)
+[cache] pair_0126: 候補 16(合計 action 2032、episode 4064)
+[cache] pair_0127: 候補 16(合計 action 2048、episode 4096)
+[cache] pair_0128: 候補 16(合計 action 2064、episode 4128)
+[cache] pair_0129: 候補 16(合計 action 2080、episode 4160)
+[cache] pair_0130: 候補 16(合計 action 2096、episode 4192)
+[cache] pair_0131: 候補 16(合計 action 2112、episode 4224)
+[cache] pair_0132: 候補 16(合計 action 2128、episode 4256)
+[cache] pair_0133: 候補 16(合計 action 2144、episode 4288)
+[cache] pair_0134: 候補 16(合計 action 2160、episode 4320)
+[cache] pair_0135: 候補 16(合計 action 2176、episode 4352)
+[cache] pair_0136: 候補 16(合計 action 2192、episode 4384)
+[cache] pair_0137: 候補 16(合計 action 2208、episode 4416)
+[cache] pair_0138: 候補 16(合計 action 2224、episode 4448)
+[cache] pair_0139: 候補 16(合計 action 2240、episode 4480)
+[cache] pair_0140: 候補 16(合計 action 2256、episode 4512)
+[cache] pair_0141: 候補 16(合計 action 2272、episode 4544)
+[cache] pair_0142: 候補 16(合計 action 2288、episode 4576)
+[cache] pair_0143: 候補 16(合計 action 2304、episode 4608)
+[cache] pair_0144: 候補 16(合計 action 2320、episode 4640)
+[cache] pair_0145: 候補 16(合計 action 2336、episode 4672)
+[cache] pair_0146: 候補 16(合計 action 2352、episode 4704)
+[cache] pair_0147: 候補 16(合計 action 2368、episode 4736)
+[cache] pair_0148: 候補 16(合計 action 2384、episode 4768)
+[cache] pair_0149: 候補 16(合計 action 2400、episode 4800)
+[cache] pair_0150: 候補 16(合計 action 2416、episode 4832)
+[cache] pair_0151: 候補 16(合計 action 2432、episode 4864)
+[cache] pair_0152: 候補 16(合計 action 2448、episode 4896)
+[cache] pair_0153: 候補 16(合計 action 2464、episode 4928)
+[cache] pair_0154: 候補 16(合計 action 2480、episode 4960)
+[cache] pair_0155: 候補 16(合計 action 2496、episode 4992)
+[cache] pair_0156: 候補 16(合計 action 2512、episode 5024)
+[cache] pair_0157: 候補 16(合計 action 2528、episode 5056)
+[cache] pair_0158: 候補 16(合計 action 2544、episode 5088)
+[cache] pair_0159: 候補 16(合計 action 2560、episode 5120)
+[cache] pair_0160: 候補 16(合計 action 2576、episode 5152)
+[cache] pair_0161: 候補 16(合計 action 2592、episode 5184)
+[cache] pair_0162: 候補 16(合計 action 2608、episode 5216)
+[cache] pair_0163: 候補 16(合計 action 2624、episode 5248)
+[cache] pair_0164: 候補 16(合計 action 2640、episode 5280)
+[cache] pair_0165: 候補 16(合計 action 2656、episode 5312)
+[cache] pair_0166: 候補 16(合計 action 2672、episode 5344)
+[cache] pair_0167: 候補 16(合計 action 2688、episode 5376)
+[cache] pair_0168: 候補 16(合計 action 2704、episode 5408)
+[cache] pair_0169: 候補 16(合計 action 2720、episode 5440)
+[cache] pair_0170: 候補 16(合計 action 2736、episode 5472)
+[cache] pair_0171: 候補 16(合計 action 2752、episode 5504)
+[cache] pair_0172: 候補 16(合計 action 2768、episode 5536)
+[cache] pair_0173: 候補 16(合計 action 2784、episode 5568)
+[cache] pair_0174: 候補 16(合計 action 2800、episode 5600)
+[cache] pair_0175: 候補 16(合計 action 2816、episode 5632)
+[cache] pair_0176: 候補 16(合計 action 2832、episode 5664)
+[cache] pair_0177: 候補 16(合計 action 2848、episode 5696)
+[cache] pair_0178: 候補 16(合計 action 2864、episode 5728)
+[cache] pair_0179: 候補 16(合計 action 2880、episode 5760)
+[cache] pair_0180: 候補 16(合計 action 2896、episode 5792)
+[cache] pair_0181: 候補 16(合計 action 2912、episode 5824)
+[cache] pair_0182: 候補 16(合計 action 2928、episode 5856)
+[cache] pair_0183: 候補 16(合計 action 2944、episode 5888)
+[cache] pair_0184: 候補 16(合計 action 2960、episode 5920)
+[cache] pair_0185: 候補 16(合計 action 2976、episode 5952)
+[cache] pair_0186: 候補 16(合計 action 2992、episode 5984)
+[cache] pair_0187: 候補 16(合計 action 3008、episode 6016)
+[cache] pair_0188: 候補 16(合計 action 3024、episode 6048)
+[cache] pair_0189: 候補 16(合計 action 3040、episode 6080)
+[cache] pair_0190: 候補 16(合計 action 3056、episode 6112)
+[cache] pair_0191: 候補 16(合計 action 3072、episode 6144)
+[cache] pair_0192: 候補 16(合計 action 3088、episode 6176)
+[cache] pair_0193: 候補 16(合計 action 3104、episode 6208)
+[cache] pair_0194: 候補 16(合計 action 3120、episode 6240)
+[cache] pair_0195: 候補 16(合計 action 3136、episode 6272)
+[cache] pair_0196: 候補 16(合計 action 3152、episode 6304)
+[cache] pair_0197: 候補 16(合計 action 3168、episode 6336)
+[cache] pair_0198: 候補 16(合計 action 3184、episode 6368)
+[cache] pair_0199: 候補 16(合計 action 3200、episode 6400)
+[cache] pair_0200: 候補 16(合計 action 3216、episode 6432)
+[cache] pair_0201: 候補 16(合計 action 3232、episode 6464)
+[cache] pair_0202: 候補 16(合計 action 3248、episode 6496)
+[cache] pair_0203: 候補 16(合計 action 3264、episode 6528)
+[cache] pair_0204: 候補 16(合計 action 3280、episode 6560)
+[cache] pair_0205: 候補 16(合計 action 3296、episode 6592)
+[cache] pair_0206: 候補 16(合計 action 3312、episode 6624)
+[cache] pair_0207: 候補 16(合計 action 3328、episode 6656)
+[cache] pair_0208: 候補 16(合計 action 3344、episode 6688)
+[cache] pair_0209: 候補 16(合計 action 3360、episode 6720)
+[cache] pair_0210: 候補 16(合計 action 3376、episode 6752)
+[cache] pair_0211: 候補 16(合計 action 3392、episode 6784)
+[cache] pair_0212: 候補 16(合計 action 3408、episode 6816)
+[cache] pair_0213: 候補 16(合計 action 3424、episode 6848)
+[cache] pair_0214: 候補 16(合計 action 3440、episode 6880)
+[cache] pair_0215: 候補 16(合計 action 3456、episode 6912)
+[cache] pair_0216: 候補 16(合計 action 3472、episode 6944)
+[cache] pair_0217: 候補 16(合計 action 3488、episode 6976)
+[cache] pair_0218: 候補 16(合計 action 3504、episode 7008)
+[cache] pair_0219: 候補 16(合計 action 3520、episode 7040)
+[cache] pair_0220: 候補 16(合計 action 3536、episode 7072)
+[cache] pair_0221: 候補 16(合計 action 3552、episode 7104)
+[cache] pair_0222: 候補 16(合計 action 3568、episode 7136)
+[cache] pair_0223: 候補 16(合計 action 3584、episode 7168)
+[cache] pair_0224: 候補 16(合計 action 3600、episode 7200)
+[cache] pair_0225: 候補 16(合計 action 3616、episode 7232)
+[cache] pair_0226: 候補 16(合計 action 3632、episode 7264)
+[cache] pair_0227: 候補 16(合計 action 3648、episode 7296)
+[cache] pair_0228: 候補 16(合計 action 3664、episode 7328)
+[cache] pair_0229: 候補 16(合計 action 3680、episode 7360)
+[cache] pair_0230: 候補 16(合計 action 3696、episode 7392)
+[cache] pair_0231: 候補 16(合計 action 3712、episode 7424)
+[cache] pair_0232: 候補 16(合計 action 3728、episode 7456)
+[cache] pair_0233: 候補 16(合計 action 3744、episode 7488)
+[cache] pair_0234: 候補 16(合計 action 3760、episode 7520)
+[cache] pair_0235: 候補 16(合計 action 3776、episode 7552)
+[cache] pair_0236: 候補 16(合計 action 3792、episode 7584)
+[cache] pair_0237: 候補 16(合計 action 3808、episode 7616)
+[cache] pair_0238: 候補 16(合計 action 3824、episode 7648)
+[cache] pair_0239: 候補 16(合計 action 3840、episode 7680)
+[cache] pair_0240: 候補 16(合計 action 3856、episode 7712)
+[cache] pair_0241: 候補 16(合計 action 3872、episode 7744)
+[cache] pair_0242: 候補 16(合計 action 3888、episode 7776)
+[cache] pair_0243: 候補 16(合計 action 3904、episode 7808)
+[cache] pair_0244: 候補 16(合計 action 3920、episode 7840)
+[cache] pair_0245: 候補 16(合計 action 3936、episode 7872)
+[cache] pair_0246: 候補 16(合計 action 3952、episode 7904)
+[cache] pair_0247: 候補 16(合計 action 3968、episode 7936)
+[cache] pair_0248: 候補 16(合計 action 3984、episode 7968)
+[cache] pair_0249: 候補 16(合計 action 4000、episode 8000)
+[cache] pair_0250: 候補 16(合計 action 4016、episode 8032)
+[cache] pair_0251: 候補 16(合計 action 4032、episode 8064)
+[cache] pair_0252: 候補 16(合計 action 4048、episode 8096)
+[cache] pair_0253: 候補 16(合計 action 4064、episode 8128)
+[cache] pair_0254: 候補 16(合計 action 4080、episode 8160)
+[cache] pair_0255: 候補 16(合計 action 4096、episode 8192)
+[cache] pair_0256: 候補 16(合計 action 4112、episode 8224)
+[cache] pair_0257: 候補 16(合計 action 4128、episode 8256)
+[cache] pair_0258: 候補 16(合計 action 4144、episode 8288)
+[cache] pair_0259: 候補 16(合計 action 4160、episode 8320)
+[cache] pair_0260: 候補 16(合計 action 4176、episode 8352)
+[cache] pair_0261: 候補 16(合計 action 4192、episode 8384)
+[cache] pair_0262: 候補 16(合計 action 4208、episode 8416)
+[cache] pair_0263: 候補 16(合計 action 4224、episode 8448)
+[cache] pair_0264: 候補 16(合計 action 4240、episode 8480)
+[cache] pair_0265: 候補 16(合計 action 4256、episode 8512)
+[cache] pair_0266: 候補 16(合計 action 4272、episode 8544)
+[cache] pair_0267: 候補 16(合計 action 4288、episode 8576)
+[cache] pair_0268: 候補 16(合計 action 4304、episode 8608)
+[cache] pair_0269: 候補 16(合計 action 4320、episode 8640)
+[cache] pair_0270: 候補 16(合計 action 4336、episode 8672)
+[cache] pair_0271: 候補 16(合計 action 4352、episode 8704)
+[cache] pair_0272: 候補 16(合計 action 4368、episode 8736)
+[cache] pair_0273: 候補 16(合計 action 4384、episode 8768)
+[cache] pair_0274: 候補 16(合計 action 4400、episode 8800)
+[cache] pair_0275: 候補 16(合計 action 4416、episode 8832)
+[cache] pair_0276: 候補 16(合計 action 4432、episode 8864)
+[cache] pair_0277: 候補 16(合計 action 4448、episode 8896)
+[cache] pair_0278: 候補 16(合計 action 4464、episode 8928)
+[cache] pair_0279: 候補 16(合計 action 4480、episode 8960)
+[cache] pair_0280: 候補 16(合計 action 4496、episode 8992)
+[cache] pair_0281: 候補 16(合計 action 4512、episode 9024)
+[cache] pair_0282: 候補 16(合計 action 4528、episode 9056)
+[cache] pair_0283: 候補 16(合計 action 4544、episode 9088)
+[cache] pair_0284: 候補 16(合計 action 4560、episode 9120)
+[cache] pair_0285: 候補 16(合計 action 4576、episode 9152)
+[cache] pair_0286: 候補 16(合計 action 4592、episode 9184)
+[cache] pair_0287: 候補 16(合計 action 4608、episode 9216)
+[cache] pair_0288: 候補 16(合計 action 4624、episode 9248)
+[cache] pair_0289: 候補 16(合計 action 4640、episode 9280)
+[cache] pair_0290: 候補 16(合計 action 4656、episode 9312)
+[cache] pair_0291: 候補 16(合計 action 4672、episode 9344)
+[cache] pair_0292: 候補 16(合計 action 4688、episode 9376)
+[cache] pair_0293: 候補 16(合計 action 4704、episode 9408)
+[cache] pair_0294: 候補 16(合計 action 4720、episode 9440)
+[cache] pair_0295: 候補 16(合計 action 4736、episode 9472)
+[cache] pair_0296: 候補 16(合計 action 4752、episode 9504)
+[cache] pair_0297: 候補 16(合計 action 4768、episode 9536)
+[cache] pair_0298: 候補 16(合計 action 4784、episode 9568)
+[cache] pair_0299: 候補 16(合計 action 4800、episode 9600)
+[cache] pair_0300: 候補 16(合計 action 4816、episode 9632)
+[cache] pair_0301: 候補 16(合計 action 4832、episode 9664)
+[cache] pair_0302: 候補 16(合計 action 4848、episode 9696)
+[cache] pair_0303: 候補 16(合計 action 4864、episode 9728)
+[cache] pair_0304: 候補 16(合計 action 4880、episode 9760)
+[cache] pair_0305: 候補 16(合計 action 4896、episode 9792)
+[cache] pair_0306: 候補 16(合計 action 4912、episode 9824)
+[cache] pair_0307: 候補 16(合計 action 4928、episode 9856)
+[cache] pair_0308: 候補 16(合計 action 4944、episode 9888)
+[cache] pair_0309: 候補 16(合計 action 4960、episode 9920)
+[cache] pair_0310: 候補 16(合計 action 4976、episode 9952)
+[cache] pair_0311: 候補 16(合計 action 4992、episode 9984)
+[cache] pair_0312: 候補 16(合計 action 5008、episode 10016)
+[cache] pair_0313: 候補 16(合計 action 5024、episode 10048)
+[cache] pair_0314: 候補 16(合計 action 5040、episode 10080)
+[cache] pair_0315: 候補 16(合計 action 5056、episode 10112)
+[cache] pair_0316: 候補 16(合計 action 5072、episode 10144)
+[cache] pair_0317: 候補 16(合計 action 5088、episode 10176)
+[cache] pair_0318: 候補 16(合計 action 5104、episode 10208)
+[cache] pair_0319: 候補 16(合計 action 5120、episode 10240)
+[cache] pair_0320: 候補 16(合計 action 5136、episode 10272)
+[cache] pair_0321: 候補 16(合計 action 5152、episode 10304)
+[cache] pair_0322: 候補 16(合計 action 5168、episode 10336)
+[cache] pair_0323: 候補 16(合計 action 5184、episode 10368)
+[cache] pair_0324: 候補 16(合計 action 5200、episode 10400)
+[cache] pair_0325: 候補 16(合計 action 5216、episode 10432)
+[cache] pair_0326: 候補 16(合計 action 5232、episode 10464)
+[cache] pair_0327: 候補 16(合計 action 5248、episode 10496)
+[cache] pair_0328: 候補 16(合計 action 5264、episode 10528)
+[cache] pair_0329: 候補 16(合計 action 5280、episode 10560)
+[cache] pair_0330: 候補 16(合計 action 5296、episode 10592)
+[cache] pair_0331: 候補 16(合計 action 5312、episode 10624)
+[cache] pair_0332: 候補 16(合計 action 5328、episode 10656)
+[cache] pair_0333: 候補 16(合計 action 5344、episode 10688)
+[cache] pair_0334: 候補 16(合計 action 5360、episode 10720)
+[cache] pair_0335: 候補 16(合計 action 5376、episode 10752)
+[cache] pair_0336: 候補 16(合計 action 5392、episode 10784)
+[cache] pair_0337: 候補 16(合計 action 5408、episode 10816)
+[cache] pair_0338: 候補 16(合計 action 5424、episode 10848)
+[cache] matched pair の EEF action を共有(wrist_down 側)。共有前の最大の差: {'eef_num': 0.003058135509490967, 'eef_mask_px': 58, 'eef_depth_mm': 1226}
+[cache] 書いた: C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1\_cache\wm_128x25.h5  (1161.4 MB)  scenes 678, actions 5424, episodes 10848
+[cache] 2077 s
+===== P15 sweep main_ss5 2026-12-15 22:57:52  device cuda  torch 2.5.1+cu121  runs 20
+cache C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1\_cache\wm_128x25.h5  pairs train 237 / val 51 / test 51  excluded 0
+--- [1/20] eef_img__base__raster__lr0.0003__s0__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] epoch   1  train 1.6449  val 1.3556
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] epoch  10  train 0.9545  val 1.0017
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] epoch 18: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] early stopping: best epoch 10（val 1.0017）
+C:\UnityProjects\PerceptionTestHDRP\Learning\wm_encoder_study.py:395: RuntimeWarning: overflow encountered in exp
+  p = np.clip(1 / (1 + np.exp(-(GOAL_RADIUS - d) / tau)), 1e-6, 1 - 1e-6)
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] done 497s params 1,872,139  TRAIN A pos 13.4 goal 0.728 | B pos 13.3 goal 0.730 coll 0.790 | val 1.0017
+--- [2/20] full_img__base__raster__lr0.0003__s0__es40__ss__main
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] epoch   1  train 1.6517  val 1.2697
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] epoch  10  train 0.8339  val 0.9058
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] epoch 19: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] early stopping: best epoch 11（val 0.8498）
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] done 611s params 1,872,139  TRAIN A pos 13.1 goal 0.740 | B pos 13.1 goal 0.748 coll 0.929 | val 0.8498
+--- [3/20] eef_num__base__raster__lr0.001__s0__es40__ss__main
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch   1  train 1.4822  val 1.1927
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  10  train 0.8472  val 0.8852
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  20  train 0.6735  val 0.7440
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  30  train 0.5150  val 0.6608
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch 37: 8 epoch 改善なしで打ち切り
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] early stopping: best epoch 29（val 0.6529）
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] done 672s params 1,698,826  TRAIN A pos 8.5 goal 0.971 | B pos 8.3 goal 0.973 coll 0.868 | val 0.6529
+--- [4/20] full_num__base__raster__lr0.001__s0__es40__ss__main
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch   1  train 1.3772  val 1.0406
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch  10  train 0.6626  val 0.7451
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch  20  train 0.4406  val 0.6466
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch 21: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] early stopping: best epoch 13（val 0.6266）
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] done 439s params 1,718,666  TRAIN A pos 11.6 goal 0.890 | B pos 11.9 goal 0.893 coll 0.958 | val 0.6266
+--- [5/20] eef_img__base__raster__lr0.0003__s1__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch   1  train 1.6345  val 1.3719
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  10  train 0.9644  val 1.0104
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  20  train 0.6222  val 1.2767
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch 23: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] early stopping: best epoch 15（val 0.9886）
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] done 779s params 1,872,139  TRAIN A pos 10.5 goal 0.840 | B pos 10.3 goal 0.841 coll 0.809 | val 0.9886
+--- [6/20] full_img__base__raster__lr0.0003__s1__es40__ss__main
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch   1  train 1.6317  val 1.3245
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  10  train 0.7900  val 0.8672
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  20  train 0.4776  val 0.9774
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch 24: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] early stopping: best epoch 16（val 0.8404）
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] done 588s params 1,872,139  TRAIN A pos 12.5 goal 0.899 | B pos 12.8 goal 0.897 coll 0.946 | val 0.8404
+--- [7/20] eef_num__base__raster__lr0.001__s1__es40__ss__main
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch   1  train 1.4887  val 1.1959
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  10  train 0.8288  val 0.8382
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  20  train 0.6571  val 0.7062
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  30  train 0.5154  val 0.6712
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch 37: 8 epoch 改善なしで打ち切り
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] early stopping: best epoch 29（val 0.6569）
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] done 388s params 1,698,826  TRAIN A pos 8.2 goal 0.972 | B pos 8.2 goal 0.974 coll 0.874 | val 0.6569
+--- [8/20] full_num__base__raster__lr0.001__s1__es40__ss__main
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch   1  train 1.4124  val 1.0904
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch  10  train 0.7013  val 0.6995
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch  20  train 0.4701  val 0.6908
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch 25: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] early stopping: best epoch 17（val 0.6645）
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] done 292s params 1,718,666  TRAIN A pos 13.2 goal 0.931 | B pos 12.9 goal 0.931 coll 0.947 | val 0.6645
+--- [9/20] eef_img__base__raster__lr0.0003__s2__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch   1  train 1.7051  val 1.4072
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  10  train 0.9933  val 1.0427
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  20  train 0.6651  val 1.1106
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch 21: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] early stopping: best epoch 13（val 0.9646）
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] done 456s params 1,872,139  TRAIN A pos 11.6 goal 0.719 | B pos 11.5 goal 0.723 coll 0.792 | val 0.9646
+--- [10/20] full_img__base__raster__lr0.0003__s2__es40__ss__main
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch   1  train 1.7550  val 1.4597
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  10  train 0.8364  val 0.9173
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  20  train 0.5230  val 0.9776
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch 25: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] early stopping: best epoch 17（val 0.8512）
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] done 535s params 1,872,139  TRAIN A pos 14.1 goal 0.889 | B pos 13.9 goal 0.890 coll 0.941 | val 0.8512
+--- [11/20] eef_num__base__raster__lr0.001__s2__es40__ss__main
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch   1  train 1.4927  val 1.2116
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  10  train 0.8561  val 0.9682
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  20  train 0.6741  val 0.7371
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  30  train 0.5373  val 0.6817
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  40  train 0.4660  val 0.6787
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] early stopping: best epoch 33（val 0.6755）
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] done 541s params 1,698,826  TRAIN A pos 7.3 goal 0.977 | B pos 7.2 goal 0.977 coll 0.862 | val 0.6755
+--- [12/20] full_num__base__raster__lr0.001__s2__es40__ss__main
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch   1  train 1.4002  val 1.0232
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch  10  train 0.6976  val 1.0264
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch  20  train 0.4595  val 0.6622
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch  30  train 0.2631  val 0.6500
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch 32: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] early stopping: best epoch 24（val 0.6016）
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] done 411s params 1,718,666  TRAIN A pos 9.2 goal 0.971 | B pos 9.3 goal 0.973 coll 0.981 | val 0.6016
+--- [13/20] eef_img__base__raster__lr0.0003__s3__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] epoch   1  train 1.6344  val 1.3696
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] epoch  10  train 0.9536  val 1.1293
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] epoch 16: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] early stopping: best epoch 8（val 1.0583）
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] done 379s params 1,872,139  TRAIN A pos 11.9 goal 0.662 | B pos 11.8 goal 0.665 coll 0.773 | val 1.0583
+--- [14/20] full_img__base__raster__lr0.0003__s3__es40__ss__main
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] epoch   1  train 1.7070  val 1.4000
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] epoch  10  train 0.8327  val 0.9849
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] epoch 14: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] early stopping: best epoch 6（val 0.9327）
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] done 351s params 1,872,139  TRAIN A pos 15.4 goal 0.597 | B pos 15.4 goal 0.601 coll 0.882 | val 0.9327
+--- [15/20] eef_num__base__raster__lr0.001__s3__es40__ss__main
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch   1  train 1.4734  val 1.1756
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  10  train 0.8621  val 0.8651
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  20  train 0.6697  val 0.7708
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  30  train 0.5202  val 0.6725
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch 37: 8 epoch 改善なしで打ち切り
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] early stopping: best epoch 29（val 0.6581）
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] done 418s params 1,698,826  TRAIN A pos 7.9 goal 0.971 | B pos 7.8 goal 0.973 coll 0.872 | val 0.6581
+--- [16/20] full_num__base__raster__lr0.001__s3__es40__ss__main
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch   1  train 1.4002  val 1.0477
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch  10  train 0.7002  val 0.7659
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch  20  train 0.4524  val 0.6931
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch  30  train 0.2641  val 0.7484
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch 30: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] early stopping: best epoch 22（val 0.6662）
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] done 399s params 1,718,666  TRAIN A pos 9.4 goal 0.944 | B pos 9.9 goal 0.944 coll 0.978 | val 0.6662
+--- [17/20] eef_img__base__raster__lr0.0003__s4__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch   1  train 1.6871  val 1.4631
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  10  train 0.9839  val 0.9971
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  20  train 0.6284  val 1.0939
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch 21: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] early stopping: best epoch 13（val 0.9695）
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] done 557s params 1,872,139  TRAIN A pos 12.4 goal 0.757 | B pos 12.4 goal 0.758 coll 0.807 | val 0.9695
+--- [18/20] full_img__base__raster__lr0.0003__s4__es40__ss__main
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch   1  train 1.7106  val 1.3884
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  10  train 0.8213  val 0.8918
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  20  train 0.4751  val 1.0117
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch 20: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] early stopping: best epoch 12（val 0.8535）
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] done 531s params 1,872,139  TRAIN A pos 12.6 goal 0.783 | B pos 12.5 goal 0.790 coll 0.937 | val 0.8535
+--- [19/20] eef_num__base__raster__lr0.001__s4__es40__ss__main
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch   1  train 1.5007  val 1.2454
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  10  train 0.8613  val 0.9073
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  20  train 0.6744  val 0.7311
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  30  train 0.5178  val 0.6626
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch 38: 8 epoch 改善なしで打ち切り
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] early stopping: best epoch 30（val 0.6626）
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] done 477s params 1,698,826  TRAIN A pos 7.9 goal 0.966 | B pos 7.8 goal 0.969 coll 0.872 | val 0.6626
+--- [20/20] full_num__base__raster__lr0.001__s4__es40__ss__main
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch   1  train 1.4116  val 1.1086
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  10  train 0.6987  val 0.7421

@@ -1,0 +1,171 @@
+===== P15 sweep main_ss5 2026-12-15 22:57:52  device cuda  torch 2.5.1+cu121  runs 20
+cache C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1\_cache\wm_128x25.h5  pairs train 237 / val 51 / test 51  excluded 0
+--- [1/20] eef_img__base__raster__lr0.0003__s0__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] epoch   1  train 1.6449  val 1.3556
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] epoch  10  train 0.9545  val 1.0017
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] epoch 18: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] early stopping: best epoch 10（val 1.0017）
+  [eef_img__base__raster__lr0.0003__s0__es40__ss__main] done 497s params 1,872,139  TRAIN A pos 13.4 goal 0.728 | B pos 13.3 goal 0.730 coll 0.790 | val 1.0017
+--- [2/20] full_img__base__raster__lr0.0003__s0__es40__ss__main
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] epoch   1  train 1.6517  val 1.2697
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] epoch  10  train 0.8339  val 0.9058
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] epoch 19: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] early stopping: best epoch 11（val 0.8498）
+  [full_img__base__raster__lr0.0003__s0__es40__ss__main] done 611s params 1,872,139  TRAIN A pos 13.1 goal 0.740 | B pos 13.1 goal 0.748 coll 0.929 | val 0.8498
+--- [3/20] eef_num__base__raster__lr0.001__s0__es40__ss__main
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch   1  train 1.4822  val 1.1927
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  10  train 0.8472  val 0.8852
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  20  train 0.6735  val 0.7440
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch  30  train 0.5150  val 0.6608
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] epoch 37: 8 epoch 改善なしで打ち切り
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] early stopping: best epoch 29（val 0.6529）
+  [eef_num__base__raster__lr0.001__s0__es40__ss__main] done 672s params 1,698,826  TRAIN A pos 8.5 goal 0.971 | B pos 8.3 goal 0.973 coll 0.868 | val 0.6529
+--- [4/20] full_num__base__raster__lr0.001__s0__es40__ss__main
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch   1  train 1.3772  val 1.0406
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch  10  train 0.6626  val 0.7451
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch  20  train 0.4406  val 0.6466
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] epoch 21: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] early stopping: best epoch 13（val 0.6266）
+  [full_num__base__raster__lr0.001__s0__es40__ss__main] done 439s params 1,718,666  TRAIN A pos 11.6 goal 0.890 | B pos 11.9 goal 0.893 coll 0.958 | val 0.6266
+--- [5/20] eef_img__base__raster__lr0.0003__s1__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch   1  train 1.6345  val 1.3719
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  10  train 0.9644  val 1.0104
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  20  train 0.6222  val 1.2767
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] epoch 23: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] early stopping: best epoch 15（val 0.9886）
+  [eef_img__base__raster__lr0.0003__s1__es40__ss__main] done 779s params 1,872,139  TRAIN A pos 10.5 goal 0.840 | B pos 10.3 goal 0.841 coll 0.809 | val 0.9886
+--- [6/20] full_img__base__raster__lr0.0003__s1__es40__ss__main
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch   1  train 1.6317  val 1.3245
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  10  train 0.7900  val 0.8672
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch  20  train 0.4776  val 0.9774
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] epoch 24: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] early stopping: best epoch 16（val 0.8404）
+  [full_img__base__raster__lr0.0003__s1__es40__ss__main] done 588s params 1,872,139  TRAIN A pos 12.5 goal 0.899 | B pos 12.8 goal 0.897 coll 0.946 | val 0.8404
+--- [7/20] eef_num__base__raster__lr0.001__s1__es40__ss__main
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch   1  train 1.4887  val 1.1959
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  10  train 0.8288  val 0.8382
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  20  train 0.6571  val 0.7062
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch  30  train 0.5154  val 0.6712
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] epoch 37: 8 epoch 改善なしで打ち切り
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] early stopping: best epoch 29（val 0.6569）
+  [eef_num__base__raster__lr0.001__s1__es40__ss__main] done 388s params 1,698,826  TRAIN A pos 8.2 goal 0.972 | B pos 8.2 goal 0.974 coll 0.874 | val 0.6569
+--- [8/20] full_num__base__raster__lr0.001__s1__es40__ss__main
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch   1  train 1.4124  val 1.0904
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch  10  train 0.7013  val 0.6995
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch  20  train 0.4701  val 0.6908
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] epoch 25: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] early stopping: best epoch 17（val 0.6645）
+  [full_num__base__raster__lr0.001__s1__es40__ss__main] done 292s params 1,718,666  TRAIN A pos 13.2 goal 0.931 | B pos 12.9 goal 0.931 coll 0.947 | val 0.6645
+--- [9/20] eef_img__base__raster__lr0.0003__s2__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch   1  train 1.7051  val 1.4072
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  10  train 0.9933  val 1.0427
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  20  train 0.6651  val 1.1106
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] epoch 21: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] early stopping: best epoch 13（val 0.9646）
+  [eef_img__base__raster__lr0.0003__s2__es40__ss__main] done 456s params 1,872,139  TRAIN A pos 11.6 goal 0.719 | B pos 11.5 goal 0.723 coll 0.792 | val 0.9646
+--- [10/20] full_img__base__raster__lr0.0003__s2__es40__ss__main
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch   1  train 1.7550  val 1.4597
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  10  train 0.8364  val 0.9173
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch  20  train 0.5230  val 0.9776
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] epoch 25: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] early stopping: best epoch 17（val 0.8512）
+  [full_img__base__raster__lr0.0003__s2__es40__ss__main] done 535s params 1,872,139  TRAIN A pos 14.1 goal 0.889 | B pos 13.9 goal 0.890 coll 0.941 | val 0.8512
+--- [11/20] eef_num__base__raster__lr0.001__s2__es40__ss__main
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch   1  train 1.4927  val 1.2116
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  10  train 0.8561  val 0.9682
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  20  train 0.6741  val 0.7371
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  30  train 0.5373  val 0.6817
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] epoch  40  train 0.4660  val 0.6787
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] early stopping: best epoch 33（val 0.6755）
+  [eef_num__base__raster__lr0.001__s2__es40__ss__main] done 541s params 1,698,826  TRAIN A pos 7.3 goal 0.977 | B pos 7.2 goal 0.977 coll 0.862 | val 0.6755
+--- [12/20] full_num__base__raster__lr0.001__s2__es40__ss__main
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch   1  train 1.4002  val 1.0232
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch  10  train 0.6976  val 1.0264
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch  20  train 0.4595  val 0.6622
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch  30  train 0.2631  val 0.6500
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] epoch 32: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] early stopping: best epoch 24（val 0.6016）
+  [full_num__base__raster__lr0.001__s2__es40__ss__main] done 411s params 1,718,666  TRAIN A pos 9.2 goal 0.971 | B pos 9.3 goal 0.973 coll 0.981 | val 0.6016
+--- [13/20] eef_img__base__raster__lr0.0003__s3__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] epoch   1  train 1.6344  val 1.3696
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] epoch  10  train 0.9536  val 1.1293
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] epoch 16: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] early stopping: best epoch 8（val 1.0583）
+  [eef_img__base__raster__lr0.0003__s3__es40__ss__main] done 379s params 1,872,139  TRAIN A pos 11.9 goal 0.662 | B pos 11.8 goal 0.665 coll 0.773 | val 1.0583
+--- [14/20] full_img__base__raster__lr0.0003__s3__es40__ss__main
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] epoch   1  train 1.7070  val 1.4000
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] epoch  10  train 0.8327  val 0.9849
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] epoch 14: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] early stopping: best epoch 6（val 0.9327）
+  [full_img__base__raster__lr0.0003__s3__es40__ss__main] done 351s params 1,872,139  TRAIN A pos 15.4 goal 0.597 | B pos 15.4 goal 0.601 coll 0.882 | val 0.9327
+--- [15/20] eef_num__base__raster__lr0.001__s3__es40__ss__main
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch   1  train 1.4734  val 1.1756
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  10  train 0.8621  val 0.8651
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  20  train 0.6697  val 0.7708
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch  30  train 0.5202  val 0.6725
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] epoch 37: 8 epoch 改善なしで打ち切り
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] early stopping: best epoch 29（val 0.6581）
+  [eef_num__base__raster__lr0.001__s3__es40__ss__main] done 418s params 1,698,826  TRAIN A pos 7.9 goal 0.971 | B pos 7.8 goal 0.973 coll 0.872 | val 0.6581
+--- [16/20] full_num__base__raster__lr0.001__s3__es40__ss__main
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch   1  train 1.4002  val 1.0477
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch  10  train 0.7002  val 0.7659
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch  20  train 0.4524  val 0.6931
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch  30  train 0.2641  val 0.7484
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] epoch 30: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] early stopping: best epoch 22（val 0.6662）
+  [full_num__base__raster__lr0.001__s3__es40__ss__main] done 399s params 1,718,666  TRAIN A pos 9.4 goal 0.944 | B pos 9.9 goal 0.944 coll 0.978 | val 0.6662
+--- [17/20] eef_img__base__raster__lr0.0003__s4__es40__ss__main
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch   1  train 1.6871  val 1.4631
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  10  train 0.9839  val 0.9971
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  20  train 0.6284  val 1.0939
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] epoch 21: 8 epoch 改善なしで打ち切り
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] early stopping: best epoch 13（val 0.9695）
+  [eef_img__base__raster__lr0.0003__s4__es40__ss__main] done 557s params 1,872,139  TRAIN A pos 12.4 goal 0.757 | B pos 12.4 goal 0.758 coll 0.807 | val 0.9695
+--- [18/20] full_img__base__raster__lr0.0003__s4__es40__ss__main
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch   1  train 1.7106  val 1.3884
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  10  train 0.8213  val 0.8918
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch  20  train 0.4751  val 1.0117
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] epoch 20: 8 epoch 改善なしで打ち切り
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] early stopping: best epoch 12（val 0.8535）
+  [full_img__base__raster__lr0.0003__s4__es40__ss__main] done 531s params 1,872,139  TRAIN A pos 12.6 goal 0.783 | B pos 12.5 goal 0.790 coll 0.937 | val 0.8535
+--- [19/20] eef_num__base__raster__lr0.001__s4__es40__ss__main
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch   1  train 1.5007  val 1.2454
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  10  train 0.8613  val 0.9073
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  20  train 0.6744  val 0.7311
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch  30  train 0.5178  val 0.6626
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] epoch 38: 8 epoch 改善なしで打ち切り
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] early stopping: best epoch 30（val 0.6626）
+  [eef_num__base__raster__lr0.001__s4__es40__ss__main] done 477s params 1,698,826  TRAIN A pos 7.9 goal 0.966 | B pos 7.8 goal 0.969 coll 0.872 | val 0.6626
+--- [20/20] full_num__base__raster__lr0.001__s4__es40__ss__main
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch   1  train 1.4116  val 1.1086
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  10  train 0.6987  val 0.7421
+===== P15 sweep main_ss5 2026-12-16 08:38:13  device cuda  torch 2.5.1+cu121  runs 20
+cache C:\UnityProjects\PerceptionTestHDRP\Episodes\_reallab_v1\_cache\wm_128x25.h5  pairs train 237 / val 51 / test 51  excluded 0
+--- [1/20] eef_img__base__raster__lr0.0003__s0__es40__ss__main
+--- [2/20] full_img__base__raster__lr0.0003__s0__es40__ss__main
+--- [3/20] eef_num__base__raster__lr0.001__s0__es40__ss__main
+--- [4/20] full_num__base__raster__lr0.001__s0__es40__ss__main
+--- [5/20] eef_img__base__raster__lr0.0003__s1__es40__ss__main
+--- [6/20] full_img__base__raster__lr0.0003__s1__es40__ss__main
+--- [7/20] eef_num__base__raster__lr0.001__s1__es40__ss__main
+--- [8/20] full_num__base__raster__lr0.001__s1__es40__ss__main
+--- [9/20] eef_img__base__raster__lr0.0003__s2__es40__ss__main
+--- [10/20] full_img__base__raster__lr0.0003__s2__es40__ss__main
+--- [11/20] eef_num__base__raster__lr0.001__s2__es40__ss__main
+--- [12/20] full_num__base__raster__lr0.001__s2__es40__ss__main
+--- [13/20] eef_img__base__raster__lr0.0003__s3__es40__ss__main
+--- [14/20] full_img__base__raster__lr0.0003__s3__es40__ss__main
+--- [15/20] eef_num__base__raster__lr0.001__s3__es40__ss__main
+--- [16/20] full_num__base__raster__lr0.001__s3__es40__ss__main
+--- [17/20] eef_img__base__raster__lr0.0003__s4__es40__ss__main
+--- [18/20] full_img__base__raster__lr0.0003__s4__es40__ss__main
+--- [19/20] eef_num__base__raster__lr0.001__s4__es40__ss__main
+--- [20/20] full_num__base__raster__lr0.001__s4__es40__ss__main
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch   1  train 1.4155  val 1.1843
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  10  train 0.7174  val 0.7625
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  20  train 0.4798  val 0.6768
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch  30  train 0.2548  val 0.6616
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] epoch 32: 8 epoch 改善なしで打ち切り
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] early stopping: best epoch 24（val 0.6036）
+  [full_num__base__raster__lr0.001__s4__es40__ss__main] done 660s params 1,718,666  TRAIN A pos 9.8 goal 0.980 | B pos 10.0 goal 0.981 coll 0.981 | val 0.6036
+===== P15 sweep main_ss5 finished 2026-12-16 08:49:38
