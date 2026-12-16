@@ -1,6 +1,6 @@
 # 5 Discussion
 
-*Draft, 2026-11-13.*
+*Draft, 2026-11-13; §5.5 added 2026-12-17.*
 
 ## 5.1 The arm matters where the arm decides the outcome
 
@@ -57,8 +57,9 @@ The image model also has higher position error in Task 1.
 
 1. **Late fusion.**
    - The scene and the action image are each compressed to a vector before they are compared, so the pixel-wise overlap of arm and obstacle is lost.
-   - Stacking them as channels of one encoder (early fusion) raises Task-1 H5 balanced accuracy by +0.08 on both validation and the H5 set.
-   - This partly reproduces the benefit Khansari et al. (2020) report for action images.
+   - The architecture comparison (§4.6) isolates this. A deeper encoder (ResNet-18) helps little (+0.04). Fusing the scene and the action as 32 × 32 feature maps (mid fusion), as in Khansari et al. (2020), raises Task-1 H5 balanced accuracy from 0.603 to 0.845 on the H5 evaluation set, close to the training-free depth rule (0.895). Early fusion without the goal map gives +0.12, so the earlier early-fusion gain did not come from the goal map.
+   - Under the same mid fusion, the image model outperforms the numeric model (0.845 vs. 0.775), whose vector, tiled over the map, carries no information about *where* the arm passes. This mirrors Khansari et al.'s comparison of action images with a tiled action vector.
+   - These results conflict in direction with the pre-registered H3 judgment (images did not beat numbers). We keep H3 as tested and read the architecture comparison as showing that the main result is specific to late fusion: with late fusion, numeric joint information is easier to use; with mid fusion, the spatial alignment of action images becomes an advantage. [CHECK: decide with the supervisor whether this belongs here or in a separate subsection.]
 2. **Branch bias.**
    - Both full-body models, and the image model in particular, favour the branch that collides more often in training.
    - In Task 2, the image model ranks the two candidates correctly (AUROC 0.86) but with an offset. Re-centring the threshold on validation raises balanced accuracy from 0.62 to 0.79.
@@ -68,7 +69,7 @@ The image model also has higher position error in Task 1.
 **Interpretation.**
 
 - Numeric joint information is the more reliable input for a small model trained from scratch with a fixed camera and a single robot.
-- Image actions may become competitive with early fusion and debiasing.
+- Image actions become competitive, and in our exploratory comparison better, when they are fused with the scene as feature maps rather than as vectors.
 - Large pretrained video models that output pixels and transfer across robots (Wang et al. 2025; Kim et al. 2026; Alzayer et al. 2026) operate under different conditions, so our result does not contradict theirs.
 
 ## 5.4 Better prediction does not imply better decisions
@@ -80,11 +81,25 @@ The image model also has higher position error in Task 1.
 
 **What would test the decision benefit.** A decision-level comparison would need tasks in which the arm configuration often decides between otherwise good candidates, for example Task 3 with a goal for the box.
 
-## 5.5 Limitations
+## 5.5 What the real robot adds
+
+The real-robot check (§3.10, §4.7) was small and exploratory, but it qualifies three points of the simulation study.
+
+**The sim-to-real gap is larger than the differences between representations.** All models were 11–20 mm from the real outcome, about as far as the simulator itself (11.7 mm). Retraining on more simulated data improved the models on simulated data but not against the real pushes.
+
+- A model trained only on simulation inherits the simulator's errors, whatever action representation it uses.
+- The real push-to-push spread (about 1 cm) sets a floor for any comparison of models on a real robot. Differences of a few millimetres, such as the 4 mm EEF advantage in Task 1, cannot be resolved with a handful of real pushes.
+- The friction estimate (μ ≈ 0.25 or lower, against 0.40 in the training data) points to one concrete source of the gap.
+
+**A collision on the real robot is not one outcome but several.** In simulation, an arm–cylinder contact is a single label. On the real UR5e, a contact from the side let the push run to the end, while a contact from above triggered a protective stop, also at 10% speed. This is the same mechanism that Task 2 models in simulation: the arm configuration decides whether the robot stops. It supports the premise of the thesis that the arm matters, but it also shows that a collision label should distinguish *how* the arm touches.
+
+**The real cylinder was more stable than the simulated one.** Where the simulated cylinder fell, the real one tilted and stood up again. A world model trained in simulation would therefore overestimate the consequences of a side hit in this setup.
+
+## 5.6 Limitations
 
 - **Simulation only, one robot, one camera.**
-  - Real sensor noise, calibration error and other morphologies are not tested.
-  - Sim-to-real transfer and a real UR5e check are left to future work.
+  - All hypotheses were tested in simulation. The real-robot check covers seven pushes of Task 1 on four layouts, with models that receive simulated inputs.
+  - Real camera images as model input, other morphologies and a real test of the matched-pair contrast are left to future work.
 - **Small models trained from scratch.** The conclusions concern this regime, not large pretrained world models.
 - **Task design.**
   - The three tasks were designed by us. Tasks 2 and 3 were added after Task 1 had been evaluated.
@@ -94,9 +109,13 @@ The image model also has higher position error in Task 1.
   - Task 3's pairs are trivially separable.
   - Task 2's discordant pairs are unbalanced (60 vs. 188).
 - **H5 metric chosen late.** The balanced-accuracy rule for H5 was chosen after seeing Task 1 validation results (but before test). This is recorded in the protocol.
+- **Supplementary analyses are exploratory.**
+  - The architecture comparison used Task 1 only, changed one part at a time, and was evaluated on the H5 evaluation set and validation, not on the test split. Its second part (numeric mid fusion, EEF mid fusion) was decided after seeing the first part.
+  - The time-sampling analysis was registered before training and used the test split once per setting, but it was added after the main results.
+- **Encoder choice may slightly favour images.** All action encoders are CNNs at the supervisor's request; for the numeric models a GRU had a slightly lower validation loss in the encoder selection.
 - **Task 2 duplicates rows.** Tasks 2 and 3 reuse the Task 1 data format by writing each scene twice (with and without the collision label), so every episode appears twice in training.
 
-## 5.6 Conclusion
+## 5.7 Conclusion
 
 How much of the robot should a world model see? Enough to capture what the outcome depends on.
 
@@ -104,3 +123,4 @@ How much of the robot should a world model see? Enough to capture what the outco
 - **When the arm can collide:** the full-body representation is needed to tell apart trajectories that share the same gripper path.
 - **When the arm itself manipulates the object:** it is needed to predict the outcome at all.
 - **Format:** numeric full-body actions were the most reliable choice for a small model. Image actions were held back by late fusion and bias rather than by missing information.
+- **On a real robot:** the gap between simulation and reality (about 1–2 cm in Task 1) was larger than the differences between representations, so these conclusions hold for prediction in simulation and must be confirmed with models that learn from real data.

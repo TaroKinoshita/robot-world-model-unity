@@ -163,23 +163,42 @@ All models of all tasks were retrained with the planned motion sampled at 1 snap
 
 ## 4.7 Real-robot check (Task 1, exploratory)
 
-*Draft, 2026-12-15. One layout so far; the results below describe a demonstration, not a statistical test.*
+*Draft, 2026-12-17. Lab sessions on 2026-12-15 and 2026-12-16. Not part of the pre-registered hypotheses; seven pushes on four layouts are a demonstration, not a statistical test. Sources: `Docs/real_robot/lab_results_20261216_ja.md`, `Docs/real_robot/measured_20261216/`.*
 
-**Calibration check.** The robot picked up and put back all four red cubes detected by the camera (one cube about 90 cm from the base was out of reach and was moved closer). A first set of failed grasps was caused by the fingers touching the table while closing: the 2F-85 fingertips move about 13 mm further from the flange when closing. This was not a calibration error; the calibrated and nominal kinematics agreed within 0.1 mm.
+**Calibration check.** The robot picked up and put back all four red cubes detected by the camera. The fingertip marks for placing the objects had no measurable error in the robot's own kinematics (< 0.1 mm). After placement, the camera found the box 5–8 mm from its planned position, almost always 5 mm too close to the camera, and the cylinder 10–15 mm off, always in the same direction. We read these offsets mainly as measurement bias of the camera; the depth correction of §3.10 removes only part of it.
 
-**Repeatability.** Layout 01 (the wrist-down motion, which does not touch the cylinder in simulation) was pushed three times without the cylinder, because the cylinder had not yet arrived. The box stopped at the same place within 6 mm in all three runs.
+**Which pushes ran.** We ran four layouts (01, 03, 05, 07), each with its two matched candidates (wrist down and wrist up; Table 4.7a).
 
-**Simulation vs. real.** With the depth correction, the real final position was 17 mm from the simulated one at μ = 0.40. Over μ = 0.25 / 0.40 / 0.55 the RMS distance was 11 / 19 / 24 mm, so μ ≈ 0.25 fits best. Without the depth correction all distances are about 10 mm larger and the same μ fits best.
+**Table 4.7a – Real pushes.**
 
-**Model predictions vs. real.**
-
-| Model | Frozen pre-lab predictions (141 pairs) | Models trained on 190 pairs |
+| Layout | Wrist down (arm misses the cylinder in simulation) | Wrist up (arm hits the cylinder in simulation) |
 |---|---|---|
-| EEF-Img | 9.0 mm (seeds 4–20) | 10.8 mm |
-| EEF-Num | 12.3 mm | 13.2 mm |
-| Full-Img | 13.5 mm | 19.2 mm |
-| Full-Num | 19.3 mm | 20.1 mm |
+| 01 | ran (5 runs) | ran; the forearm hits the cylinder from the side, 36 cm above the table |
+| 03 | ran | **protective stop** (twice, at 30% and 10% speed); the arm presses down on the cylinder top (contact 39 cm above the table; the contact normal points mostly downward, vertical component −0.76) |
+| 05 | ran | ran; side hit, 36 cm |
+| 07 | ran | ran; side hit, 30 cm |
 
-*Distance between the predicted and the real final box position, mean over 5 seeds.*
+- **Side hits run, top hits stop.** All three pushes in which the arm hits the cylinder from the side ran to the end. The one in which the arm presses down on the cylinder triggered the robot's protective stop, also at 10% speed, and the box did not move. Both stopped runs are excluded from the comparison below.
+- **The real cylinder is more stable than the simulated one.** In layout 07 (wrist up), the simulated cylinder fell and slid about 29 cm. The real one was pushed about 4 cm, tilted, and stood up again. In layouts 01 and 05 it was pushed about 4–6 cm and stayed upright.
+- The other four layouts (02, 04, 06, 08) were not run. In simulation, most of their planned pushes hit the cylinder from above and would be expected to stop in the same way.
 
-All models were within 1–2 cm of the real outcome, about as close as the simulator itself (17 mm). With one layout and one motion, the differences between models are smaller than the spread over seeds and should not be interpreted. The wrist-up motions and the motions that hit the cylinder (the matched-pair test of H5 on a real robot) remain to be run [CHECK: update after the next lab session].
+**Repeatability.** Layout 01 (wrist down) was pushed five times: three times on 2026-12-15 and twice on 2026-12-16, the last two on the same tape marks. The five final positions lie within 16 mm of each other (root-mean-square distance to their mean 5.7 mm); the two runs on the same marks differ by 12 mm. A push-to-push spread of about 1 cm is therefore part of the real outcome, independent of any model.
+
+**Friction.** Comparing the 11 valid real final positions with the simulation at μ = 0.25, 0.40 and 0.55 gives RMS distances of 12.3, 16.5 and 21.4 mm. The lowest value tested, μ ≈ 0.25, fits best; the true friction may be lower still.
+
+**Model predictions vs. real.** Table 4.7b compares the real final box position (mean of the runs) with the simulator and with the models. The frozen pre-lab models are the main result, because their predictions were fixed before any real push (§3.10). Models retrained on more lab-geometry data are shown for comparison.
+
+**Table 4.7b – Distance between real and predicted final box position (mm), mean over the seven valid pushes.**
+
+| Prediction | Sim (μ = 0.40) | EEF-Img | EEF-Num | Full-Img | Full-Num |
+|---|---|---|---|---|---|
+| Frozen pre-lab models (141 pairs) | 11.7 | 12.8 | **10.8** | 12.3 | 16.6 |
+| Retrained, 190 pairs | 11.7 | 14.2 | 14.2 | 15.2 | 19.7 |
+| Retrained, 339 pairs | 11.7 | 16.8 | 10.9 | 14.5 | 11.8 |
+
+*Model predictions are the mean over 5 seeds. Per push, the errors range from 0.4 to 29 mm (`real_vs_pred.md` in each results folder).*
+
+- **The models are about as close as the simulator.** All models are 11–20 mm from the real outcome, against 11.7 mm for the simulator itself. The models imitate the simulator, so most of the error comes from the gap between simulation and reality, not from the models.
+- **More simulated data did not bring the models closer to reality.** On simulated validation data, retraining on 339 instead of 141 pairs lowered the position error of every model (for example EEF-Num 9.4 → 8.0 mm, Full-Num 14.6 → 10.9 mm). Against the real pushes, there was no consistent gain.
+- **The differences between the models are not interpretable here.** They are of the same size as the real push-to-push spread (about 1 cm), and they rest on seven pushes.
+- **The matched-pair contrast could not be tested on the real robot.** It would require both candidates of a pair to run and to give different outcomes. In the three pairs where both ran, the box ended 1 mm (layout 05), 8 mm (layout 07) and 18 mm (layout 01) apart on the two branches. These differences are within or close to the push-to-push spread, so the real outcome did not clearly depend on which arm configuration was used.

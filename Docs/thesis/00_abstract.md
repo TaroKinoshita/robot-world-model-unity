@@ -1,6 +1,6 @@
 # Abstract
 
-*Draft, 2026-11-15. About 250 words.*
+*Draft, 2026-11-15; real-robot sentence added 2026-12-17. About 250 words.*
 
 Learned world models predict what a robot's action will do to the scene, but most of them describe the action only by the end-effector's path. This thesis asks how much of the robot a world model should see.
 
@@ -26,6 +26,8 @@ All four models are otherwise identical and trained from scratch. We test them o
 - **Arm as the tool:** where the arm pushes the object, the full-body models predict the final position 8–11 mm more accurately.
 
 The advantage of seeing the whole robot therefore grows with how much the outcome depends on the arm.
+
+**Real robot.** In an exploratory check on a real UR5e (seven pushes), all models were 11–20 mm from the real outcome, about as close as the simulator itself, and arm contacts from above triggered the robot's protective stop while side contacts did not.
 
 **Format.** Image actions were weaker than numeric ones in two of the three tasks. Exploratory analyses trace this to late fusion and a learned branch bias rather than to missing information.
 

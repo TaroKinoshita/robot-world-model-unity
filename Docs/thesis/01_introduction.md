@@ -1,6 +1,6 @@
 # 1 Introduction
 
-*Draft, 2026-11-15.*
+*Draft, 2026-11-15; extended 2026-12-17.*
 
 ## 1.1 Motivation
 
@@ -18,6 +18,8 @@
 - Cartesian actions win when it relies on the tool path.
 
 For world models, this question has not been tested with a controlled contrast.
+
+**Why it matters in practice.** The question is not only academic. On a real arm, the parts of the robot that the end-effector path leaves out are exactly the parts that cause trouble: an elbow that clips a shelf, a forearm that tips over an object, or a safety system that stops the robot when a link presses against something. If a world model is used to choose between candidate trajectories, it can only avoid these outcomes if its action interface carries the information that separates them. At the same time, a richer interface is not free: it makes the input larger and the model harder to train from limited data. The useful answer is therefore not "always give the model the whole robot", but a description of *when* the extra information pays off.
 
 ## 1.2 Research question
 
@@ -47,6 +49,8 @@ All four models are identical except for the action encoder. The sub-questions a
 
 **Pre-registration.** Hypotheses and decision rules were written and committed to version control before each task's data were generated, and each test split was evaluated once.
 
+**Real-robot check.** Finally, we ran a small set of Task 1 pushes on a real UR5e with a matching simulated scene. The models' predictions were frozen before the lab session and compared with where the real box stopped. This check is exploratory: it asks whether the simulated outcomes and the models trained on them are close to reality, not which representation is best.
+
 ## 1.4 Contributions
 
 1. **A controlled comparison** of end-effector and full-body action representations for a learned world model, crossed with numeric and image formats, using matched pairs that differ only in arm configuration.
@@ -56,10 +60,12 @@ All four models are identical except for the action encoder. The sub-questions a
    - it is large when the arm is the tool.
 3. **An analysis of why image actions underperform** in a small model: the information is present, but late fusion and a learned branch bias limit how it is used.
 4. **A reproducible simulation pipeline and a pre-registered protocol** for generating matched-pair data and evaluating action representations.
+5. **An exploratory real-robot check** showing that, for a model trained only in simulation, the gap between simulation and reality (about 1–2 cm) is larger than the differences between action representations, and that on the real robot the way the arm touches an obstacle decides whether the robot stops.
 
 ## 1.5 Outline
 
 - **Chapter 2** reviews world models, action representations and whole-arm manipulation.
 - **Chapter 3** describes the tasks, representations, model and evaluation.
 - **Chapter 4** reports the results per task and across tasks.
-- **Chapter 5** discusses what they mean, their limitations, and the answer to the research question.
+- **Chapter 4** also reports the real-robot check (§4.7).
+- **Chapter 5** discusses what they mean, what the real robot adds, their limitations, and the answer to the research question.
