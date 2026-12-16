@@ -180,15 +180,15 @@ These analyses were added after the main results. They were registered in the pr
 ## References used in this chapter (APA; full list in the bibliography)
 
 - Agrawal, P., Nair, A., Abbeel, P., Malik, J., & Levine, S. (2016). Learning to poke by poking: Experiential learning of intuitive physics. *NeurIPS*.
-- Chi, C., et al. (2023). Diffusion policy: Visuomotor policy learning via action diffusion. *RSS*. [CHECK full author list]
-- Eberman, B. (1989). [CHECK full reference]
+- Chi, C., Feng, S., Du, Y., Xu, Z., Cousineau, E., Burchfiel, B., & Song, S. (2023). Diffusion policy: Visuomotor policy learning via action diffusion. *Robotics: Science and Systems XIX*. https://doi.org/10.15607/RSS.2023.XIX.026
+- Eberman, B. S. (1989). *Whole-arm manipulation: Kinematics and control* [Master's thesis, Massachusetts Institute of Technology]. http://hdl.handle.net/1721.1/14428
 - Finn, C., Goodfellow, I., & Levine, S. (2016). Unsupervised learning for physical interaction through video prediction. *NeurIPS*.
-- Fishman, A., et al. (2022). [CHECK full reference]
-- Ganapathi, A., Florence, P., Varley, J., Burns, K., Goldberg, K., & Zeng, A. (2022). Implicit kinematic policies: Unifying joint and Cartesian action spaces in end-to-end robot learning. *ICRA*. [CHECK author list against the PDF in `Docs/papers/`]
-- Hansen, N., et al. (2023). [CHECK full reference]
+- Fishman, A., Murali, A., Eppner, C., Peele, B., Boots, B., & Fox, D. (2022). Motion policy networks. *Conference on Robot Learning (CoRL)*, PMLR 205, 967–977.
+- Ganapathi, A., Florence, P., Varley, J., Burns, K., Goldberg, K., & Zeng, A. (2022). Implicit kinematic policies: Unifying joint and Cartesian action spaces in end-to-end robot learning. *ICRA*.
+- Hansen, N., Yuan, Z., Ze, Y., Mu, T., Rajeswaran, A., Su, H., Xu, H., & Wang, X. (2023). On pre-training for visuo-motor control: Revisiting a learning-from-scratch baseline. *ICML*, PMLR 202, 12511–12526.
 - Khansari, M., Kappler, D., Luo, J., Bingham, J., & Kalakrishnan, M. (2020). Action image representation: Learning scalable deep grasping policies with zero real world data. *ICRA*.
 - Levine, S., Finn, C., Darrell, T., & Abbeel, P. (2016). End-to-end training of deep visuomotor policies. *Journal of Machine Learning Research, 17*(39), 1–40.
 - Liu, R., et al. (2018). An intriguing failing of convolutional neural networks and the CoordConv solution. *NeurIPS*.
 - Mandlekar, A., et al. (2021). What matters in learning from offline human demonstrations for robot manipulation. *CoRL*.
 - Parisi, S., Rajeswaran, A., Purushwalkam, S., & Gupta, A. (2022). The unsurprising effectiveness of pre-trained vision models for control. *ICML*.
-- Salisbury, J. K. (1987). [CHECK full reference]
+- Salisbury, J. K. (1987). Whole-arm manipulation. In *Proceedings of the 4th International Symposium on Robotics Research*, Santa Cruz, CA. MIT Press.

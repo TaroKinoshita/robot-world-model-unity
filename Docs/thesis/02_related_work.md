@@ -65,34 +65,34 @@ Our Task 3 is a pushing task in this sense.
 
 **Training in simulation.** Learning robot models in simulation is attractive because data are cheap and labels such as collisions are exact. The difficulty is the *reality gap*: differences in appearance and physics between the simulator and the real world. Two common responses are to randomise the simulator so that reality looks like one more variation, either in appearance (Tobin et al. 2017) or in dynamics such as friction and mass (Peng et al. 2018), and to avoid real images altogether by feeding the model inputs that look the same in both worlds, as the action images of Khansari et al. (2020), which were trained with zero real data. Our real-robot check follows the second idea: the models receive simulated inputs, and only the outcome comes from the real robot.
 
-**Pushing is uncertain.** Even on a real robot, the same push does not give the same result. Yu et al. (2016) recorded over a million planar pushes and found clear variation between repeats of the same push, which depends on the surface material, and Bauza and Rodriguez (2017) therefore model pushing as a probabilistic process. This sets a floor for how accurately any model can predict a real push, and we measure that floor directly (§4.7).
+**Pushing is uncertain.** Even on a real robot, the same push does not give the same result. Yu et al. (2016) built a large dataset of real planar pushes (more than a million data points per object and surface) and found that the outcome depends strongly on the surface material. Using repeated pushes, Bauza and Rodriguez (2017) showed that the same push gives different results and modelled pushing as a probabilistic process that predicts both the expected outcome and its variability. This sets a floor for how accurately any model can predict a real push, and we measure that floor directly (§4.7).
 
-**Contact and safety stops.** Industrial and collaborative arms stop when the forces at a contact exceed set limits (ISO/TS 15066 2016). Whether a contact triggers a stop depends on how the arm meets the obstacle, which is information that only a full-body action representation carries. Task 2 builds this mechanism into the simulation; the real-robot check observes it on a UR5e.
+**Contact and safety stops.** Industrial and collaborative arms stop when the forces at a contact exceed set limits (International Organization for Standardization, 2016). Whether a contact triggers a stop depends on how the arm meets the obstacle, which is information that only a full-body action representation carries. Task 2 builds this mechanism into the simulation; the real-robot check observes it on a UR5e.
 
 ## References (to complete)
 
 - Agrawal, Nair, Abbeel, Malik, Levine (2016). Learning to poke by poking. arXiv:1606.07419.
 - Alzayer et al. (2026). Masked visual actions. arXiv:2607.19343.
-- Bauza, M., & Rodriguez, A. (2017). A probabilistic data-driven model for planar pushing. ICRA. [CHECK]
+- Bauza, M., & Rodriguez, A. (2017). A probabilistic data-driven model for planar pushing. ICRA. arXiv:1704.03033.
 - Bai, Kolter, Koltun (2018). An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. arXiv:1803.01271.
 - Borkman et al. (2021). Unity Perception.
 - Cosgun, Ditria, D'Lima, Drummond (2019). Embracing contact: Pushing multiple objects with robot's forearm. arXiv:1906.06866.
 - Eberman (1989). Whole-arm manipulation: kinematics and control. MSc thesis, MIT.
 - Yang, Jin, Qi, Huang, Chen (2026). EA-WM: Event-aware generative world model with structured kinematic-to-visual action fields. arXiv:2605.06192 (preprint).
 - Finn, Goodfellow, Levine (2016). Unsupervised learning for physical interaction through video prediction. NeurIPS.
-- Fishman et al. (2022). Motion Policy Networks. CoRL.
+- Fishman, Murali, Eppner, Peele, Boots, Fox (2022). Motion Policy Networks. CoRL. arXiv:2210.12209.
 - Ganapathi, Florence, Varley, Burns, Goldberg, Zeng (2022). Implicit kinematic policies. ICRA. arXiv:2203.01983.
 - Wu, Xu, Zhou, Li, Deng, Wang, Zhu, Yu, Wang, Lu, Yan (2026). iMaC: Translating actions into motion and contact images for embodied world models. arXiv:2606.09813 (preprint).
-- ISO/TS 15066 (2016). Robots and robotic devices — Collaborative robots. International Organization for Standardization. [CHECK]
+- International Organization for Standardization (2016). Robots and robotic devices — Collaborative robots (ISO/TS 15066:2016).
 - Khansari et al. (2020). Action image representation. arXiv:2005.06594.
 - Kim et al. (2026). Robot-factored world models. arXiv:2607.22535.
 - Wu & Gao (2026). OSCAR: Omni-embodiment action-conditioned world model for robotics. arXiv:2606.04463 (preprint).
-- Peng, X. B., Andrychowicz, M., Zaremba, W., & Abbeel, P. (2018). Sim-to-real transfer of robotic control with dynamics randomization. ICRA. [CHECK]
+- Peng, X. B., Andrychowicz, M., Zaremba, W., & Abbeel, P. (2018). Sim-to-real transfer of robotic control with dynamics randomization. ICRA. arXiv:1710.06537.
 - Salisbury (1987). Whole-arm manipulation. Proc. 4th ISRR.
-- Tobin, J., Fong, R., Ray, A., Schneider, J., Zaremba, W., & Abbeel, P. (2017). Domain randomization for transferring deep neural networks from simulation to the real world. IROS. [CHECK]
+- Tobin, J., Fong, R., Ray, A., Schneider, J., Zaremba, W., & Abbeel, P. (2017). Domain randomization for transferring deep neural networks from simulation to the real world. IROS. arXiv:1703.06907.
 - Wang et al. (2025). Visual action prompts. ICCV.
 - Yin et al. (2026). PlayWorld. arXiv:2603.09030.
-- Yu, K.-T., Bauza, M., Fazeli, N., & Rodriguez, A. (2016). More than a million ways to be pushed: A high-fidelity experimental dataset of planar pushing. IROS. [CHECK]
+- Yu, K.-T., Bauza, M., Fazeli, N., & Rodriguez, A. (2016). More than a million ways to be pushed: A high-fidelity experimental dataset of planar pushing. IROS. arXiv:1604.04038.
 - Yu et al. (2026). World model evaluation for decision-making. arXiv:2606.15032.
 - Zeng et al. (2021). Transporter Networks. CoRL 2020.
 - Zhang & Du (2026). World Action Planner. arXiv:2607.27599.
